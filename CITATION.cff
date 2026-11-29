@@ -30,21 +30,20 @@ repository-code: >-
 url: >-
   https://carpentries-incubator.github.io/docker-introduction/
 abstract: >-
-  This lesson provides an introduction to the Docker and Podman
-  "container" tools. These tools support the bundling of software
+  This lesson provides an introduction to the Docker
+  "container" tool. Such tools support the bundling of software
   and tools in containers that are lightweight and flexible. They
   provide a great opportunity to support the development of
   reproducible computational environments that are important in a
   number of environments, including developing, running and
   maintaining research software. Learners taking this course will
   develop and understanding of what containers are and how to use
-  and build them. The course is undertaken using the open source
-  Podman tool but the knowledge gained is equally applicable to,
-  and transferable to, the use of Docker.
+  and build them. The course is undertaken using Docker but the
+  knowledge gained is equally applicable to, and transferable to,
+  other container tools such as Podman.
 keywords:
   - Containers
   - Docker
-  - Podman
   - Reproducibility
   - Research software
 license: CC-BY-4.0
