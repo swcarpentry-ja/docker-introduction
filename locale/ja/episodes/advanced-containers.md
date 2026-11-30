@@ -55,7 +55,7 @@ Question: What command would we use to run Python from the `alpine-python` conta
 
 :::::::::::::::  solution
 
-## Solution
+## 解答
 
 We can run a container from the alpine-python container image using:
 
@@ -200,7 +200,7 @@ and put numbers after the script name?
 
 :::::::::::::::  solution
 
-## Solution
+## 解答
 
 This script comes from [the Python Wiki](https://wiki.python.org/moin/SimplePrograms)
 and is set to add all numbers
@@ -222,7 +222,7 @@ the key components of a Docker command?
 
 :::::::::::::::  solution
 
-## Solution
+## 解答
 
 Here's a breakdown of each piece of the command above
 
@@ -248,7 +248,7 @@ Can you find the folder that's connected to your host computer? What's inside?
 
 :::::::::::::::  solution
 
-## Solution
+## 解答
 
 The docker command to run the container interactively is:
 
@@ -334,7 +334,7 @@ Once inside, try running the Python script.
 
 :::::::::::::::  solution
 
-## Solution
+## 解答
 
 You can start the container interactively like so:
 

@@ -69,7 +69,7 @@ Can you find instructions for installing R on Alpine Linux? Do they work?
 
 :::::::::::::::  solution
 
-## Solution
+## 解答
 
 A quick search should hopefully show that the way to install R on Alpine Linux is:
 
@@ -154,7 +154,7 @@ to replicate the installation we did above?
 
 :::::::::::::::  solution
 
-## Solution:
+## 解答:
 
 Based on our experience above, edit the `Dockerfile` (in your text editor of choice)
 to look like this:
@@ -238,7 +238,7 @@ in this example.
 
 :::::::::::::::  solution
 
-## Solution
+## 解答
 
 1. To see your new image, run `docker image ls`. You should see the name of your new
   container image under the "REPOSITORY" heading.

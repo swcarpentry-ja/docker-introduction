@@ -189,7 +189,7 @@ $ docker container run alpine cat /etc/os-release
 
 :::::::::::::::  solution
 
-## Solution
+## 解答
 
 上と同じコマンドを使いますが、メッセージを表示するために `echo` コマンドを付けます。
 

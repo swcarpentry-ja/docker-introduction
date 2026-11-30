@@ -271,7 +271,7 @@ Options:
 
 :::::::::::::::  solution
 
-## Solution
+## 解答
 
 `docker image build` コマンドを選んだとします:
 

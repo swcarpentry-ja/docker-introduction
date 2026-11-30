@@ -1,92 +1,92 @@
 ---
-title: Finding Containers on Docker Hub
+title: Docker Hub でコンテナを探す
 teaching: 10
 exercises: 10
 ---
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Understand the importance of container registries such as Docker Hub, quay.io, etc.
-- Explore the Docker Hub webpage for a popular Docker container image.
-- Find the list of tags for a particular Docker container image.
-- Identify the three components of a container image's identifier.
+- Docker Hub や quay.io などのコンテナレジストリの重要性を理解する
+- 人気のある Docker コンテナイメージの Docker Hub のウェブページを調べる
+- 特定の Docker コンテナイメージのタグの一覧を見つける
+- コンテナイメージの識別子を構成する 3 つの要素を特定する
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
-- What is the Docker Hub, and why is it useful?
+- Docker Hub とは何で、なぜ役に立つのでしょうか？
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-In the previous episode, we ran a few different containers derived from different
-container images: `hello-world`, `alpine`,
-and maybe `ubuntu`. Where did these container images come from?  The Docker Hub!
+前のエピソードでは、`hello-world`、`alpine`、そしておそらく `ubuntu` といった、異なるコンテナイメージから作られたいくつかのコンテナを実行しました。
+これらのコンテナイメージはどこから来たのでしょうか？ Docker Hub です！
 
-## Introducing the Docker Hub
+## Docker Hub の紹介
 
-The Docker Hub is an online repository of container images, a vast number of which are publicly available. A large number of the container images are curated by the developers of the software that they package. Also, many commonly used pieces of software that have been containerized into images are officially endorsed, which means that you can trust the container images to have been checked for functionality, stability, and that they don't contain malware.
+Docker Hub は、コンテナイメージのオンラインリポジトリで、膨大な数のイメージが公開されています。
+多くのコンテナイメージは、パッケージ化されているソフトウェアの開発者によって管理されています。
+また、コンテナイメージ化された、よく使われるソフトウェアの多くは公式に承認されています。つまり、機能や安定性が確認され、マルウェアが含まれていないことが確認されているため、そのコンテナイメージを信頼できます。
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Docker can be used without connecting to the Docker Hub
+## Docker は Docker Hub に接続しなくても使える
 
-Note that while the Docker Hub is well integrated into Docker functionality, the Docker Hub is certainly not required for all types of use of Docker containers. For example, some organizations may run container infrastructure that is entirely disconnected from the Internet.
+Docker Hub は Docker の機能とよく統合されていますが、Docker コンテナのあらゆる使い方に Docker Hub が必要というわけではないことに注意してください。
+例えば、インターネットから完全に切り離されたコンテナ基盤を運用している組織もあります。
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Exploring an Example Docker Hub Page
+## Docker Hub のページの例を見てみる
 
-As an example of a Docker Hub page, let's explore the page for the official Python language container images. The most basic form of containerized Python is in the `python` container image (which is endorsed by the Docker team). Open your web browser to [https://hub.docker.com/\_/python](https://hub.docker.com/_/python) to see what is on a typical Docker Hub software page.
+Docker Hub のページの例として、公式の Python 言語のコンテナイメージのページを見てみましょう。
+コンテナ化された Python の最も基本的な形は、`python` コンテナイメージ（Docker チームが承認しています）です。
+ウェブブラウザで [https://hub.docker.com/\_/python](https://hub.docker.com/_/python) を開いて、典型的な Docker Hub のソフトウェアページに何が書かれているかを見てみましょう。
 
-The top-left provides information about the name, short description, popularity (i.e., more than a billion downloads in the case of this container image), and endorsements.
+左上には、名前、簡単な説明、人気度（このコンテナイメージの場合は 10 億回を超えるダウンロード数）、承認に関する情報が表示されています。
 
-The top-right provides the command to pull this container image to your computer.
+右上には、このコンテナイメージを自分のコンピュータに取得（pull）するためのコマンドが表示されています。
 
-The main body of the page contains many used headings, such as:
+ページの本文には、次のような、よく使われる見出しがあります:
 
-- Which tags (i.e., container image versions) are supported;
-- Summary information about where to get help, which computer architectures are supported, etc.;
-- A longer description of the container image;
-- Examples of how to use the container image; and
-- The license that applies.
+- サポートされているタグ（つまりコンテナイメージのバージョン）
+- ヘルプの入手先や、サポートされているコンピュータのアーキテクチャなどの概要情報
+- コンテナイメージの詳しい説明
+- コンテナイメージの使い方の例
+- 適用されるライセンス
 
-The "How to use the image" section of most container images' pages will provide examples that are likely to cover your intended use of the container image.
+ほとんどのコンテナイメージのページにある「How to use the image」（イメージの使い方）セクションには、想定している使い方をカバーしている可能性が高い例が示されています。
 
-## Exploring Container Image Versions
+## コンテナイメージのバージョンを調べる
 
-A single Docker Hub page can have many different versions of container images,
-based on the version of the software inside.  These
-versions are indicated by "tags". When referring to the specific version of a container image
-by its tag, you use a colon, `:`, like this:
+一つの Docker Hub のページには、中に入っているソフトウェアのバージョンに基づいて、さまざまなバージョンのコンテナイメージが含まれていることがあります。
+これらのバージョンは「タグ」で示されます。
+コンテナイメージの特定のバージョンをタグで指定するときは、次のようにコロン `:` を使います:
 
 ```
 CONTAINER_IMAGE_NAME:TAG
 ```
 
-So if I wanted to download the `python` container image, with Python 3.8, I would use this name:
+例えば、Python 3.8 の `python` コンテナイメージをダウンロードしたい場合は、次の名前を使います:
 
 ```bash
 $ docker image pull python:3.8
 ```
 
-But if I wanted to download a Python 3.6 container image, I would use this name:
+しかし、Python 3.6 のコンテナイメージをダウンロードしたい場合は、次の名前を使います:
 
 ```bash
 $ docker image pull python:3.6
 ```
 
-The default tag (which is used if you don't specify one) is called `latest`.
+デフォルトのタグ（指定しなかった場合に使われます）は `latest` です。
 
-So far, we've only seen container images that are maintained by the Docker team. However,
-it's equally common to use container images that have been produced by individual owners
-or organizations. Container images that you create and upload to Docker Hub would fall
-into this category, as would the container images maintained by organizations like
-[ContinuumIO](https://hub.docker.com/u/continuumio) (the folks who develop the Anaconda Python environment) or community
-groups like [rocker](https://hub.docker.com/u/rocker), a group that builds community R container images.
+ここまでは、Docker チームが管理しているコンテナイメージだけを見てきました。
+しかし、個人や組織が作成したコンテナイメージを使うことも、同じくらいよくあります。
+自分で作成して Docker Hub にアップロードするコンテナイメージもこの種類にあたり、[ContinuumIO](https://hub.docker.com/u/continuumio)（Anaconda Python 環境を開発している組織）のような組織が管理しているコンテナイメージや、コミュニティ向けの R コンテナイメージを作っているグループの [rocker](https://hub.docker.com/u/rocker) のようなコミュニティグループが管理しているコンテナイメージもこれにあたります。
 
-The name for these group- or individually-managed container images have this format:
+これらのグループや個人が管理しているコンテナイメージの名前は、次の形式になっています:
 
 ```
 OWNER/CONTAINER_IMAGE_NAME:TAG
@@ -94,12 +94,11 @@ OWNER/CONTAINER_IMAGE_NAME:TAG
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Repositories
+## リポジトリ
 
-The technical name for the contents of a Docker Hub page is a "repository."
-The tag indicates the specific version of the container image that you'd like
-to use from a particular repository. So a slightly more accurate version of
-the above example is:
+Docker Hub のページの内容を指す技術的な名前は「リポジトリ」です。
+タグは、特定のリポジトリの中から使いたいコンテナイメージの特定のバージョンを示します。
+そのため、上の例をもう少し正確に書くと、次のようになります:
 
 ```
 OWNER/REPOSITORY:TAG
@@ -109,22 +108,19 @@ OWNER/REPOSITORY:TAG
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## What's in a name?
+## 名前の意味は？
 
-How would I download the Docker container image produced by the `rocker` group that
-has version 3.6.1 of R and the tidyverse installed?
+`rocker` グループが作成した、R のバージョン 3.6.1 と tidyverse がインストールされている Docker コンテナイメージをダウンロードするには、どうすればよいでしょうか？
 
-Note: the container image described in this exercise is large and won't be used
-later in this lesson, so you don't actually need to pull the container image --
-constructing the correct `docker pull` command is sufficient.
+注: この演習で扱うコンテナイメージは大きく、このレッスンの後半では使わないので、実際にコンテナイメージを取得（pull）する必要はありません。正しい `docker pull` コマンドを組み立てられれば十分です。
 
 :::::::::::::::  solution
 
-## Solution
+## 解答
 
-First, search for `rocker` in Docker Hub. Then look for their `tidyverse` container image.
-You can look at the list of tags, or just guess that the tag is `3.6.1`. Altogether,
-that means that the name of the container image we want to download is:
+まず、Docker Hub で `rocker` を検索します。次に、その `tidyverse` コンテナイメージを探します。
+タグの一覧を見てもよいですし、タグが `3.6.1` だと推測してもかまいません。
+以上をまとめると、ダウンロードしたいコンテナイメージの名前は次のようになります:
 
 ```bash
 $ docker image pull rocker/tidyverse:3.6.1
@@ -134,40 +130,33 @@ $ docker image pull rocker/tidyverse:3.6.1
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Finding Container Images on Docker Hub
+## Docker Hub でコンテナイメージを探す
 
-There are many different container images on Docker Hub. This is where the real advantage
-of using containers shows up -- each container image represents a complete software
-installation that you can use and access without any extra work!
+Docker Hub には、さまざまなコンテナイメージがあります。
+ここにこそ、コンテナを使う本当の利点が表れます。それぞれのコンテナイメージは、余計な作業をしなくても使える、完全なソフトウェアのインストール環境を表しているのです！
 
-The easiest way to find container images is to search on Docker Hub, but sometimes
-software pages have a link to their container images from their home page.
+コンテナイメージを見つける最も簡単な方法は Docker Hub で検索することですが、ソフトウェアのホームページから、そのコンテナイメージへのリンクが張られていることもあります。
 
-Note that anyone can create an account on Docker Hub and share container images there,
-so it's important to exercise caution when choosing a container image on Docker Hub. These
-are some indicators that a container image on Docker Hub is consistently maintained,
-functional and secure:
+Docker Hub では誰でもアカウントを作成してコンテナイメージを共有できるため、Docker Hub でコンテナイメージを選ぶときは注意が必要です。
+次のようなものが、Docker Hub 上のコンテナイメージが継続的に保守され、機能し、安全であることの目安になります:
 
-- The container image is updated regularly.
-- The container image associated with a well established company, community, or other group that is well-known.
-- There is a Dockerfile or other listing of what has been installed to the container image.
-- The container image page has documentation on how to use the container image.
+- コンテナイメージが定期的に更新されている。
+- コンテナイメージが、確立された企業やコミュニティなど、よく知られたグループと関連している。
+- コンテナイメージに何がインストールされているかを示す Dockerfile などの一覧がある。
+- コンテナイメージのページに、そのコンテナイメージの使い方に関するドキュメントがある。
 
-If a container image is never updated, created by a random person, and does not have a lot
-of metadata, it is probably worth skipping over. Even if such a container image is secure, it
-is not reproducible and not a dependable way to run research computations.
+コンテナイメージがまったく更新されておらず、素性のわからない人が作成していて、メタデータもあまりない場合は、おそらく使わないほうがよいでしょう。
+そのようなコンテナイメージが安全であったとしても、再現性がなく、研究の計算を実行する信頼できる方法とは言えません。
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## What container image is right for you?
+## あなたに合ったコンテナイメージは？
 
-Find a Docker container image that's relevant to you. Take into account the suggestions
-above of what to look for as you evaluate options. If you're unsuccessful in your search,
-or don't know what to look for, you can use the R or Python container image we've
-already seen.
+自分に関係のある Docker コンテナイメージを探してみましょう。
+選択肢を評価するときは、上で挙げた確認すべき点を考慮してください。
+探しても見つからない場合や、何を探せばよいかわからない場合は、すでに見た R や Python のコンテナイメージを使ってもかまいません。
 
-Once you find a container image, use the skills from the previous episode to download
-the container image and explore it.
+コンテナイメージが見つかったら、前のエピソードで身につけたスキルを使って、コンテナイメージをダウンロードして調べてみましょう。
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
@@ -179,11 +168,11 @@ the container image and explore it.
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
-- The Docker Hub is an online repository of container images.
-- Many Docker Hub container images are public, and may be officially endorsed.
-- Each Docker Hub page about a container image provides structured information and subheadings
-- Most Docker Hub pages about container images contain sections that provide examples of how to use those container images.
-- Many Docker Hub container images have multiple versions, indicated by tags.
-- The naming convention for Docker container images is: `OWNER/CONTAINER_IMAGE_NAME:TAG`
+- Docker Hub は、コンテナイメージのオンラインリポジトリです。
+- Docker Hub のコンテナイメージの多くは公開されており、公式に承認されているものもあります。
+- Docker Hub のコンテナイメージのページには、構造化された情報と小見出しがあります。
+- Docker Hub のコンテナイメージのページの多くには、そのコンテナイメージの使い方の例を示すセクションがあります。
+- Docker Hub のコンテナイメージの多くには複数のバージョンがあり、タグで示されます。
+- Docker コンテナイメージの命名規則は `OWNER/CONTAINER_IMAGE_NAME:TAG` です。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::

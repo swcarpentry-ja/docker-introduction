@@ -137,7 +137,7 @@ and write a few bullet points for advantages and disadvantages for each approach
 
 :::::::::::::::  solution
 
-## Solution
+## 解答
 
 This is not an exhaustive list but some of the advantages and disadvantages could be:
 
