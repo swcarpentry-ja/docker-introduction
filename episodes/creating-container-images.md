@@ -211,7 +211,7 @@ Notice that the final input to `docker image build` isn't the Dockerfile -- it's
 a directory! In the command above, we've used the current working directory (`.`) of
 the shell as the final input to the `docker image build` command. This option provides
 what is called the *build context* to Docker -- if there are files being copied
-into the built container image [more details in the next episode](advanced-containers.md)
+into the built container image ([more details in the next episode](advanced-containers.md))
 they're assumed to be in this location. Docker expects to see a Dockerfile in the
 build context also (unless you tell it to look elsewhere).
 
@@ -233,7 +233,7 @@ in this example.
 2. We didn't specify a tag for our container image name. What tag did Docker automatically use?
 
 3. What command will run a container based on the container image you've created? What should happen by default
-  if you run such a container? Can you make it do something different, like print
+  if you run such a container? Without changing the Dockerfile, can you make it do something different, like print
   "hello world"?
 
 :::::::::::::::  solution
@@ -278,7 +278,7 @@ Here are some things to consider when creating your own container image:
   [R programming language](https://hub.docker.com/r/rocker/r-ver/). We've used Alpine Linux as an
   example
   in this lesson, but it's generally not a good container image to start with for initial development and experimentation because it is
-  a less common distribution of Linux; using [Ubuntu](https://hub.docker.com/_/ubuntu), [Debian](https://hub.docker.com/_/debian) and [CentOS](https://hub.docker.com/_/centos) are all
+  a less common distribution of Linux; using [Ubuntu](https://hub.docker.com/_/ubuntu), [Debian](https://hub.docker.com/_/debian) and [Alma](https://hub.docker.com/_/almalinux) are all
   good options for scientific software installations. The program you're using might
   recommend a particular distribution of Linux, and if so, it may be useful to start with a container image for that distribution.
 - **How big?** How much software do you really need to install? When you have a choice,
@@ -287,7 +287,8 @@ Here are some things to consider when creating your own container image:
 - **Know (or Google) your Linux**. Different distributions of Linux often have distinct sets of tools for installing software. The `apk` command we used above is the software package installer for Alpine Linux. The installers for various common Linux distributions are listed below:
   - Ubuntu: `apt` or `apt-get`
   - Debian: `deb`
-  - CentOS: `yum`
+  - Alma/Rocky/Fedora: `dnf`
+  - SUSE: `zypper`
     Most common software installations are available to be installed via these tools.
     A web search for "install X on Y Linux" is usually a good start for common software
     installation tasks; if something isn't available via the Linux distribution's installation

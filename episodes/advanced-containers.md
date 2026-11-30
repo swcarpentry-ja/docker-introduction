@@ -257,7 +257,7 @@ $ docker container run --mount type=bind,source=${PWD},target=/temp -it alice/al
 ```
 
 Once inside, you should be able to navigate to the `/temp` folder
-and see that's contents are the same as the files on your host computer:
+and see that its contents are the same as the files on your host computer:
 
 ```bash
 /# cd /temp
