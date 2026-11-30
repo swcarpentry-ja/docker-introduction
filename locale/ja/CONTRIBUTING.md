@@ -1,106 +1,76 @@
-## Contributing
+## コントリビューション
 
-[The Carpentries][cp-site] ([Software Carpentry][swc-site], [Data
-Carpentry][dc-site], and [Library Carpentry][lc-site]) are open source
-projects, and we welcome contributions of all kinds: new lessons, fixes to
-existing material, bug reports, and reviews of proposed changes are all
-welcome.
+[The Carpentries][cp-site]（[Software Carpentry][swc-site]、[Data Carpentry][dc-site]、[Library Carpentry][lc-site]）はオープンソースプロジェクトであり、あらゆる種類の貢献を歓迎します。
+新しいレッスン、既存の教材の修正、バグ報告、提案された変更のレビューなど、すべて歓迎です。
 
-### Contributor Agreement
+### 貢献者の同意事項
 
-By contributing, you agree that we may redistribute your work under [our
-license](LICENSE.md). In exchange, we will address your issues and/or assess
-your change proposal as promptly as we can, and help you become a member of our
-community. Everyone involved in [The Carpentries][cp-site] agrees to abide by
-our [code of conduct](CODE_OF_CONDUCT.md).
+貢献することにより、あなたの作品を[私たちのライセンス](LICENSE.md)のもとで再配布することに同意したものとみなされます。
+その代わりに、私たちは、あなたの issue や変更の提案に、できるだけ速やかに対応し、あなたがコミュニティの一員になれるよう手助けします。
+[The Carpentries][cp-site] に関わるすべての人は、[行動規範](CODE_OF_CONDUCT.md)に従うことに同意しています。
 
-### How to Contribute
+### 貢献の方法
 
-The easiest way to get started is to file an issue to tell us about a spelling
-mistake, some awkward wording, or a factual error. This is a good way to
-introduce yourself and to meet some of our community members.
+始めるのに最も簡単な方法は、スペルミス、不自然な表現、事実の誤りについて、issue を作成して知らせることです。
+これは、自己紹介をして、コミュニティのメンバーと出会うのによい方法です。
 
-1. If you do not have a [GitHub][github] account, you can [send us comments by
-   email][contact]. However, we will be able to respond more quickly if you use
-   one of the other methods described below.
+1. [GitHub][github] のアカウントを持っていない場合は、[メールでコメントを送る][contact]ことができます。
+   ただし、以下の他の方法を使っていただくほうが、より早く対応できます。
 
-2. If you have a [GitHub][github] account, or are willing to [create
-   one][github-join], but do not know how to use Git, you can report problems
-   or suggest improvements by [creating an issue][repo-issues]. This allows us
-   to assign the item to someone and to respond to it in a threaded discussion.
+2. [GitHub][github] のアカウントを持っている、または[作成][github-join]してもよいが、Git の使い方はわからない場合は、[issue を作成して][repo-issues]、問題を報告したり、改善を提案したりできます。
+   これにより、その項目を誰かに割り当て、スレッド形式の議論で対応できます。
 
-3. If you are comfortable with Git, and would like to add or change material,
-   you can submit a pull request (PR). Instructions for doing this are
-   [included below](#using-github). For inspiration about changes that need to
-   be made, check out the [list of open issues][issues] across the Carpentries.
+3. Git に慣れていて、教材を追加したり変更したりしたい場合は、プルリクエスト（PR）を送ることができます。
+   その手順は[以下に記載しています](#using-github)。
+   必要な変更のヒントとしては、Carpentries 全体の[未解決の issue の一覧][issues]を見てみてください。
 
-Note: if you want to build the website locally, please refer to [The Workbench
-documentation][template-doc].
+注: ウェブサイトをローカルでビルドしたい場合は、[Workbench のドキュメント][template-doc]を参照してください。
 
-### Where to Contribute
+### 貢献する場所
 
-1. If you wish to change this lesson, add issues and pull requests here.
-2. If you wish to change the template used for workshop websites, please refer
-   to [The Workbench documentation][template-doc].
+1. このレッスンを変更したい場合は、ここに issue やプルリクエストを追加してください。
+2. ワークショップのウェブサイトで使われているテンプレートを変更したい場合は、[Workbench のドキュメント][template-doc]を参照してください。
 
 
-### What to Contribute
+### 貢献する内容
 
-There are many ways to contribute, from writing new exercises and improving
-existing ones to updating or filling in the documentation and submitting [bug
-reports][issues] about things that do not work, are not clear, or are missing.
-If you are looking for ideas, please see [the list of issues for this
-repository][repo-issues], or the issues for [Data Carpentry][dc-issues],
-[Library Carpentry][lc-issues], and [Software Carpentry][swc-issues] projects.
+貢献の方法はたくさんあります。新しい演習を書くことや、既存の演習を改善することから、ドキュメントを更新したり補ったりすること、動作しないもの、わかりにくいもの、足りないものについて[バグ報告][issues]を送ることまで、さまざまです。
+アイデアを探している場合は、[このリポジトリの issue の一覧][repo-issues]や、[Data Carpentry][dc-issues]、[Library Carpentry][lc-issues]、[Software Carpentry][swc-issues] のプロジェクトの issue を見てください。
 
-Comments on issues and reviews of pull requests are just as welcome: we are
-smarter together than we are on our own. **Reviews from novices and newcomers
-are particularly valuable**: it's easy for people who have been using these
-lessons for a while to forget how impenetrable some of this material can be, so
-fresh eyes are always welcome.
+issue へのコメントやプルリクエストのレビューも同じように歓迎します。私たちは、一人でいるときより、一緒にいるときのほうが賢いのです。
+**初心者や新しく参加した人からのレビューは、特に価値があります**。このレッスンをしばらく使っている人は、教材の一部がどれほどわかりにくいかを忘れてしまいがちなので、新鮮な目はいつでも歓迎されます。
 
-### What *Not* to Contribute
+### 貢献*してほしくない*内容
 
-Our lessons already contain more material than we can cover in a typical
-workshop, so we are usually *not* looking for more concepts or tools to add to
-them. As a rule, if you want to introduce a new idea, you must (a) estimate how
-long it will take to teach and (b) explain what you would take out to make room
-for it. The first encourages contributors to be honest about requirements; the
-second, to think hard about priorities.
+私たちのレッスンには、一般的なワークショップで扱いきれる量よりも多くの教材がすでに含まれているため、通常は、追加する概念やツールを*求めていません*。
+原則として、新しいアイデアを取り入れたい場合は、(a) それを教えるのにかかる時間を見積もり、(b) そのための余地を作るために何を削るかを説明する必要があります。
+前者は、貢献者が必要な条件について正直になることを、後者は、優先順位をよく考えることを促します。
 
-We are also not looking for exercises or other material that only run on one
-platform. Our workshops typically contain a mixture of Windows, macOS, and
-Linux users; in order to be usable, our lessons must run equally well on all
-three.
+また、一つのプラットフォームでしか動作しない演習やその他の教材も求めていません。
+私たちのワークショップには、通常、Windows、macOS、Linux のユーザーが混在しています。使えるものであるためには、レッスンがこの 3 つすべてで同じようにうまく動作する必要があります。
 
-### Using GitHub
+### GitHub を使う
 
-If you choose to contribute via GitHub, you may want to look at [How to
-Contribute to an Open Source Project on GitHub][how-contribute]. In brief, we
-use [GitHub flow][github-flow] to manage changes:
+GitHub を通じて貢献する場合は、[How to Contribute to an Open Source Project on GitHub][how-contribute]（英語）を見ておくとよいでしょう。
+簡単に言うと、変更の管理には [GitHub flow][github-flow] を使います:
 
-1. Create a new branch in your desktop copy of this repository for each
-   significant change.
-2. Commit the change in that branch.
-3. Push that branch to your fork of this repository on GitHub.
-4. Submit a pull request from that branch to the [upstream repository][repo].
-5. If you receive feedback, make changes on your desktop and push to your
-   branch on GitHub: the pull request will update automatically.
+1. 大きな変更ごとに、手元にあるこのリポジトリのコピーで新しいブランチを作成する。
+2. そのブランチで変更をコミットする。
+3. そのブランチを、GitHub 上のこのリポジトリのフォークにプッシュする。
+4. そのブランチから、[上流のリポジトリ][repo]にプルリクエストを送る。
+5. フィードバックを受け取ったら、手元で変更を加えて、GitHub 上のブランチにプッシュする。プルリクエストは自動的に更新される。
 
-NB: The published copy of the lesson is usually in the `main` branch.
+注: 公開されているレッスンのコピーは、通常 `main` ブランチにあります。
 
-Each lesson has a team of maintainers who review issues and pull requests or
-encourage others to do so. The maintainers are community volunteers, and have
-final say over what gets merged into the lesson.
+各レッスンには、issue やプルリクエストをレビューする、あるいは他の人にレビューを促すメンテナーのチームがいます。
+メンテナーはコミュニティのボランティアで、レッスンに何をマージするかについて、最終的な決定権を持っています。
 
-### Other Resources
+### その他のリソース
 
-The Carpentries is a global organisation with volunteers and learners all over
-the world. We share values of inclusivity and a passion for sharing knowledge,
-teaching and learning. There are several ways to connect with The Carpentries
-community listed at <https://carpentries.org/connect/> including via social
-media, slack, newsletters, and email lists. You can also [reach us by
-email][contact].
+The Carpentries は、世界中にボランティアと学習者がいる国際的な組織です。
+私たちは、包括性という価値観と、知識の共有、教育、学習への情熱を共有しています。
+ソーシャルメディア、Slack、ニュースレター、メーリングリストなど、The Carpentries のコミュニティとつながる方法が、<https://carpentries.org/connect/> に複数掲載されています。
+[メールで連絡する][contact]こともできます。
 
 [repo]: https://example.com/FIXME
 [repo-issues]: https://example.com/FIXME/issues
