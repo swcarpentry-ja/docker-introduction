@@ -1,92 +1,77 @@
 ---
-title: Creating More Complex Container Images
+title: より複雑なコンテナイメージを作る
 teaching: 30
 exercises: 30
 ---
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Explain how you can include files within Docker container images when you build them.
-- Explain how you can access files on the Docker host from your Docker containers.
+- ビルド時に Docker コンテナイメージにファイルを含める方法を説明する
+- Docker コンテナから Docker ホスト上のファイルにアクセスする方法を説明する
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
-- How can I add local files (e.g. data files) into container
-  images at build time?
-
-- How can I access files stored on the host system from within a running Docker
-  container?
+- ローカルのファイル（データファイルなど）を、ビルド時にコンテナイメージに追加するには、どうすればよいですか？
+- 実行中の Docker コンテナの中から、ホストシステム上のファイルにアクセスするには、どうすればよいですか？
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-In order to create and use your own container images, you may need more information than
-our previous example. You may want to use files from outside the container,
-that are not included within the container image, either by copying the files
-into the container image, or by making them visible within a running container from their
-existing location on your host system. You may also want to learn a little bit
-about how to install software within a running container or a container image.
-This episode will look at these advanced aspects of running a container or building
-a container image. Note that the examples will get gradually
-more and more complex -- most day-to-day use of containers and container images can be accomplished
-using the first 1--2 sections on this page.
+自分のコンテナイメージを作成して使うには、前の例よりも多くの情報が必要になることがあります。
+コンテナイメージには含まれていない、コンテナの外にあるファイルを使いたい場合もあるでしょう。その場合は、ファイルをコンテナイメージにコピーするか、ホストシステム上の既存の場所から、実行中のコンテナ内で見えるようにします。
+また、実行中のコンテナやコンテナイメージの中にソフトウェアをインストールする方法を、少し学びたいかもしれません。
+このエピソードでは、コンテナの実行やコンテナイメージのビルドに関する、こうした発展的な内容を取り上げます。
+例は徐々に複雑になっていきますが、日常的なコンテナやコンテナイメージの使い方のほとんどは、このページの最初の 1～2 つのセクションで実現できます。
 
-## Using scripts and files from outside the container
+## コンテナの外にあるスクリプトやファイルを使う
 
-In your shell, change to the `sum` folder in the `docker-intro` folder and look at
-the files inside.
+シェルで、`docker-intro` フォルダの中にある `sum` フォルダに移動して、中のファイルを見てみましょう。
 
 ```bash
 $ cd ~/Desktop/docker-intro/sum
 $ ls
 ```
 
-This folder has both a `Dockerfile` and a Python script called `sum.py`. Let's say
-we wanted to try running the script using a container based on our recently created `alpine-python`
-container image.
+このフォルダには、`Dockerfile` と、`sum.py` という Python スクリプトの両方があります。
+先ほど作成した `alpine-python` コンテナイメージをもとにしたコンテナを使って、このスクリプトを実行してみたいとします。
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Running containers
+## コンテナを実行する
 
-Question: What command would we use to run Python from the `alpine-python` container?
+問題: `alpine-python` コンテナから Python を実行するには、どのコマンドを使いますか？
 
 
 :::::::::::::::  solution
 
 ## 解答
 
-We can run a container from the alpine-python container image using:
+alpine-python コンテナイメージからコンテナを実行するには、次のようにします:
 
 ```bash
 $ docker container run alice/alpine-python
 ```
 
-What happens? Since the `Dockerfile` that we built this container image from
-had a `CMD` entry that specified `["python3", "--version"]`, running the above
-command simply starts a container from the image, runs the `python3 --version`
-command and exits. You should have seen the installed version of Python printed
-to the terminal.
+何が起こるでしょうか？
+このコンテナイメージのビルドに使った `Dockerfile` には、`["python3", "--version"]` を指定した `CMD` があったため、上のコマンドは、イメージからコンテナを起動し、`python3 --version` コマンドを実行して終了するだけです。
+ターミナルには、インストールされている Python のバージョンが表示されたはずです。
 
-Instead, if we want to run an interactive Python terminal, we can use `docker
-container run` to override the default run command embedded within the
-container image. So we could run:
+代わりに、対話的な Python ターミナルを実行したい場合は、`docker container run` を使って、コンテナイメージに組み込まれているデフォルトの実行コマンドを上書きできます。
+次のように実行します:
 
 ```bash
 $ docker container run -it alice/alpine-python python3
 ```
 
-The `-it` tells Docker to set up and interactive terminal connection to the
-running container, and then we're telling Docker to run the `python3` command
-inside the container which gives us an interactive Python interpreter prompt.
-_(type `exit()` to exit!)_
+`-it` は、実行中のコンテナへの対話的なターミナル接続を設定するよう Docker に指示します。そのうえで、コンテナの中で `python3` コマンドを実行するよう指示しているので、対話的な Python インタープリタのプロンプトが表示されます。
+_（終了するには `exit()` と入力します！）_
 
 :::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-If we try running the container and Python script, what happens?
+コンテナと Python スクリプトを実行してみると、何が起こるでしょうか？
 
 ```bash
 $ docker container run alice/alpine-python python3 sum.py
@@ -98,113 +83,91 @@ python3: can't open file '//sum.py': [Errno 2] No such file or directory
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## No such file or directory
+## No such file or directory（そのようなファイルやディレクトリはありません）
 
-Question: What does the error message mean? Why might the Python inside the container
-not be able to find or open our script?
+問題: このエラーメッセージは何を意味していますか？ コンテナの中の Python が、スクリプトを見つけたり開いたりできないのはなぜでしょうか？
 
-This question is here for you to think about - we explore the answer to this
-question in the content below.
+これは考えてもらうための問題です。答えは、以下の内容で探っていきます。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-The problem here is that the container and its filesystem is separate from our
-host computer's filesystem. When the container runs, it can't see anything outside
-itself, including any of the files on our computer. In order to use Python
-(inside the container) and our script (outside the container, on our host computer),
-we need to create a link between the directory on our computer and the container.
+ここでの問題は、コンテナとそのファイルシステムが、ホストコンピュータのファイルシステムとは別のものであることです。
+コンテナは、実行中、自分の外にあるものを何も見ることができず、コンピュータ上のファイルもすべて見えません。
+（コンテナの中の）Python と、（コンテナの外のホストコンピュータにある）スクリプトを使うには、コンピュータ上のディレクトリとコンテナの間にリンクを作る必要があります。
+このリンクは「マウント」と呼ばれます。USB ドライブやその他の外付けハードドライブをコンピュータに接続したときに自動的に行われるのと同じことで、その中身が、あたかも自分のコンピュータ上にあるかのように見えます。
 
-This link is called a "mount" and is what happens automatically when a USB drive
-or other external hard drive gets connected to a computer -- you can see the
-contents appear as if they were on your computer.
-
-We can create a mount between our computer and the running container by using an additional
-option to `docker container run`. We'll also use the variable `${PWD}` which will substitute
-in our current working directory. The option will look like this
-
+`docker container run` に追加のオプションを指定することで、コンピュータと実行中のコンテナの間にマウントを作成できます。
+また、現在の作業ディレクトリに置き換えられる変数 `${PWD}` も使います。
+オプションは次のようになります:
 `--mount type=bind,source=${PWD},target=/temp`
 
-What this means is: make my current working directory (on the host computer) -- the source --
-*visible* within the container that is about to be started, and inside this container, name the
-directory `/temp` -- the target.
+これは、（ホストコンピュータ上の）現在の作業ディレクトリ（ソース）を、これから起動するコンテナの中で*見える*ようにし、このコンテナの中ではそのディレクトリを `/temp`（ターゲット）という名前にする、という意味です。
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Types of mounts
+## マウントの種類
 
-You will notice that we set the mount `type=bind`, there are other types of mount that
-can be used in Docker (e.g. `volume` and `tmpfs`). We do not cover other types of mounts
-or the differences between these mount types in the course as it is more of an advanced
-topic. You can find more information on the different mount types in
-[the Docker documentation](https://docs.docker.com/storage/).
+マウントの `type=bind` を指定していることに気づいたかもしれません。Docker では、他の種類のマウント（`volume` や `tmpfs` など）も使えます。
+他の種類のマウントや、それらの違いは、より発展的な話題なので、このコースでは取り上げません。
+さまざまなマウントの種類についての詳しい情報は、[Docker のドキュメント](https://docs.docker.com/storage/)にあります。
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Let's try running the command now:
+では、コマンドを実行してみましょう:
 
 ```bash
 $ docker container run --mount type=bind,source=${PWD},target=/temp alice/alpine-python python3 sum.py
 ```
 
-But we get the same error!
+しかし、同じエラーが出てしまいます！
 
 ```output
 python3: can't open file '//sum.py': [Errno 2] No such file or directory
 ```
 
-This final piece is a bit tricky -- we really have to remember to put ourselves
-inside the container. Where is the `sum.py` file? It's in the directory that's been
-mapped to `/temp` -- so we need to include that in the path to the script. This
-command should give us what we need:
+この最後の部分は少しややこしいです。自分がコンテナの*中*にいるつもりになることを、しっかり意識する必要があります。
+`sum.py` ファイルはどこにあるでしょうか？ `/temp` にマップされたディレクトリの中にあるので、スクリプトへのパスにそれを含める必要があります。
+次のコマンドで、必要な結果が得られるはずです:
 
 ```bash
 $ docker container run --mount type=bind,source=${PWD},target=/temp alice/alpine-python python3 /temp/sum.py
 ```
 
-Note that if we create any files in the `/temp` directory while the container is
-running, these files will appear on our host filesystem in the original directory
-and will stay there even when the container stops.
+コンテナの実行中に `/temp` ディレクトリにファイルを作成すると、そのファイルはホストのファイルシステムの元のディレクトリに現れ、コンテナが停止した後もそこに残ることに注意してください。
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Other Commonly Used Docker Run Flags
+## その他のよく使われる Docker run のフラグ
 
-Docker run has many other useful flags to alter its function.
-A couple that are commonly used include `-w` and `-u`.
+Docker run には、動作を変えるための便利なフラグが他にもたくさんあります。
+よく使われるものとして、`-w` と `-u` があります。
 
-The `--workdir`/`-w` flag sets the working directory a.k.a. runs the command
-being executed inside the directory specified.
-For example, the following code would run the `pwd` command in a container
-started from the latest ubuntu image in the `/home/alice` directory and print
-`/home/alice`.  If the directory doesn't exist in the image it will create it.
+`--workdir`／`-w` フラグは、作業ディレクトリを設定します。つまり、実行するコマンドを、指定したディレクトリの中で実行します。
+例えば、次のコードは、最新の ubuntu イメージから起動したコンテナの `/home/alice` ディレクトリで `pwd` コマンドを実行し、`/home/alice` と表示します。
+ディレクトリがイメージの中に存在しない場合は、作成されます。
 
 ```
 docker container run -w /home/alice/ ubuntu pwd
 ```
 
-The `--user`/`-u` flag lets you specify the username you would like to run the
-container as.  This is helpful if you'd like to write files to a mounted folder
-and not write them as `root` but rather your own user identity and group.
-A common example of the `-u` flag is `--user $(id -u):$(id -g)` which will
-fetch the current user's ID and group and run the container as that user.
+`--user`／`-u` フラグは、コンテナを実行するユーザー名を指定します。
+マウントしたフォルダにファイルを書き込むときに、`root` ではなく、自分自身のユーザーとグループとして書き込みたい場合に便利です。
+`-u` フラグのよくある例は `--user $(id -u):$(id -g)` で、現在のユーザーの ID とグループを取得し、そのユーザーとしてコンテナを実行します。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Exercise: Explore the script
+## 演習: スクリプトを調べる
 
-What happens if you use the `docker container run` command above
-and put numbers after the script name?
+上の `docker container run` コマンドを使って、スクリプト名の後ろに数字を指定すると、何が起こりますか？
 
 :::::::::::::::  solution
 
 ## 解答
 
-This script comes from [the Python Wiki](https://wiki.python.org/moin/SimplePrograms)
-and is set to add all numbers
-that are passed to it as arguments.
+このスクリプトは [Python Wiki](https://wiki.python.org/moin/SimplePrograms) から引用したもので、引数として渡されたすべての数を足し合わせるようになっています。
 
 
 
@@ -214,25 +177,22 @@ that are passed to it as arguments.
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Exercise: Checking the options
+## 演習: オプションを確認する
 
-Our Docker command has gotten much longer! Can you go through each piece of
-the Docker command above and explain what it does? How would you characterize
-the key components of a Docker command?
+Docker コマンドがずいぶん長くなりました！ 上の Docker コマンドの各部分を順に見て、それぞれが何をしているか説明できますか？ Docker コマンドの主な構成要素は、どのように特徴づけられるでしょうか？
 
 :::::::::::::::  solution
 
 ## 解答
 
-Here's a breakdown of each piece of the command above
+上のコマンドの各部分の内訳は次のとおりです
 
-- `docker container run`: use Docker to run a container
-- `--mount type=bind,source=${PWD},target=/temp`: connect my current working directory (`${PWD}`) as a folder
-  inside the container called `/temp`
-- `alice/alpine-python`: name of the container image to use to run the container
-- `python3 /temp/sum.py`: what commands to run in the container
+- `docker container run`: Docker を使ってコンテナを実行する
+- `--mount type=bind,source=${PWD},target=/temp`: 現在の作業ディレクトリ（`${PWD}`）を、コンテナの中の `/temp` というフォルダとして接続する
+- `alice/alpine-python`: コンテナの実行に使うコンテナイメージの名前
+- `python3 /temp/sum.py`: コンテナの中で実行するコマンド
 
-More generally, every Docker command will have the form:
+より一般的には、Docker コマンドはすべて次の形になります:
 `docker [action] [docker options] [docker container image] [command to run inside]`
 
 :::::::::::::::::::::::::
@@ -241,23 +201,22 @@ More generally, every Docker command will have the form:
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Exercise: Interactive jobs
+## 演習: 対話的な作業
 
-Try using the directory mount option but run the container interactively.
-Can you find the folder that's connected to your host computer? What's inside?
+ディレクトリのマウントオプションを使いながら、コンテナを対話的に実行してみましょう。
+ホストコンピュータに接続されているフォルダを見つけられますか？ 中には何がありますか？
 
 :::::::::::::::  solution
 
 ## 解答
 
-The docker command to run the container interactively is:
+コンテナを対話的に実行する docker コマンドは次のとおりです:
 
 ```bash
 $ docker container run --mount type=bind,source=${PWD},target=/temp -it alice/alpine-python sh
 ```
 
-Once inside, you should be able to navigate to the `/temp` folder
-and see that its contents are the same as the files on your host computer:
+コンテナの中に入ったら、`/temp` フォルダに移動して、その中身がホストコンピュータ上のファイルと同じであることを確認できるはずです:
 
 ```bash
 /# cd /temp
@@ -268,17 +227,15 @@ and see that its contents are the same as the files on your host computer:
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Mounting a directory can be very useful when you want to run the software inside your container on many different input files.
-In other situations, you may want to save or archive an authoritative version of your data by adding it to the container image permanently.  That's what we will cover next.
+ディレクトリのマウントは、コンテナの中のソフトウェアを、さまざまな入力ファイルに対して実行したいときに、とても便利です。
+それ以外の状況では、データの決定版をコンテナイメージに永続的に追加して、保存・アーカイブしたい場合もあるでしょう。それを次に説明します。
 
-## Including your scripts and data within a container image
+## スクリプトとデータをコンテナイメージに含める
 
-Our next project will be to add our own files to a container image -- something you
-might want to do if you're sharing a finished analysis or just want to have
-an archived copy of your entire analysis including the data. Let's assume that we've finished with our `sum.py`
-script and want to add it to the container image itself.
+次の課題は、自分のファイルをコンテナイメージに追加することです。これは、完成した解析を共有する場合や、データを含む解析全体のアーカイブ用コピーを持っておきたい場合にしたくなることです。
+`sum.py` スクリプトが完成したとして、これをコンテナイメージそのものに追加したいとします。
 
-In your shell, you should still be in the `sum` folder in the `docker-intro` folder.
+シェルでは、まだ `docker-intro` フォルダの中の `sum` フォルダにいるはずです。
 
 ```bash
 $ pwd
@@ -288,15 +245,15 @@ $ pwd
 $ /Users/yourname/Desktop/docker-intro/sum
 ```
 
-Let's add a new line to the `Dockerfile` we've been using so far to create a copy of `sum.py`.
-We can do so by using the `COPY` keyword.
+これまで使ってきた `Dockerfile` に新しい行を追加して、`sum.py` のコピーを作成しましょう。
+これには `COPY` キーワードを使います。
 
 ```
 COPY sum.py /home
 ```
 
-This line will cause Docker to copy the file from your computer into the container's
-filesystem. Let's build the container image like before, but give it a different name:
+この行によって、Docker はファイルを自分のコンピュータからコンテナのファイルシステムにコピーします。
+前と同じようにコンテナイメージをビルドしますが、今回は別の名前を付けます:
 
 ```bash
 $ docker image build -t alice/alpine-sum .
@@ -304,45 +261,39 @@ $ docker image build -t alice/alpine-sum .
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## The Importance of Command Order in a Dockerfile
+## Dockerfile のコマンドの順序の重要性
 
-When you run `docker image build` it executes the build in the order specified
-in the `Dockerfile`.
-This order is important for rebuilding and you typically will want to put your `RUN`
-commands before your `COPY` commands.
+`docker image build` を実行すると、`Dockerfile` に書かれた順序でビルドが実行されます。
+この順序は再ビルドのときに重要で、通常は `RUN` コマンドを `COPY` コマンドより前に置きたいところです。
 
-Docker builds the layers of commands in order.
-This becomes important when you need to rebuild container images.
-If you change layers later in the `Dockerfile` and rebuild the container image, Docker doesn't need to
-rebuild the earlier layers but will instead used a stored (called "cached") version of
-those layers.
+Docker は、コマンドのレイヤーを順番にビルドします。
+これは、コンテナイメージを再ビルドする必要があるときに重要になります。
+`Dockerfile` の後ろのほうのレイヤーを変更してコンテナイメージを再ビルドした場合、Docker は、それより前のレイヤーを再ビルドする必要がなく、代わりに保存されている（「キャッシュ」と呼ばれます）レイヤーを使います。
 
-For example, in an instance where you wanted to copy `multiply.py` into the container
-image instead of `sum.py`.
-If the `COPY` line came before the `RUN` line, it would need to rebuild the whole image.
-If the `COPY` line came second then it would use the cached `RUN` layer from the previous
-build and then only rebuild the `COPY` layer.
+例えば、`sum.py` の代わりに `multiply.py` をコンテナイメージにコピーしたい場合を考えてみましょう。
+`COPY` の行が `RUN` の行より前にあると、イメージ全体を再ビルドする必要があります。
+`COPY` の行が後にあれば、前回のビルドでキャッシュされた `RUN` のレイヤーが使われ、`COPY` のレイヤーだけが再ビルドされます。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Exercise: Did it work?
+## 演習: うまくいきましたか？
 
-Can you remember how to run a container interactively? Try that with this one.
-Once inside, try running the Python script.
+コンテナを対話的に実行する方法を覚えていますか？ このコンテナイメージで試してみましょう。
+コンテナの中に入ったら、Python スクリプトを実行してみてください。
 
 :::::::::::::::  solution
 
 ## 解答
 
-You can start the container interactively like so:
+次のようにして、コンテナを対話的に起動できます:
 
 ```bash
 $ docker container run -it alice/alpine-sum sh
 ```
 
-You should be able to run the python command inside the container like this:
+コンテナの中では、次のように python コマンドを実行できるはずです:
 
 ```bash
 /# python3 /home/sum.py
@@ -352,58 +303,50 @@ You should be able to run the python command inside the container like this:
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-This `COPY` keyword can be used to place your own scripts or own data into a container image
-that you want to publish or use as a record. Note that it's not necessarily a good idea
-to put your scripts inside the container image if you're constantly changing or editing them.
-Then, referencing the scripts from outside the container is a good idea, as we
-did in the previous section. You also want to think carefully about size -- if you
-run `docker image ls` you'll see the size of each container image all the way on the right of
-the screen. The bigger your container image becomes, the harder it will be to easily download.
+この `COPY` キーワードを使うと、公開したり記録として使ったりしたいコンテナイメージに、自分のスクリプトやデータを入れることができます。
+ただし、スクリプトを絶えず変更・編集している場合は、スクリプトをコンテナイメージの中に入れるのは、必ずしもよい考えではありません。
+その場合は、前のセクションで行ったように、コンテナの外からスクリプトを参照するのがよいでしょう。
+サイズについても慎重に考える必要があります。`docker image ls` を実行すると、画面の右端に各コンテナイメージのサイズが表示されます。
+コンテナイメージが大きくなるほど、手軽にダウンロードするのが難しくなります。
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Security Warning
+## セキュリティに関する警告
 
-Login credentials including passwords, tokens, secure access tokens or other secrets
-must never be stored in a container. If secrets are stored, they are at high risk to
-be found and exploited when made public.
+パスワード、トークン、セキュアアクセストークンなどのログイン認証情報やその他の機密情報を、コンテナに保存してはいけません。
+機密情報を保存すると、公開されたときに見つかって悪用される危険性が高くなります。
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Copying alternatives
+## コピーの代替手段
 
-Another trick for getting your own files into a container image is by using the `RUN`
-keyword and downloading the files from the internet. For example, if your code
-is in a GitHub repository, you could include this statement in your Dockerfile
-to download the latest version every time you build the container image:
+自分のファイルをコンテナイメージに入れるもう一つの方法は、`RUN` キーワードを使って、インターネットからファイルをダウンロードすることです。
+例えば、コードが GitHub リポジトリにある場合は、Dockerfile に次の文を含めると、コンテナイメージをビルドするたびに最新バージョンをダウンロードできます:
 
 ```
 RUN git clone https://github.com/alice/mycode
 ```
 
-Similarly, the `wget` command can be used to download any file publicly available
-on the internet:
+同様に、`wget` コマンドを使えば、インターネットで公開されている任意のファイルをダウンロードできます:
 
 ```
 RUN wget ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.10.0/ncbi-blast-2.10.0+-x64-linux.tar.gz
 ```
 
-Note that the above `RUN` examples depend on commands (`git` and `wget` respectively) that
-must be available within your container: Linux distributions such as Alpine may require you to
-install such commands before using them within `RUN` statements.
+上の `RUN` の例は、それぞれ（`git` と `wget` という）コマンドに依存しており、これらのコマンドがコンテナの中で使える必要があることに注意してください。Alpine などの Linux ディストリビューションでは、`RUN` 文の中で使う前に、そのようなコマンドをインストールする必要がある場合があります。
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-## More fancy `Dockerfile` options (optional, for presentation or as exercises)
+## `Dockerfile` のさらに高度なオプション（任意。発表や演習用）
 
-We can expand on the example above to make our container image even more "automatic".
-Here are some ideas:
+上の例を発展させて、コンテナイメージをさらに「自動的」にできます。
+いくつかのアイデアを紹介します:
 
-### Make the `sum.py` script run automatically
+### `sum.py` スクリプトを自動的に実行する
 
 ```
 FROM alpine
@@ -414,22 +357,21 @@ COPY sum.py /home
 CMD ["python3", "/home/sum.py"]
 ```
 
-Build and test it:
+ビルドしてテストします:
 
 ```bash
 $ docker image build -t alpine-sum:v1 .
 $ docker container run alpine-sum:v1
 ```
 
-You'll notice that you can run the container without arguments just fine,
-resulting in `sum = 0`, but this is boring. Supplying arguments however
-doesn't work:
+引数なしでコンテナを実行しても問題なく動作し、`sum = 0` という結果になりますが、これでは面白くありません。
+しかし、引数を渡してもうまくいきません:
 
 ```bash
 docker container run alpine-sum:v1 10 11 12
 ```
 
-results in
+その結果は次のようになります
 
 ```output
 docker: Error response from daemon: OCI runtime create failed:
@@ -437,12 +379,8 @@ container_linux.go:349: starting container process caused "exec:
 \"10\": executable file not found in $PATH": unknown.
 ```
 
-This is because the arguments `10 11 12` are interpreted as a
-*command* that replaces the default command given by `CMD ["python3", "/home/sum.py"]` in the image.
-
-To achieve the goal of having a command that *always* runs when a
-container is run from the container image *and* can be passed the arguments given on the
-command line, use the keyword `ENTRYPOINT` in the `Dockerfile`.
+これは、引数 `10 11 12` が、イメージの中の `CMD ["python3", "/home/sum.py"]` で指定されたデフォルトのコマンドを置き換える*コマンド*として解釈されるためです。
+コンテナイメージからコンテナを実行するときに*常に*実行され、*かつ*コマンドラインで指定された引数を渡せるコマンドを実現するには、`Dockerfile` で `ENTRYPOINT` キーワードを使います。
 
 ```
 FROM alpine
@@ -459,7 +397,7 @@ ENTRYPOINT ["python3", "/home/sum.py"]
 CMD ["10", "11"]
 ```
 
-Build and test it:
+ビルドしてテストします:
 
 ```bash
 $ docker image build -t alpine-sum:v2 .
@@ -471,24 +409,22 @@ $ docker container run alpine-sum:v2 12 13 14
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Overriding the ENTRYPOINT
+## ENTRYPOINT を上書きする
 
-Sometimes you don't want to run the
-image's `ENTRYPOINT`. For example if you have a specialized container image
-that does only sums, but you need an interactive shell to examine
-the container:
+イメージの `ENTRYPOINT` を実行したくない場合もあります。
+例えば、足し算だけを行う特殊なコンテナイメージがあり、コンテナを調べるために対話的なシェルが必要な場合です:
 
 ```bash
 $ docker container run -it alpine-sum:v2 /bin/sh
 ```
 
-will yield
+とすると、次のようになります
 
 ```output
 Please supply integer arguments
 ```
 
-You need to override the `ENTRYPOINT` statement in the container image like so:
+次のようにして、コンテナイメージの `ENTRYPOINT` 文を上書きする必要があります:
 
 ```bash
 $ docker container run -it --entrypoint /bin/sh alpine-sum:v2
@@ -496,7 +432,7 @@ $ docker container run -it --entrypoint /bin/sh alpine-sum:v2
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-### Add the `sum.py` script to the `PATH` so you can run it directly:
+### `sum.py` スクリプトを `PATH` に追加して、直接実行できるようにする:
 
 ```
 FROM alpine
@@ -510,7 +446,7 @@ RUN chmod +x /home/sum.py
 ENV PATH /home:$PATH
 ```
 
-Build and test it:
+ビルドしてテストします:
 
 ```bash
 $ docker image build -t alpine-sum:v3 .
@@ -519,12 +455,10 @@ $ docker container run alpine-sum:v3 sum.py 1 2 3 4
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Best practices for writing Dockerfiles
+## Dockerfile を書くときのベストプラクティス
 
-Take a look at Nüst et al.'s "[*Ten simple rules for writing Dockerfiles for reproducible data science*](https://doi.org/10.1371/journal.pcbi.1008316)" [1]
-for some great examples of best practices to use when writing Dockerfiles.
-The [GitHub repository](https://github.com/nuest/ten-simple-rules-dockerfiles) associated with the paper also has a set of [example `Dockerfile`s](https://github.com/nuest/ten-simple-rules-dockerfiles/tree/master/examples)
-demonstrating how the rules highlighted by the paper can be applied.
+Dockerfile を書くときに使えるベストプラクティスの優れた例として、Nüst らによる「[*Ten simple rules for writing Dockerfiles for reproducible data science*](https://doi.org/10.1371/journal.pcbi.1008316)」（英語）[1] を見てみてください。
+この論文に関連する [GitHub リポジトリ](https://github.com/nuest/ten-simple-rules-dockerfiles)にも、論文で強調されているルールをどのように適用できるかを示す、[`Dockerfile` の例](https://github.com/nuest/ten-simple-rules-dockerfiles/tree/master/examples)がまとめられています。
 
 <small>[1] Nüst D, Sochat V, Marwick B, Eglen SJ, Head T, et al. (2020) Ten simple rules for writing Dockerfiles for reproducible data science. PLOS Computational Biology 16(11): e1008316. [https://doi.org/10.1371/journal.pcbi.1008316](https://doi.org/10.1371/journal.pcbi.1008316)</small>
 
@@ -535,8 +469,8 @@ demonstrating how the rules highlighted by the paper can be applied.
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
-- Docker allows containers to read and write files from the Docker host.
-- You can include files from your Docker host into your Docker container images by using the `COPY` instruction in your `Dockerfile`.
+- Docker では、コンテナから Docker ホストのファイルを読み書きできます。
+- `Dockerfile` の `COPY` 命令を使うと、Docker ホストのファイルを Docker コンテナイメージに含めることができます。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
