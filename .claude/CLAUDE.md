@@ -42,3 +42,15 @@ repo.
   registry = レジストリ, host = ホスト, build = ビルド, tag = タグ,
   volume = ボリューム, bind mount = バインドマウント, base image = ベースイメージ,
   virtualization = 仮想化, shell = シェル, image layer = レイヤー.
+- This file lives in `.claude/` on purpose: sandpaper publishes every other
+  root-level `.md` as a site page (it would appear as `CLAUDE.html`).
+- `README.md` and `CONTRIBUTING.md` are reserved by sandpaper and never rendered
+  on the site, so they are not translated. `CODE_OF_CONDUCT.md` and `LICENSE.md`
+  are rendered but kept in English (legal text); the overlay copies are identical
+  to upstream.
+- Link texts that point to English-only resources get a trailing `（英語）`.
+- "Report an issue / pull request" links in the translated text point to
+  `swcarpentry-ja/docker-introduction`, not upstream.
+- Translation helper scripts used in the first pass (whitespace-insensitive
+  find/replace of prose so code blocks stay byte-identical) were throwaway and are
+  not kept; run `check_translation.R ja` after every edit instead.
