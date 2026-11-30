@@ -1,197 +1,170 @@
 ---
-title: Introducing Containers
+title: コンテナの紹介
 teaching: 20
 exercises: 5
 ---
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Show how software depending on other software leads to configuration management problems.
-- Identify the problems that software installation can pose for research.
-- Explain the advantages of containerization.
-- Explain how using containers can solve software configuration problems
+- ソフトウェアが他のソフトウェアに依存していることが、構成管理の問題につながることを示す
+- ソフトウェアのインストールが研究に引き起こしうる問題を特定する
+- コンテナ化の利点を説明する
+- コンテナを使ってソフトウェアの構成の問題をどのように解決できるかを説明する
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
-- What are containers, and why might they be useful to me?
+- コンテナとは何で、なぜ役に立つのでしょうか？
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Learning about Docker Containers
+## Docker コンテナについて学ぶ
 
-The Australian Research Data Commons has produced a short introductory video
-about Docker containers that covers many of the points below. Watch it before
-or after you go through this section to reinforce your understanding!
+オーストラリア研究データ・コモンズ（Australian Research Data Commons）は、以下の内容の多くを取り上げた、Docker コンテナに関する短い紹介ビデオを制作しています。
+このセクションの前後にぜひ視聴して、理解を深めてください！
 
-[How can software containers help your research?](https://www.youtube.com/watch?v=HelrQnm3v4g)
+[How can software containers help your research?](https://www.youtube.com/watch?v=HelrQnm3v4g)（英語）
 
 Australian Research Data Commons, 2021. *How can software containers help your research?*. [video] Available at: [https://www.youtube.com/watch?v=HelrQnm3v4g](https://www.youtube.com/watch?v=HelrQnm3v4g) DOI: [http://doi.org/10.5281/zenodo.5091260](https://doi.org/10.5281/zenodo.5091260)
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Scientific Software Challenges
+## 科学ソフトウェアの課題
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## What's Your Experience?
+## あなたの経験は？
 
-Take a minute to think about challenges that you have experienced in using
-scientific software (or software in general!) for your research. Then,
-share with your neighbors and try to come up with a list of common gripes or
-challenges.
+研究で科学ソフトウェア（あるいはソフトウェア全般！）を使うときに経験した課題について、少し考えてみましょう。
+その後、隣の人と共有して、よくある不満や課題のリストを作ってみましょう。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## What is a software *dependency*?
+## ソフトウェアの*依存関係*とは？
 
-We will mention software *dependencies* a lot in this section of the workshop
-so it is good to clarify this term up front. A software dependency is a
-relationship between software components where one component relies on the
-other to work properly. For example, if a software application uses a library
-to query a database, the application depends on that library.
+このワークショップのこのセクションでは、ソフトウェアの*依存関係*という言葉が何度も出てくるので、最初にこの用語をはっきりさせておくとよいでしょう。
+ソフトウェアの依存関係とは、あるコンポーネントが正しく動作するために別のコンポーネントを必要とする、ソフトウェアコンポーネント間の関係のことです。
+例えば、あるソフトウェアアプリケーションがデータベースに問い合わせるためにライブラリを使っている場合、そのアプリケーションはそのライブラリに依存しています。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-You may have come up with some of the following:
+次のようなことが挙がったかもしれません:
 
-- you want to use software that doesn't exist for the operating system (Mac, Windows, Linux) you'd prefer.
-- you struggle with installing a software tool because you have to install a number of other dependencies first. Those dependencies, in turn, require *other* things, and so on (i.e. combinatoric explosion).
-- the software you're setting up involves many dependencies and only a subset of all possible versions of those dependencies actually works as desired.
-- you're not actually sure what version of the software you're using because the install process was so circuitous.
-- you and a colleague are using the same software but get different results because you have installed different versions and/or are using different operating systems.
-- you installed everything correctly on your computer but now need to install it on a colleague's computer/campus computing cluster/etc.
-- you've written a package for other people to use but a lot of your users frequently have trouble with installation.
-- you need to reproduce a research project from a former colleague and the software used was on a system you no longer have access to.
+- 使いたいオペレーティングシステム（Mac、Windows、Linux）向けのソフトウェアが存在しない。
+- ソフトウェアツールをインストールするのに、先に多くの依存関係をインストールしなければならず、苦労する。しかもそれらの依存関係が*別の*ものを必要とし、さらにその先も続く（いわゆる組み合わせ爆発）。
+- セットアップしようとしているソフトウェアには多くの依存関係があり、それらのバージョンの組み合わせのうち、期待どおりに動くのはごく一部だけである。
+- インストールの過程が複雑すぎて、実際にどのバージョンのソフトウェアを使っているのかよくわからない。
+- 同僚と同じソフトウェアを使っているのに、インストールしたバージョンやオペレーティングシステムが違うために、異なる結果になる。
+- 自分のコンピュータには正しくインストールできたが、今度は同僚のコンピュータや大学の計算クラスタなどにインストールする必要がある。
+- 他の人が使うためのパッケージを書いたが、多くのユーザーがインストールでたびたびつまずく。
+- 以前の同僚の研究プロジェクトを再現する必要があるが、使われていたソフトウェアは、もうアクセスできないシステム上にあった。
 
-A lot of these characteristics boil down to one fact: the main program you want
-to use likely depends on many, many, different other programs (including the
-operating system!), creating a very complex, and often fragile system. One change
-or missing piece may stop the whole thing from working or break something that was
-already running. It's no surprise that this situation is sometimes
-informally termed **dependency hell**.
+こうした特徴の多くは、次の一つの事実に行き着きます。使いたいメインのプログラムは、おそらく（オペレーティングシステムを含む）他の非常に多くのプログラムに依存しており、とても複雑で、しばしば壊れやすいシステムになっているということです。
+一つ変更したり、一つ欠けたりするだけで、全体が動かなくなったり、すでに動いていたものが壊れたりすることがあります。
+この状況が、非公式に**依存関係地獄**（dependency hell）と呼ばれることがあるのも不思議ではありません。
 
 
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Software and Science
+## ソフトウェアと科学
 
-Again, take a minute to think about how the software challenges we've discussed
-could impact (or have impacted!) the quality of your work.
-Share your thoughts with your neighbors. What can go wrong if our software
-doesn't work?
+ここでもう一度、これまでに話した、ソフトウェアに関する課題が、あなたの研究の質にどのような影響を与えうるか（または与えたか！）について、少し考えてみましょう。
+考えたことを隣の人と共有してください。
+ソフトウェアが動かないと、何がうまくいかなくなる可能性があるでしょうか？
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Unsurprisingly, software installation and configuration challenges can have
-negative consequences for research:
+当然ながら、ソフトウェアのインストールや構成の課題は、研究に悪影響を及ぼすことがあります:
 
-- you can't use a specific tool at all, because it's not available or installable.
-- you can't reproduce your results because you're not sure what tools you're actually using.
-- you can't access extra/newer resources because you're not able to replicate your software set up.
-- others cannot validate and/or build upon your work because they cannot recreate your system's unique configuration.
+- 特定のツールが入手できない、あるいはインストールできないために、まったく使えない。
+- 実際にどのツールを使っているのかがはっきりしないため、結果を再現できない。
+- ソフトウェア環境を複製できないために、追加の、あるいはより新しいリソースにアクセスできない。
+- 他の人が、あなたのシステム固有の構成を再現できないために、あなたの研究を検証したり、それを土台に発展させたりできない。
 
-Thankfully there are ways to get underneath (a lot of) this mess: containers
-to the rescue! Containers provide a way to package up software dependencies
-and access to resources such as files and communications networks in a uniform manner.
+ありがたいことに、この（多くの）混乱の根底に迫る方法があります。それがコンテナです！
+コンテナを使うと、ソフトウェアの依存関係や、ファイルや通信ネットワークなどのリソースへのアクセスを、統一された方法でパッケージ化できます。
 
-## What is a Container?
+## コンテナとは？
 
-Imagine you want to install some research software but don't want to take the chance of making a mess of your existing system by installing a bunch of additional stuff (libraries/dependencies/etc.).
-You don't want to buy a whole new computer because it's too expensive.
-What if, instead, you could have another independent filesystem and running operating system that you could access from your main computer, and that is actually stored within this existing computer?
+研究用のソフトウェアをインストールしたいけれど、たくさんの追加ソフトウェア（ライブラリや依存関係など）をインストールして、今のシステムをめちゃくちゃにしてしまう危険は冒したくない、と想像してみてください。
+新しいコンピュータを丸ごと買うのは高すぎます。
+その代わりに、メインのコンピュータからアクセスできる、独立したファイルシステムと動作中のオペレーティングシステムを、実際にはその既存のコンピュータの中に保存して持てたらどうでしょうか？
 
-More concretely, Docker Inc use the following definition of a container:
+より具体的には、Docker 社はコンテナを次のように定義しています:
 
-> A container is a standard unit of software that packages up code and all its dependencies so the application runs reliably from one computing environment to another.
+> コンテナとは、コードとそのすべての依存関係をまとめて、アプリケーションがあるコンピューティング環境から別の環境へ移っても確実に動作するようにする、ソフトウェアの標準的な単位です。
+> （原文: A container is a standard unit of software that packages up code and all its dependencies so the application runs reliably from one computing environment to another.）
 
 <https://www.docker.com/resources/what-container/>
 
-The term container can be usefully considered with reference to shipping containers.
-Before shipping containers were developed, packing and unpacking cargo ships was time consuming and error prone, with high potential for different clients' goods to become mixed up. 
-Just like shipping containers keep things together that should stay together, software containers standardize the description and creation of a complete software system: you can drop a container into any computer with the container software installed (the 'container host'), and it should *just work*.
+コンテナという用語は、貨物コンテナ（輸送用コンテナ）になぞらえて考えると役に立ちます。
+貨物コンテナが開発される前は、貨物船への積み込みと荷下ろしに時間がかかり、ミスも起こりやすく、異なる顧客の荷物が混ざってしまう可能性が高くなっていました。
+貨物コンテナが、一緒にしておくべきものをまとめておくのと同じように、ソフトウェアコンテナは、完全なソフトウェアシステムの記述と作成を標準化します。コンテナソフトウェアがインストールされているコンピュータ（「コンテナホスト」）であれば、どのコンピュータにもコンテナを置くことができ、それで*そのまま動く*はずです。
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Virtualization
+## 仮想化
 
-Containers are an example of what's called **virtualization** -- having a
-second virtual computer running and accessible from a main or **host**
-computer. Another example of virtualization are **virtual machines** or
-VMs. A virtual machine typically contains a whole copy of an operating system in
-addition to its own filesystem and has to get booted up in the same way
-a computer would.
-A container is considered a lightweight version of a virtual machine;
-underneath, the container is (usually) using the Linux kernel and simply has some
-flavour of Linux + the filesystem inside.
+コンテナは、**仮想化**と呼ばれるものの一例です。仮想化とは、メインのコンピュータ（**ホスト**）から、第二の仮想的なコンピュータを動かし、アクセスできるようにすることです。
+仮想化のもう一つの例が、**仮想マシン**（VM）です。
+仮想マシンは通常、独自のファイルシステムに加えて、オペレーティングシステムのコピーをまるごと含んでおり、コンピュータと同じように起動する必要があります。
+コンテナは、仮想マシンの軽量版と考えられています。
+内部では、コンテナは（通常）Linux カーネルを使っており、ある種の Linux とその中のファイルシステムを持っているだけです。
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 
-## What is Docker?
+## Docker とは？
 
-[Docker][Docker] is a tool that allows you to build and run containers.
-It's not the only tool that can create containers, but is the one we've chosen for this workshop.
+[Docker][Docker] は、コンテナをビルドして実行するためのツールです。
+コンテナを作成できるツールは Docker だけではありませんが、このワークショップでは Docker を採用しています。
 
-## Container Images
+## コンテナイメージ
 
-One final term: while the **container** is an alternative filesystem layer that you
-can access and run from your computer, the **container image** is the 'recipe' or template
-for a container. The container image has all the required information to start
-up a running copy of the container. A running container tends to be transient
-and can be started and shut down. The container image is more long-lived, as a definition for the container.
-You could think of the container image like a cookie cutter -- it
-can be used to create multiple copies of the same shape (or container)
-and is relatively unchanging, where cookies come and go. If you want a
-different type of container (cookie) you need a different container image (cookie cutter).
+最後にもう一つ用語を紹介します。**コンテナ**は、自分のコンピュータからアクセスして実行できる、別のファイルシステムの層です。それに対して**コンテナイメージ**は、コンテナの「レシピ」、つまりテンプレートです。
+コンテナイメージには、コンテナの動作中のコピーを起動するために必要な情報がすべて含まれています。
+動作中のコンテナは一時的なもので、起動したり終了したりできる傾向があります。
+コンテナイメージは、コンテナの定義として、より長く存続します。
+コンテナイメージは、クッキーの型抜きのようなものと考えることができます。同じ形（つまりコンテナ）のコピーを複数作ることができ、比較的変わりません。一方、クッキーは現れては消えていきます。
+別の種類のコンテナ（クッキー）が欲しければ、別のコンテナイメージ（型抜き）が必要です。
 
-![](fig/containers-cookie-cutter.png){alt='An image comparing using a cookie cutter to the container workflow'}
+![](fig/containers-cookie-cutter.png){alt='クッキーの型抜きの使い方と、コンテナのワークフローを比較した画像'}
 
-## Putting the Pieces Together
+## ここまでのまとめ
 
-Think back to some of the challenges we described at the beginning. The many layers
-of scientific software installations make it hard to install and re-install
-scientific software -- which ultimately, hinders reliability and reproducibility.
+冒頭で説明した課題のいくつかを思い出してください。
+科学ソフトウェアのインストールには多くの層があるため、科学ソフトウェアのインストールや再インストールが難しくなり、結果として信頼性や再現性が損なわれています。
 
-But now, think about what a container is -- a self-contained, complete, separate
-computer filesystem. What advantages are there if you put your scientific software
-tools into containers?
+では、コンテナとは何かを考えてみてください。それは、自己完結した、完全で、独立したコンピュータのファイルシステムです。
+科学ソフトウェアのツールをコンテナに入れると、どのような利点があるでしょうか？
 
-This solves several of our problems:
+これによって、いくつかの問題が解決されます:
 
-- documentation -- there is a clear record of what software and software dependencies were used, from bottom to top.
-- portability -- the container can be used on any computer that has Docker installed -- it doesn't matter whether the computer is Mac, Windows or Linux-based.
-- reproducibility -- you can use the exact same software and environment on your computer and on other resources (like a large-scale computing cluster).
-- configurability -- containers can be sized to take advantage of more resources (memory, CPU, etc.) on large systems (clusters) or less, depending on the circumstances.
+- ドキュメント化 -- どのソフトウェアとその依存関係が使われたかが、下から上まで明確に記録される。
+- 可搬性 -- Docker がインストールされているコンピュータであれば、Mac、Windows、Linux のどれであるかにかかわらず、コンテナを使える。
+- 再現性 -- 自分のコンピュータでも、（大規模な計算クラスタのような）他のリソースでも、まったく同じソフトウェアと環境を使える。
+- 構成のしやすさ -- 状況に応じて、大規模なシステム（クラスタ）ではより多くのリソース（メモリや CPU など）を活用できるように、あるいは少なくなるように、コンテナのサイズを調整できる。
 
-The rest of this workshop will show you how to download and run containers from pre-existing
-container images on your own computer, and how to create and share your own container images.
+このワークショップの残りの部分では、既存のコンテナイメージからコンテナをダウンロードして自分のコンピュータで実行する方法と、自分のコンテナイメージを作成して共有する方法を紹介します。
 
-## Use cases for containers
+## コンテナの利用例
 
-Now that we have discussed a little bit about containers -- what they do and the
-issues they attempt to address -- you may be able to think of a few potential use
-cases in your area of work. Some examples of common use cases for containers in
-a research context include:
+ここまで、コンテナについて、つまりコンテナが何をするのか、どのような問題を解決しようとしているのかを少し説明してきました。
+自分の仕事の分野での、いくつかの利用例が思い浮かぶかもしれません。
+研究の場でよくあるコンテナの利用例には、次のようなものがあります:
 
-- Using containers solely on your own computer to use a specific software tool
-  or to test out a tool (possibly to avoid a difficult and complex installation
-  process, to save your time or to avoid dependency hell).
-- Creating a `Dockerfile` that generates a container image with software that you
-  specify installed, then sharing a container image generated using this Dockerfile with
-  your collaborators for use on their computers or a remote computing resource
-  (e.g. cloud-based or HPC system).
-- Archiving the container images so you can repeat analysis/modelling using the
-  same software and configuration in the future -- capturing your workflow.
+- 特定のソフトウェアツールを使うため、あるいはツールを試してみるために、自分のコンピュータだけでコンテナを使う（難しく複雑なインストール作業を避けたり、時間を節約したり、依存関係地獄を避けたりするためかもしれません）。
+- 指定したソフトウェアがインストールされたコンテナイメージを生成する `Dockerfile` を作成し、その Dockerfile から生成したコンテナイメージを、共同研究者が自分のコンピュータや遠隔の計算リソース（クラウドや HPC システムなど）で使えるように共有する。
+- コンテナイメージをアーカイブして、将来、同じソフトウェアと構成を使って解析やモデリングを繰り返せるようにする -- ワークフローを記録する。
 
 
 
@@ -200,12 +173,12 @@ a research context include:
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
-- Almost all software depends on other software components to function, but these components have independent evolutionary paths.
-- Small environments that contain only the software that is needed for a given task are easier to replicate and maintain.
-- Critical systems that cannot be upgraded, due to cost, difficulty, etc. need to be reproduced on newer systems in a maintainable and self-documented way.
-- Virtualization allows multiple environments to run on a single computer.
-- Containerization improves upon the virtualization of whole computers by allowing efficient management of the host computer's memory and storage resources.
-- Containers are built from 'recipes' that define the required set of software components and the instructions necessary to build/install them within a container image.
-- Docker is just one software platform that can create containers and the resources they use.
+- ほとんどすべてのソフトウェアは、動作するために他のソフトウェアコンポーネントに依存していますが、これらのコンポーネントはそれぞれ独立して進化していきます。
+- 特定の作業に必要なソフトウェアだけを含む小さな環境は、複製や保守が容易です。
+- コスト、難しさなどの理由でアップグレードできない重要なシステムは、保守しやすく、自己文書化された方法で、より新しいシステム上に再現する必要があります。
+- 仮想化によって、1 台のコンピュータで複数の環境を動かせます。
+- コンテナ化は、ホストコンピュータのメモリやストレージのリソースを効率的に管理できるようにすることで、コンピュータ全体の仮想化を改良したものです。
+- コンテナは、必要なソフトウェアコンポーネントと、それらをコンテナイメージ内にビルド／インストールするための手順を定義した「レシピ」から作られます。
+- Docker は、コンテナと、コンテナが使うリソースを作成できるソフトウェアプラットフォームの一つにすぎません。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
