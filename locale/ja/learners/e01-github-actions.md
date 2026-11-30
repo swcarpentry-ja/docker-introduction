@@ -1,132 +1,116 @@
 ---
-title: Using Docker with GitHub Actions
+title: GitHub Actions で Docker を使う
 teaching: 30
 exercises: 0
-questions: How do I use Docker from GitHub Actions?
+questions: GitHub Actions から Docker を使うには、どうすればよいですか？
 objectives:
-- Generate web content to host via GitHub Pages using Pandoc
-- Raise awareness of how Docker can be used via cloud services
-keypoints: You can call any Docker image from a GitHub action
+- Pandoc を使って、GitHub Pages でホストするウェブコンテンツを生成する
+- クラウドサービスを通じて Docker をどのように使えるかを知る
+keypoints: GitHub Actions からは、任意の Docker イメージを呼び出せます。
 ---
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-This lesson can be taught as a replacement of the episode "Containers on the Cloud".
-Participants should have experience working with `git` and GitHub.
+このレッスンは、エピソード「クラウドでコンテナを作る」の代わりとして教えることができます。
+参加者は、`git` と GitHub を使った経験がある必要があります。
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Docker has become an industry standard in providing run-time environments to cloud services. This
-lesson shows how you can use Docker images inside GitHub Actions. Our specific
-example will show a
-neat way to build a simple website that goes with any project you might have going.
+Docker は、クラウドサービスに実行環境を提供するための業界標準になっています。
+このレッスンでは、GitHub Actions の中で Docker イメージを使う方法を紹介します。
+具体的な例として、進行中のどのプロジェクトにも付けられる、簡単なウェブサイトを作る気の利いた方法を示します。
 
 # GitHub Actions
 
-GitHub Actions provide a means of automating repetitive tasks to support maintaining software projects.
-Some examples include:
+GitHub Actions は、ソフトウェアプロジェクトの保守を支える、繰り返し作業を自動化する手段です。
+例えば、次のようなものがあります:
 
-- Testing if your software works correctly (Continuous Integration)
-- Building components for distribution to your users (Continuous Deployment)
-- Building documentation
+- ソフトウェアが正しく動作するかをテストする（継続的インテグレーション）
+- 利用者に配布するためのコンポーネントをビルドする（継続的デプロイ）
+- ドキュメントをビルドする
 
-These are tasks that you could do on your own computer, but consider the following cases:
+これらは自分のコンピュータでもできる作業ですが、次のような場合を考えてみましょう:
 
-- Your software works on your computer, but you forgot to mention this one crucial package that
-  is required for correct operation.
-- Your software used to work, but since the last update something broke.
-- Someone else contributed to your package but didn't run the same version of the document
-  converter: the documentation looks different now.
+- ソフトウェアは自分のコンピュータでは動作するが、正しく動作するために必要な、ある重要なパッケージについて書き忘れていた。
+- ソフトウェアはかつて動作していたが、前回の更新以降、何かが壊れた。
+- 他の誰かがパッケージに貢献してくれたが、ドキュメントコンバーターのバージョンが違ったため、ドキュメントの見た目が変わってしまった。
 
-These are just some of the bad things that may happen.  To address these issues,
-it is often desirable to have a consistent, controlled
-environment in which to run these tasks, collectively known as CI/CD. GitHub can perform these
-actions for you. You configure GitHub Actions by providing a workflow configuration file (in YAML format) that 
-GitHub Actions reads and runs. The tasks are run, behind the scenes, inside Docker containers.
-If your project is open source, this service is entirely
-free of charge. Competing platforms have similar services for which the syntax may vary slightly,
-but they are all grounded in the use of some form of containers (Docker or otherwise). We will
-demonstrate the use of a Docker container in deploying a small website presenting a GitHub
-project.
+これらは、起こりうる悪いことのほんの一例です。
+こうした問題に対処するには、CI/CD と総称されるこれらの作業を実行するための、一貫性のある、管理された環境があることが望ましいです。
+GitHub は、こうした作業を代わりに実行できます。
+GitHub Actions を設定するには、GitHub Actions が読み込んで実行する、ワークフローの設定ファイル（YAML 形式）を用意します。
+作業は、裏側で Docker コンテナの中で実行されます。
+プロジェクトがオープンソースであれば、このサービスは完全に無料です。
+競合するプラットフォームにも、構文が少し異なる同様のサービスがありますが、いずれも何らかの形のコンテナ（Docker などのコンテナ）の利用を基盤としています。
+ここでは、GitHub プロジェクトを紹介する小さなウェブサイトをデプロイするために、Docker コンテナを使う例を示します。
 
-# Building content for deployment via GitHub Pages with Pandoc
+# Pandoc で GitHub Pages にデプロイするコンテンツをビルドする
 
-Suppose you have a GitHub project with a README.md file and would like to turn it into HTML to host
-as a web page via GitHub Pages. A common problem in documenting and testing software is to keep relevant content in
-a single location. In a GitHub project this location is the README, however it will look a lot more
-professional if you also have a custom website where people can find downloads, documentation
-etc. This website could become part of a larger portfolio of all your projects on GitHub.
+README.md ファイルがある GitHub プロジェクトがあり、それを HTML に変換して、GitHub Pages でウェブページとしてホストしたいとします。
+ソフトウェアのドキュメント作成やテストでよくある問題は、関連する内容を一か所にまとめておくことです。
+GitHub プロジェクトでは、その場所は README ですが、ダウンロードやドキュメントなどを見つけられる独自のウェブサイトもあれば、ずっと専門的な印象になります。
+このウェブサイトは、GitHub 上のすべてのプロジェクトをまとめた、より大きなポートフォリオの一部にもなりえます。
+プロジェクトの他の部分を更新するたびに、このようなページが自動的に更新されると便利です。
 
-It would be nice if such a page was updated automatically every time you update other
-parts of the project.
-
-A fabulous tool for building web content from Markdown files is Pandoc. You could call it the swiss
-army knife of document conversion: it is very, very versatile. In this instance we will only use
-its most basic operation. (If you are familiar with RMarkdown: Pandoc is what powers RMarkdown).
+Markdown ファイルからウェブコンテンツを作るための素晴らしいツールが Pandoc です。
+文書変換の十徳ナイフと呼べるほど、非常に多機能です。
+ここでは、最も基本的な操作だけを使います。（RMarkdown に慣れている方へ: RMarkdown を支えているのが Pandoc です。）
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Why Pandoc?
+## なぜ Pandoc なのか？
 
-There are other engines that can do this for you, but here are some features that win some people
-over:
+同じことができる他のエンジンもありますが、一部の人が Pandoc を選ぶ理由となる特長を紹介します:
 
-- Supports citations (from BibTeX or CSL database)
-- Rendered equations (using MathJax, optionally numbered)
-- Code highlighting
-- Highly customizable
+- （BibTeX や CSL データベースからの）引用に対応している
+- （MathJax を使った）数式のレンダリング（必要に応じて番号付け可能）
+- コードのハイライト
+- 高いカスタマイズ性
   
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-We take you through the process of creating a project on GitHub from scratch,
-converting the README.md file to HTML format and then uploading it to a separate
-`gh-pages` branch within the GitHub project. First let's take a look at
-what the end product will look like. We have a project ([example
-here](https://github.com/jhidding/readme-pages)) with a `main` branch that includes a README.md file.
+GitHub でプロジェクトをゼロから作成し、README.md ファイルを HTML 形式に変換して、GitHub プロジェクトの別の `gh-pages` ブランチにアップロードするまでの流れを説明します。
+まず、最終的な成果物がどのようなものになるかを見てみましょう。
+`main` ブランチに README.md ファイルがあるプロジェクト（[こちらが例](https://github.com/jhidding/readme-pages)）があります。
 
-![](fig/github-main-branch.png){alt='A GitHub project with a README' width="90%"}
+![](fig/github-main-branch.png){alt='README がある GitHub プロジェクト' width="90%"}
 
-We can use Pandoc to turn this README.md file into a simple static website.
+Pandoc を使って、この README.md ファイルを、簡単な静的ウェブサイトに変換できます。
 
-![](fig/github-io-pages.png){alt='Rendered GitHub Pages' width="90%"}
+![](fig/github-io-pages.png){alt='レンダリングされた GitHub Pages' width="90%"}
 
-If we switch to the `gh-pages` branch in GitHub we can see where this page is hosted from.
+GitHub で `gh-pages` ブランチに切り替えると、このページがどこからホストされているかがわかります。
 
-![](fig/github-gh-pages-branch.png){alt='gh-pages branch of the project' width="90%"}
+![](fig/github-gh-pages-branch.png){alt='プロジェクトの gh-pages ブランチ' width="90%"}
 
-Only `index.html` and `.nojekyll` files are present. The .nojekyll file prevents GitHub from processing
-the repository content with Jekyll, the approach that is used by default when creating a GitHub Pages website.
-Instead, Pages skips the Jekyll processing stage and simply deploys the content in the specified branch to the
-GitHub Pages server. So how do we set this up?
+存在するのは `index.html` ファイルと `.nojekyll` ファイルだけです。
+.nojekyll ファイルは、GitHub Pages のウェブサイトを作成するときにデフォルトで使われる Jekyll によって、GitHub がリポジトリの内容を処理するのを防ぎます。
+その代わりに、Pages は Jekyll の処理段階を省略して、指定されたブランチの内容を GitHub Pages のサーバーにそのままデプロイします。
+では、これをどのように設定するのでしょうか？
 
-## Create a GitHub Project
+## GitHub プロジェクトを作成する
 
-Create a github project with a short `README.md`. To do this:
+短い `README.md` を含む GitHub プロジェクトを作成します。手順は次のとおりです:
 
-- go to `github.com` and make sure you're logged in
-- click the green "New" button at the top right and fill out the form to create the new project
-- clone the new project to your computer. The instructions for
-  doing so will be shown in the dialog on GitHub, or you can also see [Software Carpentry lesson on Version
-  Control with Git](https://swcarpentry.github.io/git-novice/07-github/index.html), or
-  the example below:
+- `github.com` にアクセスし、ログインしていることを確認する
+- 右上の緑色の「New」ボタンをクリックし、フォームに入力して、新しいプロジェクトを作成する
+- 新しいプロジェクトを自分のコンピュータにクローンする。手順は GitHub のダイアログに表示されます。また、[Software Carpentry の Git によるバージョン管理のレッスン](https://swcarpentry.github.io/git-novice/07-github/index.html)（英語）や、以下の例も参考になります:
 
 ```source
 git clone <your-repo-url>
 cd <repo-name>
 ```
 
-## Using Pandoc to Create a Website
+## Pandoc でウェブサイトを作成する
 
-Now that we have cloned the repository we can generate the HTML locally using Pandoc.
+リポジトリをクローンしたので、Pandoc を使って、ローカルで HTML を生成できます。
+Pandoc は汎用の文書変換ツールです。
+さまざまな種類の Markdown、HTML、LaTeX、Word、RTF、rst など、非常に多くのファイル形式の間で、読み込みと書き出しを行います。
+ここでは、Markdown から静的ウェブサイトを生成するために使います。
 
-Pandoc is a universal document converter. It reads and writes between very many different file
-formats, including many flavours of Markdown, HTML, LaTeX, Word, RTF, rst and many more. We use
-it to generate static websites from Markdown.
-
-First, let's download a container with pandoc installed and run it to see what the
-pandoc version is.
+まず、pandoc がインストールされたコンテナをダウンロードして実行し、pandoc のバージョンを確認しましょう。
 
 ```source
 docker container run pandoc/core --version
@@ -150,8 +134,7 @@ This is free software; see the source for copying conditions. There is no
 warranty, not even for merchantability or fitness for a particular purpose.
 ```
 
-Now, we can run pandoc on our `README.md` file by including our current directory and
-the `README.md` file as part of the `docker container run` command:
+次に、`docker container run` コマンドに、現在のディレクトリと `README.md` ファイルを指定して、`README.md` ファイルに対して pandoc を実行します:
 
 ```source
 docker container run --mount type=bind,source=${PWD},target=/tmp pandoc/core /tmp/README.md
@@ -162,11 +145,11 @@ docker container run --mount type=bind,source=${PWD},target=/tmp pandoc/core /tm
 <p>Example for generating GitHub.io pages from Readme with Pandoc.</p>
 ```
 
-Here, the `--mount type=bind,source=${PWD},target=/tmp` flag says to take the directory at `${PWD}` and make it available inside the
-container as `/tmp`. Then `pandoc` can read the source file (`README.md`) and convert it to HTML. While this HTML
-is valid, it doesn't show the complete structure of a standalone HTML document. For that we need to
-add the `--standalone` argument to the pandoc command. Also we can redirect the output to create a HTML file in the
-`build` directory.
+ここで、`--mount type=bind,source=${PWD},target=/tmp` フラグは、`${PWD}` にあるディレクトリを、コンテナの中で `/tmp` として利用できるようにする、という意味です。
+これで `pandoc` は、ソースファイル（`README.md`）を読み込んで HTML に変換できます。
+この HTML は有効ですが、単独の HTML 文書としての完全な構造にはなっていません。
+そのためには、pandoc コマンドに `--standalone` 引数を追加する必要があります。
+また、出力をリダイレクトして、`build` ディレクトリに HTML ファイルを作成できます。
 
 ```source
 mkdir -p build
@@ -179,7 +162,7 @@ docker container run --mount type=bind,source=${PWD},target=/tmp pandoc/core /tm
   To specify a title, use 'title' in metadata or --metadata title="...".
 ```
 
-To suppress the warning message we may add the following lines at the top of the `README.md` file:
+警告メッセージを抑制するには、`README.md` ファイルの先頭に次の行を追加します:
 
 ```
 ---
@@ -187,10 +170,9 @@ title: Hello, Pandoc
 ---
 ```
 
-Or add the mentioned `--metadata title="..."` to the command line.
+あるいは、前述の `--metadata title="..."` をコマンドラインに追加します。
 
-Once we've made all of these changes, and produced the output we want, we can
-check it, using this command:
+これらの変更をすべて行い、目的の出力が得られたら、次のコマンドで確認できます:
 
 ```source
 cat build/index.html
@@ -204,28 +186,26 @@ cat build/index.html
 ... etc
 ```
 
-We now have tested our website deployment workflow - given the source files from
-GitHub, we can use a Docker container and command to generate our website. We now
-want to automate this process via GitHub Actions.
+これで、ウェブサイトのデプロイのワークフローをテストできました。GitHub にあるソースファイルがあれば、Docker コンテナとコマンドを使って、ウェブサイトを生成できます。
+次は、この過程を GitHub Actions で自動化したいと思います。
 
-## Automating Deployment on GitHub Actions
+## GitHub Actions でデプロイを自動化する
 
-GitHub Actions is a cloud service for automating continuous integration and deployment. This means
-we can have GitHub build our website and publish it on `github.io` automatically at every commit.
+GitHub Actions は、継続的インテグレーションとデプロイを自動化するクラウドサービスです。
+つまり、コミットのたびに、GitHub にウェブサイトを自動的にビルドさせ、`github.io` で公開できます。
 
-Go to the GitHub project page you created earlier and click on "Actions". Because
-we have no active workflows yet, we
-are taken immediately to a menu for creating a new one. We will skip the templates and click on
-"set up a workflow yourself". The configuration format is YAML.
+先ほど作成した GitHub プロジェクトのページに移動して、「Actions」をクリックします。
+まだ有効なワークフローがないので、すぐに新しいワークフローを作成するメニューが表示されます。
+テンプレートはスキップして、「set up a workflow yourself」をクリックします。
+設定の形式は YAML です。
 
-The first entry is the **name** of the workflow
+最初の項目は、ワークフローの**名前**です
 
 ```yaml
 name: Deploy pages
 ```
 
-Next we specify **when** this workflow is run. In this case: every time content is pushed to the
-`main` branch
+次に、このワークフローを**いつ**実行するかを指定します。ここでは、`main` ブランチに内容がプッシュされるたびに実行します
 
 ```yaml
 on:
@@ -234,7 +214,7 @@ on:
       - main
 ```
 
-Now we tell GitHub **what** to do.
+次に、GitHub に**何を**するかを指示します。
 
 ```yaml
 jobs:
@@ -255,7 +235,7 @@ jobs:
           touch build/.nojekyll
 ```
 
-Now for the Docker bit:
+ここからが Docker の部分です:
 
 ```yaml
       - name: Run pandoc
@@ -274,20 +254,21 @@ Now for the Docker bit:
           folder: build
 ```
 
-We may recognize the command-line that we had previously. Notice that we don't need to specify the
-`--mount` flag. GitHub Actions arranges the Docker environment such that the files are in the correct
-location. The last step uploads the `build` directory to the `gh-pages` branch.
+先ほどのコマンドラインに見覚えがあるかもしれません。
+`--mount` フラグを指定する必要がないことに注意してください。
+GitHub Actions は、ファイルが正しい場所にあるように、Docker 環境を整えてくれます。
+最後のステップで、`build` ディレクトリを `gh-pages` ブランチにアップロードします。
 
-Now we should enable GitHub Pages on this repository: go to the "Settings" tab and scroll down to
-"GitHub Pages". There we select the root folder in the `gh-pages` branch. After a few (tens) of
-seconds the page should be up.
+最後に、このリポジトリで GitHub Pages を有効にします。「Settings」タブに移動して、「GitHub Pages」までスクロールします。
+そこで、`gh-pages` ブランチのルートフォルダを選択します。
+数秒から数十秒後に、ページが公開されるはずです。
 
-# Reference material
+# 参考資料
 
-- [Pandoc the universal document converter](https://pandoc.org)
-- [Documentation on GitHub Actions](https://docs.github.com/en/actions)
-- [GitHub Pages deploy action](https://github.com/marketplace/actions/deploy-to-github-pages)
-- [Pandoc action example](https://github.com/pandoc/pandoc-action-example)
+- [Pandoc the universal document converter](https://pandoc.org)（英語）
+- [GitHub Actions のドキュメント](https://docs.github.com/en/actions)
+- [GitHub Pages deploy action](https://github.com/marketplace/actions/deploy-to-github-pages)（英語）
+- [Pandoc action example](https://github.com/pandoc/pandoc-action-example)（英語）
 
 
 
