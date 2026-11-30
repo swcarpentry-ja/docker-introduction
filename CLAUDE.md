@@ -36,4 +36,9 @@ repo.
 
 - Plain Markdown (`.md`) episodes; no R code is run, so no extra packages are
   needed for a local build beyond sandpaper and dovetail.
-- <terminology decisions specific to this lesson>
+- Spacing: put a half-width space between Latin words / product names and
+  Japanese text (`Docker の`, `Docker Hub から`), as well as around inline code.
+- Glossary: container = コンテナ, container image = コンテナイメージ,
+  registry = レジストリ, host = ホスト, build = ビルド, tag = タグ,
+  volume = ボリューム, bind mount = バインドマウント, base image = ベースイメージ,
+  virtualization = 仮想化, shell = シェル, image layer = レイヤー.
