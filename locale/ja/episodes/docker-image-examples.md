@@ -21,7 +21,7 @@ Docker コンテナイメージとコンテナを扱う基本を学んだので�
 
 ## GitHub Actions の例
 
-この [GitHub Actions の例](../instructors/e01-github-actions.md)では、クラウドでの継続的インテグレーションについて、また、GitHub でコンテナイメージを使って、コードのテストやウェブサイトのデプロイのような繰り返し作業を自動化する方法について、さらに学べます。
+この [GitHub Actions の例](../learners/e01-github-actions.md)では、クラウドでの継続的インテグレーションについて、また、GitHub でコンテナイメージを使って、コードのテストやウェブサイトのデプロイのような繰り返し作業を自動化する方法について、さらに学べます。
 
 <!--- Placeholder for
 ## Geospatial Example
