@@ -31,6 +31,11 @@ repo.
 - `learners/setup.md`: added a "Docker Desktop licensing" callout.
 - `CITATION.cff`: abstract and keywords describe Docker.
 - `CLAUDE.md` (this file).
+- `.github/workflows/docker_build_deploy.yaml`: the build job's `container.env`
+  sets `LANG` and `LC_ALL` to `en_US.UTF-8`. The Workbench image defaults to
+  `C.UTF-8`, under which sandpaper's language switch is ignored and page labels
+  ("Summary and Setup", "Key Points", ...) stay English. **Re-apply this after
+  merging any Workbench workflow-update PR**, which overwrites the file.
 
 ## Lesson-specific notes
 
