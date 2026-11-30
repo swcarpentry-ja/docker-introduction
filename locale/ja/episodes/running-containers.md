@@ -1,55 +1,55 @@
 ---
-title: Exploring and Running Containers
+title: コンテナの探索と実行
 teaching: 20
 exercises: 10
 ---
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Use the correct command to see which Docker container images are on your computer.
-- Be able to download new Docker container images.
-- Demonstrate how to start an instance of a container from a container image.
-- Describe at least two ways to execute commands inside a running Docker container.
+- 自分のコンピュータにどの Docker コンテナイメージがあるかを確認する正しいコマンドを使う
+- 新しい Docker コンテナイメージをダウンロードできる
+- コンテナイメージからコンテナのインスタンスを起動する方法を実演する
+- 実行中の Docker コンテナの中でコマンドを実行する方法を、少なくとも 2 つ説明する
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
-- How do I interact with Docker containers and container images on my computer?
+- 自分のコンピュータ上の Docker コンテナやコンテナイメージは、どのように操作すればよいですか？
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Reminder of terminology: container images and containers
+## 用語のおさらい: コンテナイメージとコンテナ
 
-Recall that a *container image* is the template from which particular instances of *containers* will be created.
+*コンテナイメージ*は、特定の*コンテナ*のインスタンスを作成するためのテンプレートであることを思い出してください。
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Let's explore our first Docker container. The Docker team provides a simple container
-image online called `hello-world`. We'll start with that one.
+最初の Docker コンテナを調べてみましょう。
+Docker チームは、`hello-world` という簡単なコンテナイメージをオンラインで提供しています。
+まずはこれから始めます。
 
-## Downloading Docker images
+## Docker イメージをダウンロードする
 
-The `docker image` command is used to interact with Docker container images.
-You can find out what container images you have on your computer by using the following command ("ls" is short for "list"):
+`docker image` コマンドは、Docker コンテナイメージを操作するために使います。
+自分のコンピュータにどのコンテナイメージがあるかは、次のコマンドで確認できます（「ls」は「list」の略です）:
 
 ```bash
 $ docker image ls
 ```
 
-If you've just
-installed Docker, you won't see any container images listed.
+Docker をインストールしたばかりの場合は、コンテナイメージは一つも表示されません。
 
-To get a copy of the `hello-world` Docker container image from the internet, run this command:
+インターネットから `hello-world` Docker コンテナイメージのコピーを取得するには、次のコマンドを実行します:
 
 ```bash
 $ docker image pull hello-world
 ```
 
-You should see output like this:
+次のような出力が表示されるはずです:
 
 ```output
 Using default tag: latest
@@ -64,26 +64,25 @@ docker.io/library/hello-world:latest
 
 ## Docker Hub
 
-Where did the `hello-world` container image come from? It came from the Docker Hub
-website, which is a place to share Docker container images with other people. More on that
-in a later episode.
+`hello-world` コンテナイメージはどこから来たのでしょうか？
+これは Docker Hub のウェブサイトから来ました。Docker Hub は、Docker コンテナイメージを他の人と共有するための場所です。
+これについては、後のエピソードで詳しく説明します。
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Exercise: Check on Your Images
+## 演習: イメージを確認する
 
-What command would you use to see if the `hello-world` Docker container image had downloaded
-successfully and was on your computer?
-Give it a try before checking the solution.
+`hello-world` Docker コンテナイメージが正常にダウンロードされ、自分のコンピュータにあるかどうかを確認するには、どのコマンドを使いますか？
+解答を見る前に、まず試してみてください。
 
 :::::::::::::::  solution
 
-## Solution
+## 解答
 
-To see if the `hello-world` container image is now on your computer, run:
+`hello-world` コンテナイメージが自分のコンピュータにあるかどうかを確認するには、次を実行します:
 
 ```bash
 $ docker image ls
@@ -93,15 +92,15 @@ $ docker image ls
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Note that the downloaded `hello-world` container image is not in the folder where you are in the terminal! (Run
-`ls` by itself to check.) The container image is not a file like our normal programs and documents;
-Docker stores it in a specific location that isn't commonly accessed, so it's necessary
-to use the special `docker image` command to see what Docker container images you have on your
-computer.
+ダウンロードした `hello-world` コンテナイメージは、ターミナルで今いるフォルダの中にはないことに注意してください！
+（確認するには、`ls` だけを実行してみてください。）
+コンテナイメージは、普通のプログラムやドキュメントのようなファイルではありません。
+Docker は、普段はアクセスしない特定の場所にコンテナイメージを保存しているため、自分のコンピュータにどの Docker コンテナイメージがあるかを確認するには、特別な `docker image` コマンドを使う必要があります。
 
-## Running the `hello-world` container
+## `hello-world` コンテナを実行する
 
-To create and run containers from named Docker container images you use the `docker container run` command. Try the following `docker container run` invocation. Note that it does not matter what your current working directory is.
+名前を指定した Docker コンテナイメージからコンテナを作成して実行するには、`docker container run` コマンドを使います。
+次の `docker container run` を実行してみましょう。現在の作業ディレクトリがどこであっても問題ないことに注意してください。
 
 ```bash
 $ docker container run hello-world
@@ -130,76 +129,69 @@ For more examples and ideas, visit:
  https://docs.docker.com/get-started/
 ```
 
-What just happened? When we use the `docker container run` command, Docker does three things:
+今、何が起こったのでしょうか？ `docker container run` コマンドを使うと、Docker は次の 3 つのことを行います:
 
-| 1\. Starts a Running Container                                                                                                                                   | 2\. Performs Default Action                                                                                                                                                     | 3\. Shuts Down the Container                                                                                                                       | 
+| 1\. 実行中のコンテナを起動する                                                                                                                                   | 2\. デフォルトの動作を実行する                                                                                                                                                     | 3\. コンテナを停止する                                                                                                                       | 
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Starts a running container, based on the container image. Think of this as the "alive" or "inflated" version of the container -- it's actually doing something. | If the container has a default action set, it will perform that default action. This could be as simple as printing a message (as above) or running a whole analysis pipeline! | Once the default action is complete, the container stops running (or exits). The container image is still there, but nothing is actively running. | 
+| コンテナイメージをもとに、実行中のコンテナを起動します。これはコンテナの「生きている」状態、あるいは「膨らんだ」状態だと考えてください。実際に何かを実行しています。 | コンテナにデフォルトの動作が設定されている場合は、そのデフォルトの動作を実行します。それは（上のように）メッセージを表示するだけの簡単なものかもしれませんし、解析パイプライン全体の実行かもしれません！ | デフォルトの動作が完了すると、コンテナは実行を止めます（終了します）。コンテナイメージは残っていますが、実行中のものは何もありません。 | 
 
-The `hello-world` container is set up to run an action by default --
-namely to print this message.
+`hello-world` コンテナは、デフォルトで、あるアクション（つまりこのメッセージの表示）を実行するように設定されています。
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Using `docker container run` to get the image
+## `docker container run` でイメージを取得する
 
-We could have skipped the `docker image pull` step; if you use the `docker container run`
-command and you don't already have a copy of the Docker container image, Docker will
-automatically pull the container image first and then run it.
+実は `docker image pull` のステップは省略できました。`docker container run` コマンドを使ったときに、その Docker コンテナイメージのコピーがまだない場合は、Docker が自動的にまずコンテナイメージを取得（pull）してから実行します。
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Running a container with a chosen command
+## 指定したコマンドでコンテナを実行する
 
-But what if we wanted to do something different with the container? The output
-just gave us a suggestion of what to do -- let's use a different Docker container image
-to explore what else we can do with the `docker container run` command. The suggestion above
-is to use `ubuntu`, but we're going to run a different type of Linux, `alpine`
-instead because it's quicker to download.
+では、コンテナで何か別のことをしたい場合はどうすればよいでしょうか？
+出力には、次にすることの提案が表示されていました。別の Docker コンテナイメージを使って、`docker container run` コマンドで他に何ができるか調べてみましょう。
+上の出力では `ubuntu` を使うよう提案されていますが、ダウンロードが速いので、代わりに別の種類の Linux である `alpine` を実行します。
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Run the Alpine Docker container
+## Alpine Docker コンテナを実行する
 
-Try downloading the `alpine` container image and using it to run a container. You can do it in
-two steps, or one. What are they?
+`alpine` コンテナイメージをダウンロードして、それを使ってコンテナを実行してみましょう。
+2 つのステップでも、1 つのステップでもできます。それぞれどのようなコマンドでしょうか？
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-What happened when you ran the Alpine Docker container?
+Alpine Docker コンテナを実行すると、何が起こりましたか？
 
 ```bash
 $ docker container run alpine
 ```
 
-If you have never used the `alpine` Docker container image on your computer, Docker probably printed a
-message that it couldn't find the container image and had to download it.
-If you used the `alpine` container image before, the command will probably show no output. That's
-because this particular container is designed for you to provide commands yourself. Try running
-this instead:
+自分のコンピュータで `alpine` Docker コンテナイメージを一度も使ったことがない場合は、Docker はおそらく、コンテナイメージが見つからないのでダウンロードする必要がある、というメッセージを表示したはずです。
+以前に `alpine` コンテナイメージを使ったことがある場合は、おそらくコマンドは何も出力しません。
+これは、このコンテナが、ユーザーが自分でコマンドを指定することを想定して作られているためです。
+代わりに、次を実行してみてください:
 
 ```bash
 $ docker container run alpine cat /etc/os-release
 ```
 
-You should see the output of the `cat /etc/os-release` command, which prints out
-the version of Alpine Linux that this container is using and a few additional bits of information.
+`cat /etc/os-release` コマンドの出力が表示されるはずです。これは、このコンテナが使っている Alpine Linux のバージョンと、いくつかの追加情報を表示します。
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Hello World, Part 2
+## Hello World その 2
 
-Can you run a copy of the `alpine` container and make it print a "hello world" message?
+`alpine` コンテナを実行して、「hello world」というメッセージを表示させられますか？
 
-Give it a try before checking the solution.
+解答を見る前に、まず試してみてください。
 
 :::::::::::::::  solution
 
 ## Solution
 
-Use the same command as above, but with the `echo` command to print a message.
+上と同じコマンドを使いますが、メッセージを表示するために `echo` コマンドを付けます。
 
 ```bash
 $ docker container run alpine echo 'Hello World'
@@ -209,18 +201,14 @@ $ docker container run alpine echo 'Hello World'
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-So here, we see another option -- we can provide commands at the end of the `docker container run`
-command and they will execute inside the running container.
+ここでは、もう一つの方法がわかります。`docker container run` コマンドの末尾にコマンドを指定すると、それが実行中のコンテナの中で実行されます。
 
-## Running containers interactively
+## コンテナを対話的に実行する
 
-In all the examples above, Docker has started the container, run a command, and then
-immediately stopped the container. But what if we wanted to keep the container
-running so we could log into it and test drive more commands? The way to
-do this is by adding the interactive flags `-i` and `-t` (usually combined as `-it`)
-to the `docker container run` command and provide a shell (`bash`,`sh`, etc.)
-as our command. The `alpine` Docker container image doesn't include `bash` so we need
-to use `sh`.
+上のすべての例では、Docker はコンテナを起動し、コマンドを実行して、すぐにコンテナを停止しました。
+しかし、コンテナを動かしたままにして、ログインしてさらにコマンドを試したい場合はどうすればよいでしょうか？
+そのためには、`docker container run` コマンドに対話的なフラグ `-i` と `-t`（通常は `-it` とまとめて指定します）を追加し、コマンドとしてシェル（`bash`、`sh` など）を指定します。
+`alpine` Docker コンテナイメージには `bash` が含まれていないので、`sh` を使う必要があります。
 
 ```bash
 $ docker container run -it alpine sh
@@ -228,23 +216,22 @@ $ docker container run -it alpine sh
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Technically...
+## 厳密に言うと...
 
-Technically, the interactive flag is just `-i` -- the extra `-t` (combined
-as `-it` above) is the "pseudo-TTY" option, a fancy term that means a text interface.
-This allows you to connect to a shell, like `sh`, using a command line. Since you usually
-want to have a command line when running interactively, it makes sense to use the two together.
+厳密に言うと、対話的フラグは `-i` だけです。追加の `-t`（上では `-it` とまとめて指定しています）は「疑似 TTY」オプションで、テキストインターフェースを意味する、少し気取った用語です。
+これにより、コマンドラインを使って `sh` のようなシェルに接続できます。
+対話的に実行するときは通常、コマンドラインが欲しいので、この 2 つを一緒に使うのが理にかなっています。
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Your prompt should change significantly to look like this:
+プロンプトが大きく変わり、次のようになるはずです:
 
 ```bash
 / #
 ```
 
-That's because you're now inside the running container! Try these commands:
+これは、実行中のコンテナの中にいるからです！ 次のコマンドを試してみてください:
 
 - `pwd`
 - `ls`
@@ -252,9 +239,8 @@ That's because you're now inside the running container! Try these commands:
 - `echo $PATH`
 - `cat /etc/os-release`
 
-All of these are being run from inside the running container, so you'll get information
-about the container itself, instead of your computer. To finish using the container,
-type `exit`.
+これらはすべて実行中のコンテナの中から実行されているので、自分のコンピュータではなく、コンテナ自体の情報が得られます。
+コンテナの使用を終えるには、`exit` と入力します。
 
 ```bash
 / # exit
@@ -262,39 +248,38 @@ type `exit`.
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Practice Makes Perfect
+## 習うより慣れよ
 
-Can you find out the version of Ubuntu installed on the `ubuntu` container image?
-(Hint: You can use the same command as used to find the version of alpine.)
+`ubuntu` コンテナイメージにインストールされている Ubuntu のバージョンを調べられますか？
+（ヒント: alpine のバージョンを調べたときと同じコマンドが使えます。）
 
-Can you also find the `apt-get` program? What does it do? (Hint: try passing `--help`
-to almost any command will give you more information.)
+また、`apt-get` プログラムも見つけられますか？ これは何をするプログラムですか？
+（ヒント: ほとんどどのコマンドでも、`--help` を付けて実行すると、より詳しい情報が得られます。）
 
 :::::::::::::::  solution
 
-## Solution 1 -- Interactive
+## 解答 1 -- 対話的に実行する
 
-Run an interactive ubuntu container -- you can use `docker image pull` first, or just
-run it with this command:
+対話的な ubuntu コンテナを実行します。先に `docker image pull` を使ってもよいですし、次のコマンドでそのまま実行することもできます:
 
 ```bash
 $ docker container run -it ubuntu sh
 ```
 
-OR you can get the bash shell instead
+または、代わりに bash シェルを使うこともできます
 
 ```bash
 $ docker container run -it ubuntu bash
 ```
 
-Then try, running these commands
+次に、これらのコマンドを実行してみます
 
 ```bash
 /# cat /etc/os-release
 /# apt-get --help
 ```
 
-Exit when you're done.
+終わったら終了します。
 
 ```bash
 /# exit
@@ -304,15 +289,15 @@ Exit when you're done.
 
 :::::::::::::::  solution
 
-## Solution 2 -- Run commands
+## 解答 2 -- コマンドを実行する
 
-Run a ubuntu container, first with a command to read out the Linux version:
+まず、Linux のバージョンを表示するコマンドを指定して、ubuntu コンテナを実行します:
 
 ```bash
 $ docker container run ubuntu cat /etc/os-release
 ```
 
-Then run a container with a command to print out the apt-get help:
+次に、apt-get のヘルプを表示するコマンドを指定して、コンテナを実行します:
 
 ```bash
 $ docker container run ubuntu apt-get --help
@@ -324,29 +309,23 @@ $ docker container run ubuntu apt-get --help
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Even More Options
+## さらに多くのオプション
 
-There are many more options, besides `-it` that can be used with the `docker container run`
-command!  A few of them will be covered in [later episodes](/advanced-containers)
-and we'll share two more common ones here:
+`docker container run` コマンドには、`-it` 以外にも多くのオプションがあります！
+そのうちのいくつかは[後のエピソード](/advanced-containers)で取り上げますが、ここでは、よく使われるものをさらに 2 つ紹介します:
 
-- `--rm`: this option guarantees that any running container is completely
-  removed from your computer after the container is stopped. Without this option,
-  Docker actually keeps the "stopped" container around, which you'll see in a later
-  episode. Note that this option doesn't impact the *container images* that you've pulled,
-  just running instances of containers.
-
-- `--name=`: By default, Docker assigns a random name and ID number to each container
-  instance that you run on your computer. If you want to be able to more easily refer
-  to a specific running container, you can assign it a name using this option.
+- `--rm`: このオプションを指定すると、コンテナが停止した後、実行していたコンテナが自分のコンピュータから完全に削除されます。
+  このオプションを指定しない場合、Docker は実際には「停止した」コンテナを残しておきます。これについては後のエピソードで説明します。
+  このオプションは、取得した*コンテナイメージ*には影響せず、実行したコンテナのインスタンスにだけ影響することに注意してください。
+- `--name=`: デフォルトでは、Docker は自分のコンピュータで実行する各コンテナのインスタンスに、ランダムな名前と ID 番号を割り当てます。
+  特定の実行中のコンテナをより簡単に指定できるようにしたい場合は、このオプションで名前を付けることができます。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Conclusion
+## まとめ
 
-So far, we've seen how to download Docker container images, use them to run commands inside
-running containers, and even how to explore a running container from the inside.
-Next, we'll take a closer look at all the different kinds of Docker container images that are out there.
+ここまでで、Docker コンテナイメージをダウンロードする方法、それを使って実行中のコンテナの中でコマンドを実行する方法、さらには実行中のコンテナを内側から調べる方法を見てきました。
+次は、世の中にあるさまざまな種類の Docker コンテナイメージを詳しく見てみましょう。
 
 
 
@@ -358,9 +337,9 @@ Next, we'll take a closer look at all the different kinds of Docker container im
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
-- The `docker image pull` command downloads Docker container images from the internet.
-- The `docker image ls` command lists Docker container images that are (now) on your computer.
-- The `docker container run` command creates running containers from container images and can run commands inside them.
-- When using the `docker container run` command, a container can run a default action (if it has one), a user specified action, or a shell to be used interactively.
+- `docker image pull` コマンドは、インターネットから Docker コンテナイメージをダウンロードします。
+- `docker image ls` コマンドは、（今）自分のコンピュータにある Docker コンテナイメージを一覧表示します。
+- `docker container run` コマンドは、コンテナイメージから実行中のコンテナを作成し、その中でコマンドを実行できます。
+- `docker container run` コマンドを使うとき、コンテナは、（あれば）デフォルトの動作、ユーザーが指定した動作、または対話的に使うシェルを実行できます。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
