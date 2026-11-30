@@ -1,115 +1,94 @@
 ---
-title: Setup
+title: セットアップ
 ---
 
-### Website accounts to create
+### 作成が必要なウェブサイトのアカウント
 
-Please seek help at the start of the lesson if you have not been able to establish a website account on:
+次のウェブサイトのアカウントを作成できなかった場合は、レッスンの開始時に助けを求めてください:
 
-- The [Docker Hub](https://hub.docker.com). We will use the Docker Hub to download pre-built container images, and for you to upload and download container images that you create, as explained in the relevant lesson episodes.
+- [Docker Hub](https://hub.docker.com)。関連するエピソードで説明するように、Docker Hub は、ビルド済みのコンテナイメージをダウンロードしたり、自分で作成したコンテナイメージをアップロード・ダウンロードしたりするのに使います。
 
-### Files to download
+### ダウンロードするファイル
 
-Download the [`docker-intro.zip`](files/docker-intro.zip) file. *This file can alternatively be downloaded from the `files` directory in the [docker-introduction GitHub repository](https://github.com/carpentries-incubator/docker-introduction/blob/gh-pages/files/docker-intro.zip)*.
+[`docker-intro.zip`](files/docker-intro.zip) ファイルをダウンロードしてください。*このファイルは、[docker-introduction の GitHub リポジトリ](https://github.com/carpentries-incubator/docker-introduction/blob/gh-pages/files/docker-intro.zip)の `files` ディレクトリからダウンロードすることもできます*。
 
-Move the downloaded file to your Desktop and unzip it. It should unzip to a folder called `docker-intro`.
+ダウンロードしたファイルをデスクトップに移動して展開してください。`docker-intro` というフォルダに展開されるはずです。
 
-### Software to install
+### インストールするソフトウェア
 
-Docker's installation experience has steadily improved, however situations will arise in which installing Docker on your computer may not be straightforward unless you have a large amount of technical experience.
-Workshops try to have helpers on hand that have worked their way through the install process, but do be prepared for some troubleshooting.
+Docker のインストールは着実に簡単になってきていますが、技術的な経験が豊富でないと、自分のコンピュータへの Docker のインストールが一筋縄ではいかない場合もあります。
+ワークショップでは、インストール手順を一通り経験したヘルパーを用意するようにしていますが、多少のトラブルシューティングは覚悟しておいてください。
 
-In most cases, you will need to have administrator rights on the computer in order to install the Docker software. If you are using a computer managed by your organisation and do not have administrator rights, you *may* be able to get your organisation's IT staff to install Docker for you. Alternatively your IT support staff *may* be able to give you remote access to a server that can run Docker commands.
+ほとんどの場合、Docker ソフトウェアをインストールするには、コンピュータの管理者権限が必要です。所属組織が管理しているコンピュータを使っていて管理者権限がない場合は、組織の IT スタッフに Docker をインストールしてもらえる*かもしれません*。あるいは、IT サポートスタッフが Docker コマンドを実行できるサーバーへのリモートアクセスを提供してくれる*かもしれません*。
 
-Please try to install the appropriate software from the list below depending on the operating system that your computer is running. Do let the workshop organisers know as early as possible if you are unable to install Docker using these instructions, as there may be other options available.
+お使いのコンピュータのオペレーティングシステムに応じて、以下の一覧から適切なソフトウェアをインストールしてみてください。これらの手順で Docker をインストールできない場合は、他の選択肢があるかもしれないので、できるだけ早くワークショップの主催者に知らせてください。
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Docker Desktop licensing
+## Docker Desktop のライセンス
 
-Docker Desktop (the version of Docker installed on Windows and macOS) is not
-free for all users. Under the
-[Docker Desktop license agreement](https://docs.docker.com/subscription/desktop-license/),
-it can be used for free for personal use, education, non-commercial open source
-projects, and in small businesses (fewer than 250 employees *and* less than
-US$10 million in annual revenue). Other organisations, including government
-entities, need a paid subscription. Using Docker Desktop to follow this lesson
-counts as education, but if you go on to use it for research or other work at
-a larger organisation (such as many universities and research institutes),
-check whether your organisation has a license.
+Docker Desktop（Windows や macOS にインストールする Docker）は、すべての利用者が無料で使えるわけではありません。
+[Docker Desktop のライセンス契約](https://docs.docker.com/subscription/desktop-license/)では、個人利用、教育、非商用のオープンソースプロジェクト、および小規模企業（従業員 250 人未満*かつ*年間売上高 1,000 万米ドル未満）での利用は無料です。
+政府機関を含むそれ以外の組織では、有料のサブスクリプションが必要です。
+このレッスンを受けるために Docker Desktop を使うことは教育にあたりますが、その後、大規模な組織（多くの大学や研究機関など）で研究やその他の業務に使う場合は、所属組織がライセンスを持っているかどうかを確認してください。
 
-The Docker Engine used on Linux is open source and is not covered by this
-license. [Podman](https://podman.io/) is a free and open source alternative
-that runs on Windows, macOS and Linux. Most `docker` commands in this lesson
-work if you replace `docker` with `podman`, although the output may look
-slightly different.
+Linux で使われる Docker Engine はオープンソースで、このライセンスの対象ではありません。
+[Podman](https://podman.io/) は Windows、macOS、Linux で動作する、無料のオープンソースの代替ツールです。
+このレッスンのほとんどの `docker` コマンドは、`docker` を `podman` に置き換えれば動作しますが、出力は少し異なる場合があります。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 #### Microsoft Windows
 
-**You must have admin rights to run Docker!** Some parts of the lesson will work without running as admin but if you are unable to `Run as administrator` on your machine some elements of this workshop might not work as described.
+**Docker を実行するには管理者権限が必要です！** レッスンの一部は管理者として実行しなくても動作しますが、お使いのマシンで `Run as administrator`（管理者として実行）ができない場合、このワークショップの一部が説明どおりに動作しない可能性があります。
 
-Ideally, you will be able to install the Docker Desktop software, following the [Docker website's documentation](https://docs.docker.com/docker-for-windows/install/). Note that the instructions for installing Docker Desktop on Windows 10 Home Edition are different from other versions of Windows 10.
+理想的には、[Docker ウェブサイトのドキュメント](https://docs.docker.com/docker-for-windows/install/)に従って Docker Desktop ソフトウェアをインストールできるはずです。Windows 10 Home Edition に Docker Desktop をインストールする手順は、他のバージョンの Windows 10 とは異なることに注意してください。
 
-Note that the above installation instructions highlight a minimum version or "build" that is required to be able to install Docker on your Windows 10 system. See [Which version of Windows operating system am I running?](https://support.microsoft.com/en-us/windows/which-version-of-windows-operating-system-am-i-running-628bec99-476a-2c13-5296-9dd081cdd808) for details of how to find out which version/build of Windows 10 you have.
+上記のインストール手順では、Windows 10 システムに Docker をインストールするために必要な最低バージョン（「ビルド」）が示されていることにも注意してください。お使いの Windows 10 のバージョン／ビルドを確認する方法については、[お使いの Windows オペレーティング システムのバージョンを確認する](https://support.microsoft.com/en-us/windows/which-version-of-windows-operating-system-am-i-running-628bec99-476a-2c13-5296-9dd081cdd808)を参照してください。
 
-If you are unable to follow the above instructions to install Docker Desktop on your Windows system, the final release of the deprecated Docker Toolbox version of Docker for Windows can be downloaded from the [releases page of the Docker Toolbox GitHub repository](https://github.com/docker/toolbox/releases). (Download the `.exe` file for the Windows installer). *Please note that this final release of Docker Toolbox includes an old version of Docker and you are strongly advised not to attempt to use this for any production use. It will, however, enable you to follow along with the lesson material.*
+上記の手順に従って Windows システムに Docker Desktop をインストールできない場合は、非推奨となった Windows 向け Docker である Docker Toolbox の最終リリースを、[Docker Toolbox の GitHub リポジトリのリリースページ](https://github.com/docker/toolbox/releases)からダウンロードできます（Windows インストーラーの `.exe` ファイルをダウンロードしてください）。*この Docker Toolbox の最終リリースには古いバージョンの Docker が含まれているため、本番用途には使わないよう強くお勧めします。ただし、レッスンの内容についていくことはできます。*
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Warning: Git Bash
+## 警告: Git Bash
 
-If you are using Git Bash as your terminal on Windows then you should be aware that you may run
-into issues running some of the commands in this lesson as Git Bash will automatically re-write
-any paths you specify at the command line into Windows versions of the paths and this will confuse
-the Docker container you are trying to use. For example, if you enter the command:
+Windows で Git Bash をターミナルとして使っている場合、このレッスンの一部のコマンドの実行で問題が起きる可能性があることに注意してください。Git Bash は、コマンドラインで指定したパスを自動的に Windows 形式のパスに書き換えるため、使おうとしている Docker コンテナが混乱してしまいます。例えば、次のコマンドを入力すると:
 
 ```
 docker run alpine cat /etc/os-release
 ```
 
-Git Bash will change the `/etc/os-release` path to `C:\etc\os-release\` before passing the command
-to the Docker container and the container will report an error. If you want to use Git Bash then you
-can request that this path translation does not take place by adding an extra `/` to the start of the
-path. i.e. the command would become:
+Git Bash は、コマンドを Docker コンテナに渡す前に `/etc/os-release` というパスを `C:\etc\os-release\` に変更してしまい、コンテナはエラーを報告します。Git Bash を使いたい場合は、パスの先頭に `/` をもう一つ追加することで、このパス変換を行わないよう指示できます。つまり、コマンドは次のようになります:
 
 ```
 docker run alpine cat //etc/os-release
 ```
 
-This should suppress the path translation functionality in Git Bash.
+これで Git Bash のパス変換機能が抑制されるはずです。
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 #### Apple macOS
 
-Ideally, you will be able to install the Docker Desktop software, following the
-[Docker website's documentation](https://docs.docker.com/docker-for-mac/install/).
-The current version of the Docker Desktop software requires macOS version 10.14 (Mojave) or later.
+理想的には、[Docker ウェブサイトのドキュメント](https://docs.docker.com/docker-for-mac/install/)に従って Docker Desktop ソフトウェアをインストールできるはずです。
+現在のバージョンの Docker Desktop ソフトウェアには、macOS バージョン 10.14（Mojave）以降が必要です。
 
-If you already use Homebrew or MacPorts to manage your software, and would prefer to use those
-tools rather than Docker's installer, you can do so. For Homebrew, you can run the command
-`brew install --cask docker`. Note that you still need to run the Docker graphical user interface
-once to complete the initial setup, after which time the command line functionality of Docker will
-become available. The Homebrew install of Docker also requires a minimum macOS version of 10.14.
-The MacPorts Docker port should support older, as well as the most recent, operating system
-versions (see the [port details](https://ports.macports.org/port/docker/details/)), but note that
-we have not recently tested the Docker installation process via MacPorts.
+すでに Homebrew や MacPorts でソフトウェアを管理していて、Docker のインストーラーではなくそれらのツールを使いたい場合は、そうすることもできます。Homebrew では、`brew install --cask docker` コマンドを実行します。ただし、初期設定を完了するために Docker のグラフィカルユーザーインターフェースを一度起動する必要があり、その後で Docker のコマンドライン機能が使えるようになることに注意してください。Homebrew でインストールする Docker にも、macOS バージョン 10.14 以降が必要です。
+MacPorts の Docker port は、最新のものに加えて古いバージョンのオペレーティングシステムにも対応しているはずですが（[port の詳細](https://ports.macports.org/port/docker/details/)を参照）、MacPorts 経由での Docker のインストール手順は最近テストしていないことに注意してください。
 
 #### Linux
 
-There are too many varieties of Linux to give precise instructions here, but hopefully you can locate documentation for getting Docker installed on your Linux distribution. It may already be installed. If it is not already installed on your system, the [Install Docker Engine](https://docs.docker.com/engine/install/) page provides an overview of supported Linux distributions and pointers to relevant installation information. Alternatively, see:
+Linux にはあまりにも多くの種類があるため、ここで正確な手順を示すことはできませんが、お使いの Linux ディストリビューションに Docker をインストールするためのドキュメントが見つかることを願っています。すでにインストールされている可能性もあります。まだインストールされていない場合は、[Install Docker Engine](https://docs.docker.com/engine/install/) のページに、サポートされている Linux ディストリビューションの概要と、関連するインストール情報へのリンクがあります。または、以下を参照してください:
 
-- [Docker Engine on CentOS](https://docs.docker.com/install/linux/docker-ce/centos/)
-- [Docker Engine on Debian](https://docs.docker.com/install/linux/docker-ce/debian/)
-- [Docker Engine on Fedora](https://docs.docker.com/install/linux/docker-ce/fedora/)
-- [Docker Engine on Ubuntu](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
+- [CentOS への Docker Engine のインストール](https://docs.docker.com/install/linux/docker-ce/centos/)
+- [Debian への Docker Engine のインストール](https://docs.docker.com/install/linux/docker-ce/debian/)
+- [Fedora への Docker Engine のインストール](https://docs.docker.com/install/linux/docker-ce/fedora/)
+- [Ubuntu への Docker Engine のインストール](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
 
-### Verify Installation
+### インストールの確認
 
-To quickly check if the Docker and client and server are working run the following command in a new terminal or ssh session:
+Docker のクライアントとサーバーが動作しているかどうかをすばやく確認するには、新しいターミナルまたは ssh セッションで次のコマンドを実行します:
 
 ```bash
 $ docker version
@@ -146,21 +125,21 @@ Server:
   GitCommit:        
 ```
 
-The above output shows a successful installation and will vary based on your system.  The important part is that the "Client" and the "Server" parts are both working and returns information.  It is beyond the scope of this document to debug installation problems but common errors include the user not belonging to the `docker` group and forgetting to start a new terminal or ssh session.
+上の出力はインストールが成功した場合のもので、お使いのシステムによって異なります。重要なのは、「Client」と「Server」の両方の部分が動作し、情報を返していることです。インストールの問題をデバッグすることはこの文書の範囲を超えますが、よくあるエラーとしては、ユーザーが `docker` グループに属していないことや、新しいターミナルまたは ssh セッションを開き直し忘れていることが挙げられます。
 
-### A quick tutorial on copy/pasting file contents from episodes of the lesson
+### レッスンのエピソードからファイルの内容をコピー＆ペーストする方法の簡単な説明
 
-Let's say you want to copy text off the lesson website and paste it into a file named `myfile` in the current working directory of a shell window. This can be achieved in many ways, depending on your computer's operating system, but routes I have found work for me:
+レッスンのウェブサイトからテキストをコピーして、シェルウィンドウの現在の作業ディレクトリにある `myfile` という名前のファイルに貼り付けたいとします。コンピュータのオペレーティングシステムによってさまざまな方法がありますが、私がうまくいった方法は次のとおりです:
 
-- macOS and Linux: you are likely to have the `nano` editor installed, which provides you with a very straightforward way to create such a file, just run `nano myfile`, then paste text into the shell window, and press <kbd>control</kbd>\+<kbd>x</kbd> to exit: you will be prompted whether you want to save changes to the file, and you can type <kbd>y</kbd> to say "yes".
-- Microsoft Windows running `cmd.exe` shells:
-  - `del myfile` to remove `myfile` if it already existed;
-  - `copy con myfile` to mean what's typed in your shell window is copied into `myfile`;
-  - paste the text you want within `myfile` into the shell window;
-  - type <kbd>control</kbd>\+<kbd>z</kbd> and then press <kbd>enter</kbd> to finish copying content into `myfile` and return to your shell;
-  - you can run the command `type myfile` to check the content of that file, as a double-check.
-- Microsoft Windows running PowerShell:
-  - The `cmd.exe` method probably works, but another is to paste your file contents into a so-called "here-string" between `@'` and `'@` as in this example that follows (the ">" is the prompt indicator):
+- macOS と Linux: `nano` エディタがインストールされている可能性が高く、これを使えばこのようなファイルをとても簡単に作成できます。`nano myfile` を実行し、シェルウィンドウにテキストを貼り付け、<kbd>control</kbd>\+<kbd>x</kbd> を押して終了するだけです。ファイルへの変更を保存するかどうか尋ねられるので、<kbd>y</kbd> を入力して「yes」と答えます。
+- `cmd.exe` シェルを実行している Microsoft Windows:
+  - `myfile` がすでに存在する場合は、`del myfile` で削除します。
+  - `copy con myfile` で、シェルウィンドウに入力した内容が `myfile` にコピーされるようにします。
+  - `myfile` に入れたいテキストをシェルウィンドウに貼り付けます。
+  - <kbd>control</kbd>\+<kbd>z</kbd> を入力してから <kbd>enter</kbd> を押すと、`myfile` へのコピーが終了し、シェルに戻ります。
+  - 念のため、`type myfile` コマンドを実行してファイルの内容を確認できます。
+- PowerShell を実行している Microsoft Windows:
+  - `cmd.exe` の方法もおそらく使えますが、別の方法として、次の例のように、ファイルの内容をいわゆる「ヒア文字列」として `@'` と `'@` の間に貼り付ける方法もあります（「>」はプロンプトを表します）:
     
     ```
     > @'

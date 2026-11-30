@@ -1,62 +1,62 @@
 ---
-title: 'Glossary'
+title: '用語集'
 ---
 
-## Glossary
+## 用語集
 
 <dl>
-   <dt>Command-line argument/option</dt>
-   <dd><a href="https://glosario.carpentries.org/en/#command_line_argument" alt="Link to Carpentries Glossario">See the Carpentries Glossario entry</a></dd>
-   <dt>Command-line interface (CLI)</dt>
-   <dd><a href="https://glosario.carpentries.org/en/#cli" alt="Link to Carpentries Glossario">See the Carpentries Glossario entry</a></dd>
-   <dt>Computational pipeline</dt>
-   <dd>A combination of different software tools in a particular order that is used to perform a defined set of repeatable operations on different input data.</dd>
-   <dt>Container</dt>
-   <dd>A particular instance of a lightweight virtual machine derived from a <em>container image</em>. Containers are typically transient, unlike <em>container images</em> which persist.</dd>
-   <dt>Container image</dt>
-   <dd>The persistent binary artefact that encapsulates the set of files and configuration for running an instance of a <em>container</em>. Sometimes shortened to just <em>image</em></dd>
-   <dt>CPU/processor</dt>
-   <dd><a href="https://glosario.carpentries.org/en/#cpu" alt="Link to Carpentries Glossario">See the Carpentries Glossario entry</a></dd>
-   <dt>Dependency</dt>
-   <dd><a href="https://glosario.carpentries.org/en/#dependency" alt="Link to Carpentries Glossario">See the Carpentries Glossario entry</a></dd>
-   <dt>Dependency hell</dt>
-   <dd>A colloquial term for the frustration of some software users who run into issues with software packages which have dependencies on specific versions of other software packages. The dependency issue arises when several packages have dependencies on the same shared packages or libraries, but they depend on different and incompatible versions of the shared packages. If the shared package or library can only be installed in a single version, the user may need to address the problem by obtaining newer or older versions of the dependent packages. This, in turn, may break other dependencies and push the problem to another set of packages. Extract from <a href="https://en.wikipedia.org/wiki/Dependency_hell" alt="Wikipedia page on dependency hell">Wikipedia</a></dd>
-   <dt>Digital object identifier (DOI)</dt>
-   <dd><a href="https://glosario.carpentries.org/en/#doi" alt="Link to Carpentries Glossario">See the Carpentries Glossario entry</a></dd>
+   <dt>コマンドライン引数／オプション</dt>
+   <dd><a href="https://glosario.carpentries.org/en/#command_line_argument" alt="Carpentries Glossario へのリンク">Carpentries Glossario のエントリを参照</a></dd>
+   <dt>コマンドラインインターフェース（CLI）</dt>
+   <dd><a href="https://glosario.carpentries.org/en/#cli" alt="Carpentries Glossario へのリンク">Carpentries Glossario のエントリを参照</a></dd>
+   <dt>計算パイプライン</dt>
+   <dd>異なる入力データに対して、定義された一連の再現可能な操作を行うために、さまざまなソフトウェアツールを特定の順序で組み合わせたもの。</dd>
+   <dt>コンテナ</dt>
+   <dd><em>コンテナイメージ</em>から作られる、軽量な仮想マシンの個別のインスタンス。永続的な<em>コンテナイメージ</em>とは異なり、コンテナは通常、一時的なもの。</dd>
+   <dt>コンテナイメージ</dt>
+   <dd><em>コンテナ</em>のインスタンスを実行するためのファイルと設定一式をカプセル化した、永続的なバイナリの成果物。単に<em>イメージ</em>と略されることもある。</dd>
+   <dt>CPU／プロセッサ</dt>
+   <dd><a href="https://glosario.carpentries.org/en/#cpu" alt="Carpentries Glossario へのリンク">Carpentries Glossario のエントリを参照</a></dd>
+   <dt>依存関係</dt>
+   <dd><a href="https://glosario.carpentries.org/en/#dependency" alt="Carpentries Glossario へのリンク">Carpentries Glossario のエントリを参照</a></dd>
+   <dt>依存関係地獄</dt>
+   <dd>他のソフトウェアパッケージの特定のバージョンに依存するソフトウェアパッケージで問題に直面した、一部のソフトウェア利用者のいらだちを指す口語的な用語。複数のパッケージが同じ共有パッケージやライブラリに依存しているが、それぞれが、その共有パッケージの異なる、互換性のないバージョンに依存している場合に、依存関係の問題が生じる。共有パッケージやライブラリを単一のバージョンしかインストールできない場合、利用者は、依存しているパッケージの、より新しい、あるいはより古いバージョンを入手して問題に対処する必要があるかもしれない。しかし、そうすると今度は他の依存関係が壊れ、問題が別のパッケージ群に移ってしまうことがある。<a href="https://en.wikipedia.org/wiki/Dependency_hell" alt="依存関係地獄に関する Wikipedia のページ">Wikipedia</a>（英語）からの抜粋。</dd>
+   <dt>デジタルオブジェクト識別子（DOI）</dt>
+   <dd><a href="https://glosario.carpentries.org/en/#doi" alt="Carpentries Glossario へのリンク">Carpentries Glossario のエントリを参照</a></dd>
    <dt>Docker</dt>
-   <dd>A software framework for creating, running and managing <em>containers</em>.</dd>
-   <dt>Docker build context</dt>
-   <dd>The docker build command builds Docker images from a Dockerfile and a "context". A build's context is the set of files located in the specified PATH or URL.</dd>
+   <dd><em>コンテナ</em>を作成、実行、管理するためのソフトウェアフレームワーク。</dd>
+   <dt>Docker のビルドコンテキスト</dt>
+   <dd>docker build コマンドは、Dockerfile と「コンテキスト」から Docker イメージをビルドする。ビルドのコンテキストとは、指定された PATH または URL にあるファイルの集まりのこと。</dd>
    <dt>Docker Hub</dt>
-   <dd>An online library of Docker <em>container images</em>.</dd>
-   <dt>Docker Hub repository</dt>
-   <dd>A collection of related Docker <em>container images</em> hosted on Docker Hub.</dd>
-   <dt>Docker tag</dt>
-   <dd>The specific version identifier associated with a Docker <em>container image</em>.</dd>
+   <dd>Docker <em>コンテナイメージ</em>のオンラインライブラリ。</dd>
+   <dt>Docker Hub リポジトリ</dt>
+   <dd>Docker Hub でホストされている、関連する Docker <em>コンテナイメージ</em>の集まり。</dd>
+   <dt>Docker タグ</dt>
+   <dd>Docker <em>コンテナイメージ</em>に付けられた、特定のバージョンを示す識別子。</dd>
    <dt>Dockerfile</dt>
-   <dd>The file containing the commands to build a Docker <em>container image</em> along with the <em>Docker context</em>.</dd>
-   <dt>Filesystem</dt>
-   <dd><a href="https://glosario.carpentries.org/en/#filesystem" alt="Link to Carpentries Glossario">See the Carpentries Glossario entry</a></dd>
-   <dt>Filesystem layer</dt>
-   <dd>Each <em>container image</em> is made up of multiple read-only filesystem layers that represent the file system differences from the layers below them in the image.</dd>
-   <dt>Hardware</dt>
-   <dd><a href="https://glosario.carpentries.org/en/#hardware" alt="Link to Carpentries Glossario">See the Carpentries Glossario entry</a></dd>
-   <dt>Hard drive</dt>
-   <dd>The hardware in a computer that hosts the filesystem (or, sometimes, other storage types).</dd>
-   <dt>Host computer</dt>
-   <dd>The computer system which is running the <em>container</em>.</dd>
-   <dt>Memory/RAM</dt>
-   <dd>Random Access Memory (RAM) is where data the CPU is working with is temporarily stored.</dd>
-   <dt>Operating system (OS)</dt>
-   <dd><a href="https://glosario.carpentries.org/en/#operating_system" alt="Link to Carpentries Glossario">See the Carpentries Glossario entry</a></dd>
-   <dt>Reproducible research</dt>
-   <dd><a href="https://glosario.carpentries.org/en/#reproducible_research" alt="Link to Carpentries Glossario">See the Carpentries Glossario entry</a></dd>
-   <dt>Software library</dt>
-   <dd><a href="https://glosario.carpentries.org/en/#library" alt="Link to Carpentries Glossario">See the Carpentries Glossario entry</a></dd>
-   <dt>Tar archive</dt>
-   <dd>A file archive format commonly used in Unix-like operating systems that combines multiple files into a single file. tar archive files are used as the export format of <em>Docker images</em>.</dd>
-   <dt>Virtualization</dt>
-   <dd><em>Containers</em> are an example of virtualization – having a second "virtual" computer running and accessible from a <em>host computer</em>.</dd>
+   <dd><em>Docker コンテキスト</em>とともに、Docker <em>コンテナイメージ</em>をビルドするためのコマンドが書かれたファイル。</dd>
+   <dt>ファイルシステム</dt>
+   <dd><a href="https://glosario.carpentries.org/en/#filesystem" alt="Carpentries Glossario へのリンク">Carpentries Glossario のエントリを参照</a></dd>
+   <dt>ファイルシステムのレイヤー</dt>
+   <dd>各<em>コンテナイメージ</em>は、複数の読み取り専用のファイルシステムのレイヤーで構成されており、各レイヤーは、イメージ内でその下にあるレイヤーからのファイルシステムの差分を表す。</dd>
+   <dt>ハードウェア</dt>
+   <dd><a href="https://glosario.carpentries.org/en/#hardware" alt="Carpentries Glossario へのリンク">Carpentries Glossario のエントリを参照</a></dd>
+   <dt>ハードドライブ</dt>
+   <dd>コンピュータの中で、ファイルシステム（場合によっては他の種類のストレージ）を保持するハードウェア。</dd>
+   <dt>ホストコンピュータ</dt>
+   <dd><em>コンテナ</em>を実行しているコンピュータシステム。</dd>
+   <dt>メモリ／RAM</dt>
+   <dd>ランダムアクセスメモリ（RAM）は、CPU が処理しているデータが一時的に保存される場所。</dd>
+   <dt>オペレーティングシステム（OS）</dt>
+   <dd><a href="https://glosario.carpentries.org/en/#operating_system" alt="Carpentries Glossario へのリンク">Carpentries Glossario のエントリを参照</a></dd>
+   <dt>再現可能な研究</dt>
+   <dd><a href="https://glosario.carpentries.org/en/#reproducible_research" alt="Carpentries Glossario へのリンク">Carpentries Glossario のエントリを参照</a></dd>
+   <dt>ソフトウェアライブラリ</dt>
+   <dd><a href="https://glosario.carpentries.org/en/#library" alt="Carpentries Glossario へのリンク">Carpentries Glossario のエントリを参照</a></dd>
+   <dt>tar アーカイブ</dt>
+   <dd>Unix 系のオペレーティングシステムでよく使われる、複数のファイルを一つのファイルにまとめるアーカイブ形式。tar アーカイブファイルは、<em>Docker イメージ</em>のエクスポート形式として使われる。</dd>
+   <dt>仮想化</dt>
+   <dd><em>コンテナ</em>は仮想化の一例で、<em>ホストコンピュータ</em>から、第二の「仮想的な」コンピュータを動かし、アクセスできるようにすること。</dd>
 </dl>
 
 

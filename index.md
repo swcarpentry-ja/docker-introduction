@@ -3,86 +3,72 @@ permalink: index.html
 site: sandpaper::sandpaper_site
 ---
 
-This session aims to introduce the use of Docker containers with the goal of using them to effect reproducible computational environments. Such environments are useful for ensuring reproducible research outputs, for example.
+このセッションでは、再現可能な計算環境を実現することを目的として、Docker コンテナの使い方を紹介します。このような環境は、例えば研究成果の再現性を確保するのに役立ちます。
 
 ::::::::::::::::::::::::::::::::::::::  objectives
 
-## After completing this session you should:
+## このセッションを終えると、次のことができるようになります:
 
-- Have an understanding of what Docker containers are, why they are useful
-  and the common terminology used
-- Have a working Docker installation on your local system to allow you to
-  use containers
-- Understand how to use existing Docker containers for common tasks
-- Be able to build your own Docker containers by understanding both the role
-  of a `Dockerfile` in building containers, and the syntax used in `Dockerfile`s
-- Understand how to manage Docker containers on your local system
-- Appreciate issues around reproducibility in software, understand how
-  containers can address some of these issues and what the limits to
-  reproducibility using containers are
+- Docker コンテナとは何か、なぜ役に立つのか、そしてよく使われる用語を理解している
+- コンテナを使えるように、自分のローカルシステムに Docker がインストールされ、動作している
+- 既存の Docker コンテナを一般的な作業に使う方法を理解している
+- コンテナのビルドにおける `Dockerfile` の役割と、`Dockerfile` で使われる構文の両方を理解し、自分の Docker コンテナをビルドできる
+- ローカルシステム上の Docker コンテナを管理する方法を理解している
+- ソフトウェアの再現性に関する問題を認識し、コンテナがそれらの問題の一部をどのように解決できるか、そしてコンテナを使った再現性の限界は何かを理解している
   
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-The practical work in this lesson is primarily aimed at using Docker on your own laptop. Beyond your laptop, software container technologies such as Docker can also be used in the cloud and on high performance computing (HPC) systems. Some of the material in this lesson will be applicable to those environments too.
+このレッスンの実習は、主に自分のノートパソコンで Docker を使うことを想定しています。ノートパソコン以外でも、Docker のようなソフトウェアコンテナ技術は、クラウドや高性能計算（HPC）システムで使うことができます。このレッスンの内容の一部は、そうした環境にも応用できます。
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Containers on HPC systems
+## HPC システムでのコンテナ
 
-On HPC systems it is more likely that *Apptainer* (formerly Singularity) rather than Docker will be the available container technology.
-If you are looking for a lesson on using Apptainer containers (instead of Docker), see this lesson on Singularity:
+HPC システムでは、Docker よりも *Apptainer*（旧 Singularity）がコンテナ技術として利用できる可能性が高いです。
+（Docker の代わりに）Apptainer コンテナの使い方を学ぶレッスンを探している場合は、Singularity に関する次のレッスンを参照してください:
 
-- [Reproducible Computational Environments Using Containers: Introduction to Singularity](https://carpentries-incubator.github.io/singularity-introduction/)
+- [Reproducible Computational Environments Using Containers: Introduction to Singularity](https://carpentries-incubator.github.io/singularity-introduction/)（英語）
   
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::::::::  prereq
 
-## Prerequisites
+## 前提知識
 
-- You should have basic familiarity with using a command shell, and the lesson text will at times request that you "open a shell window", with an assumption that you know what this means.
-  - Under Linux or macOS it is assumed that you will access a `bash` shell (usually the default), using your Terminal application.
-  - Under Windows, Powershell and Git Bash should allow you to use the Unix instructions. We will also try to give command variants for Windows `cmd.exe`.
-- The lessons will sometimes request that you use a text editor to create or edit files in particular directories. It is assumed that you either have an editor that you know how to use that runs within the working directory of your shell window (e.g. `nano`), or that if you use a graphical editor, that you can use it to read and write files into the working directory of your shell.
+- コマンドシェルの使い方に基本的に慣れている必要があります。レッスンの本文ではときどき「シェルウィンドウを開いてください」とお願いしますが、その意味がわかっていることを前提としています。
+  - Linux や macOS では、ターミナルアプリケーションを使って `bash` シェル（通常はデフォルト）にアクセスすることを想定しています。
+  - Windows では、Powershell や Git Bash を使えば Unix 向けの手順に従えるはずです。Windows の `cmd.exe` 向けのコマンドもできるだけ示すようにします。
+- レッスンでは、特定のディレクトリにあるファイルをテキストエディタで作成・編集するようお願いすることがあります。シェルウィンドウの作業ディレクトリ内で動作する、使い慣れたエディタ（例えば `nano`）があるか、グラフィカルなエディタを使う場合は、シェルの作業ディレクトリにあるファイルを読み書きできることを前提としています。
   
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Target audience
+## 対象者
 
-This lesson on the use of Docker is intended to be relevant to a wide range of
-researchers, as well as existing and prospective technical professionals. It is
-intended as a beginner level course that is suitable for people who have no
-experience of containers.
+Docker の使い方に関するこのレッスンは、幅広い研究者や、現在および将来の技術専門職の方々に役立つことを目指しています。
+コンテナの経験がまったくない人にも適した、初心者向けのコースです。
 
-We are aiming to help people who want to develop their knowledge of container
-tooling to help improve reproducibility and support their research work, or
-that of individuals or teams they are working with.
+コンテナツールの知識を身につけて、再現性を高め、自分の研究や、一緒に働く個人やチームの研究を支えたいと考えている人の手助けをすることを目指しています。
 
-We provide more detail on specific roles that might benefit from this course on
-the [Learner Profiles](/profiles.html) page.
+このコースが役に立つ可能性のある具体的な役割については、[学習者のプロフィール](profiles.html)のページで詳しく説明しています。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## A note about Docker
+## Docker についての注意
 
-Docker is a mature, robust and very widely used application. Nonetheless,
-it is still under extensive development. New versions are released regularly
-often containing a range of updates and new features.
+Docker は成熟した堅牢なアプリケーションで、非常に広く使われています。
+それでも、現在も活発に開発が続けられています。
+新しいバージョンが定期的にリリースされ、多くの場合さまざまな更新や新機能が含まれています。
 
-While we do our best to ensure that this lesson remains up to date and the
-descriptions and outputs shown match what you will see on your own computer,
-inconsistencies can occur.
+このレッスンを最新の状態に保ち、説明や出力例が皆さんのコンピュータで表示されるものと一致するよう最善を尽くしていますが、食い違いが生じることもあります。
 
-If you spot inconsistencies or encounter any problems, please do report them
-by [opening an issue][open a lesson issue] in the [GitHub repository][docker-introduction repository]
-for this lesson.
+食い違いに気づいたり、何か問題が発生したりした場合は、このレッスンの [GitHub リポジトリ](https://github.com/swcarpentry-ja/docker-introduction)で [issue を作成して](https://github.com/swcarpentry-ja/docker-introduction/issues/new)報告してください。
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::

@@ -1,19 +1,16 @@
 ---
-title: Container Orchestration
+title: コンテナオーケストレーション
 teaching: 10
 exercises: 0
-questions: How can I deploy multiple containers?
-objectives: Become aware of container orchestration services.
-keypoints: Docker Compose, Kubernetes, and Docker Swarm are tools that can deploy
-  multiple containers.
+questions: 複数のコンテナをデプロイするには、どうすればよいですか？
+objectives: コンテナオーケストレーションサービスについて知る
+keypoints: Docker Compose、Kubernetes、Docker Swarm は、複数のコンテナをデプロイできるツールです。
 ---
 
-## Container Orchestration
+## コンテナオーケストレーション
 
-Although you can certainly manage research workflows that use multiple containers manually, there are a number of
-container orchestration tools that you may find useful when managing workflows that use multiple containers.
-We won't go in depth on using these tools in this lesson but instead briefly describe
-a few options and point to useful resources on using these tools to allow you to explore them yourself.
+複数のコンテナを使う研究ワークフローを手作業で管理することももちろんできますが、複数のコンテナを使うワークフローを管理するときに役立つ、コンテナオーケストレーションツールがいくつかあります。
+このレッスンでは、これらのツールの使い方を詳しくは取り上げず、代わりにいくつかの選択肢を簡単に説明し、自分で調べられるよう、これらのツールの使い方に関する有用なリソースを紹介します。
 
 - Docker Compose
 - Kubernetes
@@ -21,39 +18,32 @@ a few options and point to useful resources on using these tools to allow you to
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## The Wild West
+## 無法地帯
 
-Use of container orchestration tools for research workflows is a relatively new concept and so there
-is not a huge amount of documentation and experience out there at the moment. You may need to search
-around for useful information or, better still, contact your
-[friendly neighbourhood RSE](https://society-rse.org/community/rse-groups/) to discuss what you want to do.
+研究ワークフローでコンテナオーケストレーションツールを使うことは、比較的新しい考え方なので、現時点では、ドキュメントや経験が大量にあるわけではありません。
+有用な情報を探して回る必要があるかもしれません。あるいは、もっとよいのは、身近な [RSE](https://society-rse.org/community/rse-groups/)（研究ソフトウェアエンジニア）に連絡して、やりたいことを相談することです。
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-**Docker Compose** provides a way of constructing a unified workflow (or service) made up of multiple
-individual Docker containers. In addition to the individual Dockerfiles for each container, you provide
-a higher-level configuration file which describes the different containers and how they link together
-along with shared storage definitions between the containers. Once this high-level configuration has been
-defined, you can use single commands to start and stop the orchestrated set of containers.
+**Docker Compose** は、複数の個別の Docker コンテナからなる、統合されたワークフロー（またはサービス）を構築する方法を提供します。
+各コンテナの個別の Dockerfile に加えて、さまざまなコンテナとそれらの連携方法、およびコンテナ間で共有するストレージの定義を記述した、より上位の設定ファイルを用意します。
+この上位の設定を定義すれば、一つのコマンドで、オーケストレーションされたコンテナ一式を起動したり停止したりできます。
 
-- [Using Docker Compose for the Simple Deployment of an Integrated Drug Target Screening Platform](https://www.degruyter.com/view/journals/jib/14/2/article-20170016.xml)
-- [Docker Compose Overview](https://docs.docker.com/compose/)
+- [Using Docker Compose for the Simple Deployment of an Integrated Drug Target Screening Platform](https://www.degruyter.com/view/journals/jib/14/2/article-20170016.xml)（英語）
+- [Docker Compose Overview](https://docs.docker.com/compose/)（英語）
 
-**Kubernetes** is an open source framework that provides similar functionality to Docker Compose. Its
-particular strengths are that is platform independent and can be used with many different container
-technologies and that it is widely available on cloud platforms so once you have implemented your workflow
-in Kubernetes it can be deployed in different locations as required. It has become the de facto standard
-for container orchestration.
+**Kubernetes** は、Docker Compose と同様の機能を提供する、オープンソースのフレームワークです。
+特に優れている点は、プラットフォームに依存せず、さまざまなコンテナ技術と一緒に使えること、そしてクラウドプラットフォームで広く利用できることです。そのため、ワークフローを Kubernetes で実装すれば、必要に応じてさまざまな場所にデプロイできます。
+Kubernetes は、コンテナオーケストレーションのデファクトスタンダードになっています。
 
-- [What is Kubernetes](https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/)
+- [What is Kubernetes](https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/)（英語）
 
-**Docker Swarm** provides a way to scale out to multiple copies of similar containers. This potentially
-allows you to parallelise and scale out your research workflow so that you can run multiple copies and
-increase throughput. This would allow you, for example, to take advantage of multiple cores on a local
-system or run your workflow in the cloud to access more resources. Docker Swarm uses the concept of
-a manager container and worker containers to implement this distribution.
+**Docker Swarm** は、似たコンテナを複数コピーしてスケールアウトする方法を提供します。
+これにより、研究ワークフローを並列化してスケールアウトし、複数のコピーを実行してスループットを高められる可能性があります。
+例えば、ローカルのシステムの複数のコアを活用したり、クラウドでワークフローを実行して、より多くのリソースを利用したりできます。
+Docker Swarm は、この分散を実現するために、マネージャーコンテナとワーカーコンテナという考え方を使います。
 
-- [Docker Swarm Overview](https://docs.docker.com/engine/swarm/)
+- [Docker Swarm Overview](https://docs.docker.com/engine/swarm/)（英語）
 
 

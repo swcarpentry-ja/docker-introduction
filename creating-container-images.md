@@ -1,44 +1,43 @@
 ---
-title: Creating Your Own Container Images
+title: 自分のコンテナイメージを作る
 teaching: 20
 exercises: 15
 ---
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Explain the purpose of a `Dockerfile` and show some simple examples.
-- Demonstrate how to build a Docker container image from a `Dockerfile`.
-- Compare the steps of creating a container image interactively versus a `Dockerfile`.
-- Create an installation strategy for a container image.
-- Demonstrate how to upload ('push') your container images to the Docker Hub.
-- Describe the significance of the Docker Hub naming scheme.
+- `Dockerfile` の目的を説明し、簡単な例をいくつか示す
+- `Dockerfile` から Docker コンテナイメージをビルドする方法を実演する
+- コンテナイメージを対話的に作成する手順と、`Dockerfile` で作成する手順を比較する
+- コンテナイメージのインストール戦略を立てる
+- 自分のコンテナイメージを Docker Hub にアップロード（「プッシュ」）する方法を実演する
+- Docker Hub の命名規則の意義を説明する
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
-- How can I make my own Docker container images?
-- How do I document the 'recipe' for a Docker container image?
+- 自分の Docker コンテナイメージは、どのように作ればよいですか？
+- Docker コンテナイメージの「レシピ」は、どのように文書化すればよいですか？
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-There are lots of reasons why you might want to create your **own** Docker container image.
+**自分の** Docker コンテナイメージを作りたくなる理由は、たくさんあります。
 
-- You can't find a container image with all the tools you need on Docker Hub.
-- You want to have a container image to "archive" all the specific software versions you ran for a project.
-- You want to share your workflow with someone else.
+- 必要なツールがすべて入ったコンテナイメージが Docker Hub で見つからない。
+- プロジェクトで実行した特定のソフトウェアのバージョンをすべて「アーカイブ」するコンテナイメージが欲しい。
+- 自分のワークフローを誰かと共有したい。
 
-## Interactive installation
+## 対話的なインストール
 
-Before creating a reproducible installation, let's experiment with installing
-software inside a container. Start a container from the `alpine` container image we used before, interactively:
+再現可能なインストールを作る前に、コンテナの中でソフトウェアをインストールする実験をしてみましょう。
+以前使った `alpine` コンテナイメージから、対話的にコンテナを起動します:
 
 ```bash
 $ docker container run -it alpine sh
 ```
 
-Because this is a basic container, there's a lot of things not installed -- for
-example, `python3`.
+これは基本的なコンテナなので、多くのものがインストールされていません。例えば `python3` もそうです。
 
 ```bash
 /# python3
@@ -48,14 +47,14 @@ example, `python3`.
 sh: python3: not found
 ```
 
-Inside the container, we can run commands to install Python 3. The Alpine version of
-Linux has a installation tool called `apk` that we can use to install Python 3.
+コンテナの中で、Python 3 をインストールするコマンドを実行できます。
+Alpine 版の Linux には `apk` というインストールツールがあり、これを使って Python 3 をインストールできます。
 
 ```bash
 /# apk add --update python3 py3-pip python3-dev
 ```
 
-We can test our installation by running a Python command:
+Python のコマンドを実行して、インストールをテストできます:
 
 ```bash
 /# python3 --version
@@ -63,15 +62,15 @@ We can test our installation by running a Python command:
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Exercise: Searching for Help
+## 演習: ヘルプを探す
 
-Can you find instructions for installing R on Alpine Linux? Do they work?
+Alpine Linux に R をインストールする手順を見つけられますか？ それはうまく動作しますか？
 
 :::::::::::::::  solution
 
-## Solution
+## 解答
 
-A quick search should hopefully show that the way to install R on Alpine Linux is:
+少し検索すれば、Alpine Linux に R をインストールする方法は次のとおりだとわかるはずです:
 
 ```bash
 /# apk add R
@@ -81,25 +80,21 @@ A quick search should hopefully show that the way to install R on Alpine Linux i
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Once we exit, these changes are not saved to a new container image by default. There is
-a command that will "snapshot" our changes, but building container images this way is
-not easily reproducible. Instead, we're going to take what we've learned from this
-interactive installation and create our container image from a reproducible recipe,
-known as a `Dockerfile`.
+終了すると、これらの変更は、デフォルトでは新しいコンテナイメージに保存されません。
+変更を「スナップショット」するコマンドはありますが、この方法でコンテナイメージをビルドしても、簡単には再現できません。
+その代わりに、この対話的なインストールで学んだことをもとに、`Dockerfile` と呼ばれる再現可能なレシピから、コンテナイメージを作成します。
 
-If you haven't already, exit out of the interactively running container.
+まだ終了していなければ、対話的に実行しているコンテナを終了してください。
 
 ```bash
 /# exit
 ```
 
-## Put installation instructions in a `Dockerfile`
+## インストール手順を `Dockerfile` に書く
 
-A `Dockerfile` is a plain text file with keywords and commands that
-can be used to create a new container image.
+`Dockerfile` は、新しいコンテナイメージを作成するために使える、キーワードとコマンドが書かれたプレーンテキストファイルです。
 
-From your shell, go to the folder you downloaded at the start of the lesson
-and print out the Dockerfile inside:
+シェルから、レッスンの最初にダウンロードしたフォルダに移動して、中の Dockerfile を表示します:
 
 ```bash
 $ cd ~/Desktop/docker-intro/basic
@@ -112,52 +107,40 @@ RUN <INSTALL CMDS FROM SHELL>
 CMD <CMD TO RUN BY DEFAULT>
 ```
 
-Let's break this file down:
+このファイルを分解して見てみましょう:
 
-- The first line, `FROM`, indicates which container image we're starting with.  It is the "base" container image we are going to start from.
-- The next two lines `RUN`, will indicate installation commands we want to run. These
-  are the same commands that we used interactively above.
-- The last line, `CMD`, indicates the default command we want a
-  container based on this container image to run, if no other command is provided. It is recommended
-  to provide `CMD` in *exec-form* (see the
-  [`CMD` section](https://docs.docker.com/engine/reference/builder/#cmd)
-  of the Dockerfile documentation for more details). It is written as a
-  list which contains the executable to run as its first element,
-  optionally followed by any arguments as subsequent elements. The list
-  is enclosed in square brackets (`[]`) and its elements are
-  double-quoted (`"`) strings which are separated by commas. For
-  example, `CMD ["ls", "-lF", "--color", "/etc"]` would translate
-  to `ls -lF --color /etc`.
+- 最初の行の `FROM` は、どのコンテナイメージから始めるかを示します。これが、出発点となる「ベース」コンテナイメージです。
+- 次の 2 行の `RUN` は、実行したいインストールコマンドを示します。これらは、先ほど対話的に使ったコマンドと同じです。
+- 最後の行の `CMD` は、他のコマンドが指定されなかった場合に、このコンテナイメージから作られたコンテナに実行させたいデフォルトのコマンドを示します。
+  `CMD` は *exec 形式*で指定することが推奨されています（詳細は、Dockerfile のドキュメントの [`CMD` のセクション](https://docs.docker.com/engine/reference/builder/#cmd)を参照してください）。
+  これは、最初の要素に実行するプログラムを入れ、その後に必要に応じて引数を要素として続ける、リストとして書きます。
+  リストは角括弧（`[]`）で囲み、各要素は二重引用符（`"`）で囲んだ文字列で、カンマで区切ります。
+  例えば、`CMD ["ls", "-lF", "--color", "/etc"]` は `ls -lF --color /etc` に相当します。
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## *shell-form* and *exec-form* for CMD
+## CMD の *shell 形式*と *exec 形式*
 
-Another way to specify the parameter for the
-[`CMD` instruction](https://docs.docker.com/engine/reference/builder/#cmd)
-is the *shell-form*. Here you type the command as you would call it
-from the command line. Docker then silently runs this command in the
-image's standard shell.  `CMD cat /etc/passwd` is equivalent to `CMD ["/bin/sh", "-c", "cat /etc/passwd"]`. We recommend to prefer the
-more explicit *exec-form* because we will be able to create more
-flexible container image command options and make sure complex commands
-are unambiguous in this format.
+[`CMD` 命令](https://docs.docker.com/engine/reference/builder/#cmd)のパラメータを指定するもう一つの方法が *shell 形式*です。
+この形式では、コマンドラインから呼び出すときと同じようにコマンドを書きます。
+Docker は、このコマンドをイメージの標準シェルの中で自動的に実行します。
+`CMD cat /etc/passwd` は `CMD ["/bin/sh", "-c", "cat /etc/passwd"]` と同等です。
+より明示的な *exec 形式*を使うことをお勧めします。この形式のほうが、コンテナイメージのコマンドオプションをより柔軟に作成でき、複雑なコマンドも曖昧さなく書けるためです。
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Exercise: Take a Guess
+## 演習: 推測してみる
 
-Do you have any ideas about what we should use to fill in the sample Dockerfile
-to replicate the installation we did above?
+上で行ったインストールを再現するには、サンプルの Dockerfile に何を書けばよいか、何かアイデアはありますか？
 
 :::::::::::::::  solution
 
-## Solution:
+## 解答:
 
-Based on our experience above, edit the `Dockerfile` (in your text editor of choice)
-to look like this:
+上での経験をもとに、（好きなテキストエディタで）`Dockerfile` を次のように編集します:
 
 ```
 FROM alpine
@@ -169,35 +152,28 @@ CMD ["python3", "--version"]
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-The recipe provided by the `Dockerfile` shown in the solution to the preceding exercise will use Alpine Linux as the base container image,
-add Python 3, the pip package management tool and some additional Python header files, and set a default command to request Python 3 to
-report its version information.
+前の演習の解答に示した `Dockerfile` が提供するレシピは、Alpine Linux をベースコンテナイメージとして使い、Python 3、パッケージ管理ツールの pip、いくつかの追加の Python ヘッダーファイルを追加し、Python 3 にバージョン情報を表示させるデフォルトのコマンドを設定します。
 
-## Create a new Docker image
+## 新しい Docker イメージを作成する
 
-So far, we only have a text file named `Dockerfile` -- we do not yet have a container image.
-We want Docker to take this `Dockerfile`,
-run the installation commands contained within it, and then save the
-resulting container as a new container image. To do this we will use the
-`docker image build` command.
+ここまでは、`Dockerfile` という名前のテキストファイルがあるだけで、まだコンテナイメージはありません。
+Docker にこの `Dockerfile` を読み込ませ、その中に書かれたインストールコマンドを実行し、その結果のコンテナを新しいコンテナイメージとして保存させたいのです。
+そのために、`docker image build` コマンドを使います。
 
-We have to provide `docker image build` with two pieces of information:
+`docker image build` には、2 つの情報を与える必要があります:
 
-- the location of the `Dockerfile`
-- the name of the new container image. Remember the naming scheme from before? You should name
-  your new image with your Docker Hub username and a name for the container image, like this: `USERNAME/CONTAINER_IMAGE_NAME`.
+- `Dockerfile` の場所
+- 新しいコンテナイメージの名前。以前説明した命名規則を覚えていますか？ 新しいイメージには、Docker Hub のユーザー名とコンテナイメージの名前を使って、`USERNAME/CONTAINER_IMAGE_NAME` のように名前を付けます。
 
-All together, the build command that you should run on your computer, will have a similar structure to this:
+まとめると、自分のコンピュータで実行するビルドコマンドは、次のような構造になります:
 
 ```bash
 $ docker image build -t USERNAME/CONTAINER_IMAGE_NAME .
 ```
 
-The `-t` option names the container image; the final dot indicates that the `Dockerfile` is in
-our current directory.
+`-t` オプションはコンテナイメージに名前を付けます。最後のドットは、`Dockerfile` が現在のディレクトリにあることを示します。
 
-For example, if my user name was `alice` and I wanted to call my
-container image `alpine-python`, I would use this command:
+例えば、ユーザー名が `alice` で、コンテナイメージを `alpine-python` と呼びたい場合は、次のコマンドを使います:
 
 ```bash
 $ docker image build -t alice/alpine-python .
@@ -205,57 +181,41 @@ $ docker image build -t alice/alpine-python .
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Build Context
+## ビルドコンテキスト
 
-Notice that the final input to `docker image build` isn't the Dockerfile -- it's
-a directory! In the command above, we've used the current working directory (`.`) of
-the shell as the final input to the `docker image build` command. This option provides
-what is called the *build context* to Docker -- if there are files being copied
-into the built container image ([more details in the next episode](advanced-containers.md))
-they're assumed to be in this location. Docker expects to see a Dockerfile in the
-build context also (unless you tell it to look elsewhere).
+`docker image build` の最後の入力は、Dockerfile ではなく、ディレクトリであることに注目してください！
+上のコマンドでは、シェルの現在の作業ディレクトリ（`.`）を `docker image build` コマンドの最後の入力として使っています。
+このオプションは、*ビルドコンテキスト*と呼ばれるものを Docker に渡します。ビルドしたコンテナイメージにファイルをコピーする場合（[詳細は次のエピソード](advanced-containers.md)で説明します）、それらのファイルはこの場所にあるものとみなされます。
+Docker は、（別の場所を指定しない限り）ビルドコンテキストの中に Dockerfile があることも想定しています。
 
-Even if it won't need all of the files in the build context directory, Docker does
-"load" them before starting to build, which means that it's a good idea to have
-only what you need for the container image in a build context directory, as we've done
-in this example.
+ビルドコンテキストのディレクトリ内のすべてのファイルが必要ない場合でも、Docker はビルドを始める前にそれらを「読み込み」ます。
+そのため、この例のように、ビルドコンテキストのディレクトリには、コンテナイメージに必要なものだけを置いておくのがよいでしょう。
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Exercise: Review!
+## 演習: 復習しよう！
 
-1. Think back to earlier. What command can you run to check if your container image was created
-  successfully? (Hint: what command shows the container images on your computer?)
-
-2. We didn't specify a tag for our container image name. What tag did Docker automatically use?
-
-3. What command will run a container based on the container image you've created? What should happen by default
-  if you run such a container? Without changing the Dockerfile, can you make it do something different, like print
-  "hello world"?
+1. 以前のことを思い出してください。コンテナイメージが正常に作成されたかどうかを確認するには、どのコマンドを実行すればよいでしょうか？（ヒント: 自分のコンピュータにあるコンテナイメージを表示するコマンドは何でしょうか？）
+2. コンテナイメージ名にはタグを指定しませんでした。Docker は自動的にどのタグを使いましたか？
+3. 作成したコンテナイメージをもとにコンテナを実行するコマンドは何でしょうか？ そのようなコンテナを実行すると、デフォルトでは何が起こるはずですか？ Dockerfile を変更せずに、「hello world」を表示するなど、別の動作をさせることはできますか？
 
 :::::::::::::::  solution
 
-## Solution
+## 解答
 
-1. To see your new image, run `docker image ls`. You should see the name of your new
-  container image under the "REPOSITORY" heading.
-
-2. In the output of `docker image ls`, you can see that Docker has automatically
-  used the `latest` tag for our new container image.
-
-3. We want to use `docker container run` to run a container based on a container image.
-
-The following command should run a container and print out our default message, the version
-of Python:
+1. 新しいイメージを確認するには、`docker image ls` を実行します。「REPOSITORY」の見出しの下に、新しいコンテナイメージの名前が表示されるはずです。
+2. `docker image ls` の出力から、Docker が新しいコンテナイメージに自動的に `latest` タグを使ったことがわかります。
+3. コンテナイメージをもとにコンテナを実行するには、`docker container run` を使います。
+次のコマンドは、コンテナを実行して、デフォルトのメッセージである Python のバージョンを表示するはずです:
 
 ```bash
 $ docker container run alice/alpine-python
 ```
 
-To run a container based on our container image and print out "Hello world" instead:
+このコンテナイメージをもとにコンテナを実行し、代わりに「Hello world」を表示するには、次のようにします:
 
 ```bash
 $ docker container run alice/alpine-python echo "Hello World"
@@ -265,102 +225,85 @@ $ docker container run alice/alpine-python echo "Hello World"
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-While it may not look like you have achieved much, you have already effected the combination of a lightweight Linux operating system with your specification to run a given command that can operate reliably on macOS, Microsoft Windows, Linux and on the cloud!
+それほど大したことをしていないように見えるかもしれませんが、すでに、軽量な Linux オペレーティングシステムと自分の仕様を組み合わせて、macOS、Microsoft Windows、Linux、そしてクラウド上で確実に動作する、指定したコマンドを実行できるようにしたのです！
 
-## Boring but important notes about installation
+## 退屈だけれど重要なインストールの注意点
 
-There are a lot of choices when it comes to installing software -- sometimes too many!
-Here are some things to consider when creating your own container image:
+ソフトウェアのインストールには多くの選択肢があり、ときには多すぎるほどです！
+自分のコンテナイメージを作るときに考慮すべきことを、いくつか挙げます:
 
-- **Start smart**, or, don't install everything from scratch! If you're using Python
-  as your main tool, start with a [Python container
-  image](https://hub.docker.com/_/python). Same with the
-  [R programming language](https://hub.docker.com/r/rocker/r-ver/). We've used Alpine Linux as an
-  example
-  in this lesson, but it's generally not a good container image to start with for initial development and experimentation because it is
-  a less common distribution of Linux; using [Ubuntu](https://hub.docker.com/_/ubuntu), [Debian](https://hub.docker.com/_/debian) and [Alma](https://hub.docker.com/_/almalinux) are all
-  good options for scientific software installations. The program you're using might
-  recommend a particular distribution of Linux, and if so, it may be useful to start with a container image for that distribution.
-- **How big?** How much software do you really need to install? When you have a choice,
-  lean towards using smaller starting container images and installing only what's needed for
-  your software, as a bigger container image means longer download times to use.
-- **Know (or Google) your Linux**. Different distributions of Linux often have distinct sets of tools for installing software. The `apk` command we used above is the software package installer for Alpine Linux. The installers for various common Linux distributions are listed below:
+- **賢く始める**、つまり、すべてをゼロからインストールしないこと！ 主なツールとして Python を使うなら、[Python コンテナイメージ](https://hub.docker.com/_/python)から始めましょう。
+  [R プログラミング言語](https://hub.docker.com/r/rocker/r-ver/)でも同様です。
+  このレッスンでは例として Alpine Linux を使いましたが、Alpine Linux は比較的マイナーな Linux ディストリビューションなので、最初の開発や試行錯誤の出発点としては、一般にあまり適したコンテナイメージではありません。
+  科学ソフトウェアのインストールには、[Ubuntu](https://hub.docker.com/_/ubuntu)、[Debian](https://hub.docker.com/_/debian)、[Alma](https://hub.docker.com/_/almalinux) がいずれもよい選択肢です。
+  使おうとしているプログラムが特定の Linux ディストリビューションを推奨している場合は、そのディストリビューションのコンテナイメージから始めると役に立つかもしれません。
+- **どのくらいの大きさか？** 本当にどれだけのソフトウェアをインストールする必要がありますか？ 選べる場合は、より小さなコンテナイメージから始め、ソフトウェアに必要なものだけをインストールするようにしましょう。コンテナイメージが大きいほど、使うときのダウンロード時間が長くなるからです。
+- **使っている Linux のことを知る（または検索する）**。Linux のディストリビューションによって、ソフトウェアをインストールするためのツールが異なることがよくあります。上で使った `apk` コマンドは、Alpine Linux のソフトウェアパッケージインストーラーです。主な Linux ディストリビューションのインストーラーを以下に示します:
   - Ubuntu: `apt` or `apt-get`
   - Debian: `deb`
   - Alma/Rocky/Fedora: `dnf`
   - SUSE: `zypper`
-    Most common software installations are available to be installed via these tools.
-    A web search for "install X on Y Linux" is usually a good start for common software
-    installation tasks; if something isn't available via the Linux distribution's installation
-    tools, try the options below.
-- **Use what you know**. You've probably used commands like `pip` or `install.packages()`
-  before on your own computer -- these will also work to install things in container images (if the basic scripting
-  language is installed).
-- **README**. Many scientific software tools have a README or installation instructions
-  that lay out how to install software. You want to look for instructions for Linux. If
-  the install instructions include options like those suggested above, try those first.
+    一般的なソフトウェアのほとんどは、これらのツールでインストールできます。
+    一般的なソフトウェアのインストール作業なら、「install X on Y Linux」（Y Linux に X をインストールする）のようにウェブ検索するのがたいてい最初の一歩になります。
+    Linux ディストリビューションのインストールツールで入手できないものがある場合は、以下の方法を試してください。
+- **知っているものを使う**。自分のコンピュータで `pip` や `install.packages()` のようなコマンドを使ったことがあるでしょう。基本的なスクリプト言語がインストールされていれば、これらはコンテナイメージの中でも、ものをインストールするのに使えます。
+- **README**。多くの科学ソフトウェアツールには、インストール方法を説明する README やインストール手順があります。Linux 向けの手順を探しましょう。インストール手順に、上で挙げたような選択肢が含まれている場合は、まずそれを試してください。
 
-In general, a good strategy for installing software is:
+一般に、ソフトウェアをインストールするよい戦略は次のとおりです:
 
-- Make a list of what you want to install.
-- Look for pre-existing container images.
-- Read through instructions for software you'll need to install.
-- Try installing everything interactively in your base container -- take notes!
-- From your interactive installation, create a `Dockerfile` and then try to build
-  the container image from that.
+- インストールしたいものの一覧を作る。
+- 既存のコンテナイメージを探す。
+- インストールが必要なソフトウェアの手順に目を通す。
+- ベースコンテナの中で対話的にすべてをインストールしてみる -- メモを取りましょう！
+- 対話的なインストールをもとに `Dockerfile` を作成し、そこからコンテナイメージをビルドしてみる。
 
-## Share your new container image on Docker Hub
+## 新しいコンテナイメージを Docker Hub で共有する
 
-Container images that you release publicly can be stored on the Docker Hub for free.  If you
-name your container image as described above, with your Docker Hub username, all you need to do
-is run the opposite of `docker image pull` -- `docker image push`.
+公開するコンテナイメージは、Docker Hub に無料で保存できます。
+上で説明したように、Docker Hub のユーザー名を使ってコンテナイメージに名前を付けていれば、あとは `docker image pull` の逆である `docker image push` を実行するだけです。
 
 ```bash
 $ docker image push alice/alpine-python
 ```
 
-Make sure to substitute the full name of your container image!
+コンテナイメージのフルネームに置き換えるのを忘れないでください！
 
-In a web browser, open [https://hub.docker.com](https://hub.docker.com), and on your user page you should now see your container image listed, for anyone to use or build on.
+ウェブブラウザで [https://hub.docker.com](https://hub.docker.com) を開くと、自分のユーザーページに、誰でも使ったり、それをもとに作ったりできるコンテナイメージが一覧表示されているはずです。
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Logging In
+## ログイン
 
-Technically, you have to be logged into Docker on your computer for this to work.
-Usually it happens by default, but if `docker image push` doesn't work for you,
-run `docker login` first, enter your Docker Hub username and password, and then
-try `docker image push` again.
+厳密には、これを動作させるには、自分のコンピュータで Docker にログインしている必要があります。
+通常はデフォルトでログインされていますが、`docker image push` がうまくいかない場合は、まず `docker login` を実行して、Docker Hub のユーザー名とパスワードを入力し、もう一度 `docker image push` を試してください。
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-## What's in a name? (again)
+## 名前の意味は？（再び）
 
-You don't *have* to name your containers images using the `USERNAME/CONTAINER_IMAGE_NAME:TAG` naming scheme. On your own computer, you can call container images whatever you want, and refer to
-them by the names you choose. It's only when you want to share a container image that it
-needs the correct naming format.
+コンテナイメージに、`USERNAME/CONTAINER_IMAGE_NAME:TAG` という命名規則で名前を付ける*必要はありません*。
+自分のコンピュータでは、コンテナイメージに好きな名前を付け、その名前で参照できます。
+正しい命名形式が必要になるのは、コンテナイメージを共有したいときだけです。
 
-You can rename container images using the `docker image tag` command. For example, imagine someone
-named Alice has been working on a workflow container image and called it `workflow-test`
-on her own computer. She now wants to share it in her `alice` Docker Hub account
-with the name `workflow-complete` and a tag of `v1`. Her `docker image tag` command
-would look like this:
+`docker image tag` コマンドを使って、コンテナイメージの名前を変更できます。
+例えば、Alice さんがワークフローのコンテナイメージを作成していて、自分のコンピュータでは `workflow-test` と呼んでいたとします。
+彼女は、これを Docker Hub の `alice` アカウントで、`workflow-complete` という名前と `v1` というタグを付けて共有したいと考えています。
+その場合の `docker image tag` コマンドは、次のようになります:
 
 ```bash
 $ docker image tag workflow-test alice/workflow-complete:v1
 ```
 
-She could then push the re-named container image to Docker Hub,
-using `docker image push alice/workflow-complete:v1`
+その後、`docker image push alice/workflow-complete:v1` を使って、名前を変更したコンテナイメージを Docker Hub にプッシュできます。
 
 
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
-- `Dockerfile`s specify what is within Docker container images.
-- The `docker image build` command is used to build a container image from a `Dockerfile`.
-- You can share your Docker container images through the Docker Hub so that others can create Docker containers from your container images.
+- `Dockerfile` は、Docker コンテナイメージの中身を指定します。
+- `docker image build` コマンドは、`Dockerfile` からコンテナイメージをビルドするために使います。
+- Docker コンテナイメージは Docker Hub を通じて共有でき、他の人がそのコンテナイメージから Docker コンテナを作成できます。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
