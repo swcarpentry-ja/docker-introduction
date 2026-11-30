@@ -23,6 +23,29 @@ In most cases, you will need to have administrator rights on the computer in ord
 
 Please try to install the appropriate software from the list below depending on the operating system that your computer is running. Do let the workshop organisers know as early as possible if you are unable to install Docker using these instructions, as there may be other options available.
 
+:::::::::::::::::::::::::::::::::::::::::  callout
+
+## Docker Desktop licensing
+
+Docker Desktop (the version of Docker installed on Windows and macOS) is not
+free for all users. Under the
+[Docker Desktop license agreement](https://docs.docker.com/subscription/desktop-license/),
+it can be used for free for personal use, education, non-commercial open source
+projects, and in small businesses (fewer than 250 employees *and* less than
+US$10 million in annual revenue). Other organisations, including government
+entities, need a paid subscription. Using Docker Desktop to follow this lesson
+counts as education, but if you go on to use it for research or other work at
+a larger organisation (such as many universities and research institutes),
+check whether your organisation has a license.
+
+The Docker Engine used on Linux is open source and is not covered by this
+license. [Podman](https://podman.io/) is a free and open source alternative
+that runs on Windows, macOS and Linux. Most `docker` commands in this lesson
+work if you replace `docker` with `podman`, although the output may look
+slightly different.
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
+
 #### Microsoft Windows
 
 **You must have admin rights to run Docker!** Some parts of the lesson will work without running as admin but if you are unable to `Run as administrator` on your machine some elements of this workshop might not work as described.
