@@ -1,55 +1,53 @@
 ---
-title: Introducing the Docker Command Line
+title: Docker コマンドラインの紹介
 teaching: 10
 exercises: 5
 ---
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Explain how to check that Docker is installed and is ready to use.
-- Demonstrate some initial Docker command line interactions.
-- Use the built-in help for Docker commands.
+- Docker がインストールされ、使える状態になっていることを確認する方法を説明する
+- Docker コマンドラインの基本的な操作を実演する
+- Docker コマンドの組み込みヘルプを使う
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
-- How do I know Docker is installed and running?
-- How do I interact with Docker?
+- Docker がインストールされて動作しているかどうかは、どうすればわかりますか？
+- Docker はどのように操作すればよいですか？
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Docker command line
+## Docker コマンドライン
 
-Start the Docker application that you installed in working through the setup instructions for this session. Note that this might not be necessary if your laptop is running Linux or if the installation added the Docker application to your startup process.
+このセッションのセットアップ手順でインストールした Docker アプリケーションを起動してください。ノートパソコンが Linux の場合や、インストール時に Docker アプリケーションがスタートアップに追加された場合は、この操作は必要ないかもしれません。
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## You may need to login to Docker Hub
+## Docker Hub へのログインが必要になる場合があります
 
-The Docker application will usually provide a way for you to log in to the Docker Hub using the application's menu (macOS) or systray
-icon (Windows) and it is usually convenient to do this when the application starts. This will require you to use your Docker Hub
-username and your password. We will not actually require access to the Docker Hub until later in the course but if you can login now,
-you should do so.
+Docker アプリケーションには通常、アプリケーションのメニュー（macOS）またはシステムトレイのアイコン（Windows）から Docker Hub にログインする方法が用意されており、アプリケーションの起動時にログインしておくと便利です。
+ログインには、Docker Hub のユーザー名とパスワードが必要です。
+Docker Hub が実際に必要になるのはコースの後半ですが、今ログインできるなら、ここでしておいてください。
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Determining your Docker Hub username
+## Docker Hub のユーザー名を確認する
 
-If you no longer recall your Docker Hub username, e.g., because you have been logging into the Docker Hub using your email address,
-you can find out what it is through the steps:
+Docker Hub のユーザー名を覚えていない場合（例えば、メールアドレスで Docker Hub にログインしていた場合）は、次の手順で確認できます:
 
-- Open [https://hub.docker.com/](https://hub.docker.com/) in a web browser window
-- Sign-in using your email and password (don't tell us what it is)
-- In the top-right of the screen you will see your username
+- ウェブブラウザで [https://hub.docker.com/](https://hub.docker.com/) を開く
+- メールアドレスとパスワードでサインインする（パスワードは私たちに教えないでください）
+- 画面の右上にユーザー名が表示される
   
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Once your Docker application is running, open a shell (terminal) window, and run the following command to check that Docker is installed and the command line tools are working correctly. Below is the output for a Mac version, but the specific version is unlikely to matter much: it does not have to precisely match the one listed below.
+Docker アプリケーションが起動したら、シェル（ターミナル）ウィンドウを開き、次のコマンドを実行して、Docker がインストールされ、コマンドラインツールが正しく動作していることを確認します。以下は Mac 版の出力ですが、具体的なバージョンはあまり気にする必要はありません。以下に示すものと正確に一致する必要はありません。
 
 ```bash
 $ docker --version
@@ -59,12 +57,11 @@ $ docker --version
 Docker version 20.10.5, build 55c4c88
 ```
 
-The above command has not actually relied on the part of Docker that runs containers, just that Docker
-is installed and you can access it correctly from the command line.
+上のコマンドは、コンテナを実行する部分の Docker には実際には依存しておらず、Docker がインストールされていて、コマンドラインから正しくアクセスできることだけを確認しています。
 
-A command that checks that Docker is working correctly is the `docker container ls` command (we cover this command in more detail later in the course).
+Docker が正しく動作していることを確認するコマンドが `docker container ls` コマンドです（このコマンドについては、コースの後半で詳しく説明します）。
 
-Without explaining the details, output on a newly installed system would likely be:
+詳細な説明は省きますが、インストールしたばかりのシステムでの出力は、おそらく次のようになります:
 
 ```bash
 $ docker container ls
@@ -74,21 +71,21 @@ $ docker container ls
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
 ```
 
-(The command `docker system info` could also be used to verify that Docker is correctly installed and operational but it produces a larger amount of output.)
+（`docker system info` コマンドでも Docker が正しくインストールされ、動作していることを確認できますが、出力の量が多くなります。）
 
-However, if you instead get a message similar to the following
+しかし、代わりに次のようなメッセージが表示された場合は
 
 ```output
 Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
 ```
 
-then you need to check that you have started the Docker Desktop, Docker Engine, or however else you worked through the setup instructions.
+Docker Desktop や Docker Engine など、セットアップ手順で用意したものを起動したかどうかを確認する必要があります。
 
-## Getting help
+## ヘルプを見る
 
-Often when working with a new command line tool, we need to get help. These tools often have some
-sort of subcommand or flag (usually `help`, `-h`, or `--help`) that displays a prompt describing how to use the
-tool. For Docker, it's no different. If we run `docker --help`, we see the following output (running `docker` also produces the help message):
+新しいコマンドラインツールを使うときは、ヘルプを見る必要がよくあります。
+こうしたツールには、ツールの使い方を説明するメッセージを表示する、何らかのサブコマンドやフラグ（通常は `help`、`-h`、`--help`）が用意されていることがよくあります。
+Docker も同様です。`docker --help` を実行すると、次のような出力が表示されます（`docker` だけを実行してもヘルプメッセージが表示されます）:
 
 ```output
 
@@ -175,8 +172,8 @@ Commands:
 Run 'docker COMMAND --help' for more information on a command.
 ```
 
-There is a list of commands and the end of the help message says: `Run 'docker COMMAND --help' for more information on a command.` For example, take the `docker container ls` command that we ran previously. We can see from the Docker help prompt
-that `container` is a Docker command, so to get help for that command, we run:
+コマンドの一覧が表示され、ヘルプメッセージの最後には `Run 'docker COMMAND --help' for more information on a command.`（コマンドの詳細は `docker COMMAND --help` を実行してください）と書かれています。
+例えば、先ほど実行した `docker container ls` コマンドを見てみましょう。Docker のヘルプから、`container` が Docker のコマンドであることがわかるので、このコマンドのヘルプを見るには、次を実行します:
 
 ```bash
 docker container --help  # or instead 'docker container'
@@ -218,7 +215,7 @@ Commands:
 Run 'docker container COMMAND --help' for more information on a command.
 ```
 
-There's also help for the `container ls` command:
+`container ls` コマンドのヘルプもあります:
 
 ```bash
 docker container ls --help  # this one actually requires the '--help' flag
@@ -243,46 +240,40 @@ Options:
   -s, --size            Display total file sizes
 ```
 
-You may notice that there are many commands that stem from the `docker` command. Instead of trying to remember
-all possible commands and options, it's better to learn how to effectively get help from the command line. Although
-we can always search the web, getting the built-in help from our tool is often much faster and may provide the answer
-right away. This applies not only to Docker, but also to most command line-based tools.
+`docker` コマンドから、たくさんのコマンドが枝分かれしていることに気づいたかもしれません。
+考えられるすべてのコマンドとオプションを覚えようとするよりも、コマンドラインから効果的にヘルプを見る方法を身につけるほうがよいでしょう。
+いつでもウェブで検索できますが、ツールの組み込みヘルプを見るほうがずっと早く、すぐに答えが見つかることも多いです。
+これは Docker だけでなく、コマンドラインベースのほとんどのツールに当てはまります。
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Docker Command Line Interface (CLI) syntax
+## Docker コマンドラインインターフェース（CLI）の構文
 
-In this lesson we use the newest Docker CLI syntax
-[introduced with the Docker Engine version 1.13](https://www.docker.com/blog/whats-new-in-docker-1-13/).
-This new syntax combines commands into groups you will most often
-want to interact with. In the help example above you can see `image` and `container`
-management commands, which can be used to interact with your images and
-containers respectively. With this new syntax you issue commands using the following
-pattern `docker [command] [subcommand] [additional options]`
+このレッスンでは、[Docker Engine バージョン 1.13 で導入された](https://www.docker.com/blog/whats-new-in-docker-1-13/)最新の Docker CLI 構文を使います。
+この新しい構文では、最もよく操作するもの別にコマンドがグループにまとめられています。
+上のヘルプの例では、`image` と `container` の管理コマンドが見えますが、これらはそれぞれイメージとコンテナを操作するために使います。
+この新しい構文では、`docker [command] [subcommand] [additional options]` というパターンでコマンドを実行します。
 
-Comparing the output of two help commands above, you can
-see that the same thing can be achieved in multiple ways. For example to start a
-Docker container using the old syntax you would use `docker run`. To achieve the
-same with the new syntax, you use `docker container run` instead. Even though the old
-approach is shorter and still officially supported, the new syntax is more descriptive, less
-error-prone and is therefore recommended.
+上の 2 つのヘルプコマンドの出力を比べると、同じことを複数の方法で実現できることがわかります。
+例えば、古い構文で Docker コンテナを起動するには `docker run` を使います。
+新しい構文で同じことをするには、代わりに `docker container run` を使います。
+古い方法のほうが短く、公式にも引き続きサポートされていますが、新しい構文のほうが意味がわかりやすく、ミスも起こりにくいため、推奨されています。
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Exploring a command
+## コマンドを調べる
 
-Run `docker --help` and pick a command from the list.
-Explore the help prompt for that command. Try to guess how a command would work by looking at the `Usage: `
-section of the prompt.
+`docker --help` を実行して、一覧からコマンドを一つ選んでください。
+そのコマンドのヘルプを調べましょう。ヘルプの `Usage: ` の部分を見て、そのコマンドがどのように動作するか推測してみてください。
 
 :::::::::::::::  solution
 
 ## Solution
 
-Suppose we pick the `docker image build` command:
+`docker image build` コマンドを選んだとします:
 
 ```bash
 docker image build --help
@@ -324,7 +315,7 @@ Options:
      --ulimit ulimit           Ulimit options (default [])
 ```
 
-We could try to guess that the command could be run like this:
+このコマンドは次のように実行できそうだと推測できます:
 
 ```bash
 docker image build .
@@ -336,7 +327,7 @@ or
 docker image build https://github.com/docker/rootfs.git
 ```
 
-Where `https://github.com/docker/rootfs.git` could be any relevant URL that supports a Docker image.
+ここで `https://github.com/docker/rootfs.git` は、Docker イメージに対応する任意の適切な URL です。
 
 
 
@@ -351,8 +342,8 @@ Where `https://github.com/docker/rootfs.git` could be any relevant URL that supp
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
-- A toolbar icon indicates that Docker is ready to use (on Windows and macOS).
-- You will typically interact with Docker using the command line.
-- To learn how to run a certain Docker command, we can type the command followed by the `--help` flag.
+- ツールバーのアイコンは、Docker が使える状態になっていることを示します（Windows と macOS の場合）。
+- 通常、Docker はコマンドラインで操作します。
+- 特定の Docker コマンドの実行方法を調べるには、そのコマンドの後ろに `--help` フラグを付けて入力します。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
