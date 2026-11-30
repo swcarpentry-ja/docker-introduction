@@ -1,99 +1,56 @@
 ---
-title: Learner profiles
+title: 学習者のプロフィール
 ---
 
-Here we provide some example profiles of people who represent the target
-audience for this lesson. These example scenarios are designed to give you an
-idea of the different reasons people might want to learn Docker and the types
-of roles that they might hold.
+ここでは、このレッスンの対象者を代表する人々のプロフィールの例を紹介します。
+これらのシナリオの例は、人々が Docker を学びたいと考える、さまざまな理由と、その人たちが担っているかもしれない役割の種類を、イメージしてもらうためのものです。
 
-The profiles provided here and the individuals described are fictional but they
-represent the lesson developers' experiences of teaching members of the
-research community about Docker and other container technologies over a period
-of several years. They also incorporate feedback from instructors involved in
-pilot runs of this course.
+ここで紹介するプロフィールと、そこに描かれている人物は架空のものですが、レッスンの開発者が、数年にわたって研究コミュニティのメンバーに Docker などのコンテナ技術を教えてきた経験を反映しています。
+また、このコースの試行に関わった講師からのフィードバックも取り入れています。
 
-Note that containers are applicable across a wide range of use cases within the
-research and High Performance Computing communities. These profiles are not
-intended to cover all areas but rather to offer some examples of the types of
-roles people learning this material might hold and their reasons for learning
-about containers.
+コンテナは、研究や高性能計算（HPC）のコミュニティの中で、幅広い利用場面に適用できることに注意してください。
+これらのプロフィールは、すべての分野を網羅することを意図したものではなく、この教材を学ぶ人々が担っているかもしれない役割の種類と、コンテナを学ぶ理由の例をいくつか示すためのものです。
 
-## Individual learner profiles
+## 個人の学習者のプロフィール
 
-***Nelson is a graduate student in microbiology.*** They have experience in running Unix shell
-commands and using libraries in R for the bioinformatics workflows they have developed.
-They are expanding their analysis to run on 3000 genomes in 200 samples and they have
-started to use the local cluster to run their workflows. The local research computing
-facilitator has advised them that Docker could be useful for running their workflows on
-the cluster. They'd like to make use of existing containers that other bioinformaticians
-have made so they want to learn how to use Docker. They would also be interested in
-creating their own Docker images for other lab members and collaborators to re-use their
-workflows.
+***Nelson は微生物学の大学院生です。*** Unix シェルのコマンドの実行や、自分で開発したバイオインフォマティクスのワークフローでの R のライブラリの使用に経験があります。
+200 サンプル、3000 ゲノムを対象に解析を拡大しようとしており、ワークフローを実行するために、学内のクラスタを使い始めたところです。
+学内の研究計算ファシリテーターから、クラスタでワークフローを実行するのに Docker が役立つかもしれないと助言されました。
+他のバイオインフォマティシャンが作った既存のコンテナを使いたいので、Docker の使い方を学びたいと考えています。
+また、研究室の他のメンバーや共同研究者がワークフローを再利用できるように、自分で Docker イメージを作ることにも関心があります。
 
-***Caitlin is a second year undergraduate in computer science examining Docker for the first
-time.*** She has heard about Docker but does not really know what it achieves or why it is
-useful. She is reasonably confident in using the Unix shell, having used it briefly in
-her first year modules. She is keen to find jump-off points to learn more about technical
-details and alternative technologies that are also popular, having heard that container
-technologies are widely used within industry.
+***Caitlin は、コンピュータサイエンスを専攻する大学 2 年生で、Docker を初めて調べています。*** Docker のことは聞いたことがありますが、何ができるのか、なぜ役に立つのかはよくわかっていません。
+1 年次の授業で少し使ったことがあるので、Unix シェルの操作にはそれなりに自信があります。
+コンテナ技術が産業界で広く使われていると聞いたので、技術的な詳細や、同じく普及している代替技術について、さらに学ぶための足がかりを探したいと考えています。
 
-***Xu, a materials science researcher, wants to package her software for release with
-a paper to help ensure reproducibility.*** She has written some code that makes use of a
-series of Python libraries to undertake analysis of a compound. She wants to (or is
-required to) make her software available as part of the paper submission. She
-understands why Docker is important in helping to ensure reproducibility but not the
-process and low-level detail of preparing a container and archiving it to obtain a DOI
-for inclusion with the paper submission.
+***Xu は材料科学の研究者で、再現性を確保するために、論文と一緒に公開するソフトウェアをパッケージ化したいと考えています。*** 化合物の解析を行うために、一連の Python ライブラリを使ったコードを書きました。
+論文投稿の一部として、ソフトウェアを公開したい（あるいは公開を求められている）と考えています。
+再現性の確保に Docker が重要である理由は理解していますが、コンテナを準備し、アーカイブして DOI を取得し、論文投稿に含めるまでの過程や、低レベルの詳細についてはわかっていません。
 
-***Bronwyn is a PhD student running Python/R scripts on her local laptop/workstation.***
-She is having difficulty getting all the tools she needs to work because of conflicting
-dependencies and little experience with package managers. She is also keen to reduce
-the overhead of managing software so she can get on with her thesis research. She has
-heard that Docker might be able to help out but is not confident to start exploring
-this on her own and does not have access to any expertise in this within her local
-research group. She currently wants to know how to use preexisting Docker containers
-but may need to create her own containers in the future.
+***Bronwyn は博士課程の学生で、手元のノートパソコンやワークステーションで Python や R のスクリプトを実行しています。***
+依存関係の衝突があり、パッケージマネージャーの経験もほとんどないため、必要なツールをすべて動かすのに苦労しています。
+また、学位論文の研究に集中できるよう、ソフトウェア管理の手間を減らしたいと強く思っています。
+Docker が助けになるかもしれないと聞いていますが、自分だけで調べ始める自信はなく、所属する研究グループには、これに詳しい人もいません。
+今のところは、既存の Docker コンテナの使い方を知りたいと考えていますが、将来は自分でコンテナを作る必要が出てくるかもしれません。
 
-***Virat is a grad student who is running an obscure bioinformatics tool (from a GitHub
-repo) that depends on a number of other tools that need to be pre-installed .*** He wants to be able to
-run on multiple resources and have his undergrad assistant use the same tools. Virat
-has command line experience and has struggled his way through complex installations
-but he has no formal CS background - he only knows to use containers because a departmental
-IT person suggested it. He is usually working from a Windows computer. He needs to
-understand how to create his own container, use it locally, and train his student
-to use it as well.
+***Virat は大学院生で、（GitHub リポジトリにある）マイナーなバイオインフォマティクスのツールを実行していますが、そのツールは、事前にインストールが必要な他の多くのツールに依存しています。*** 複数のリソースで実行できるようにし、学部生のアシスタントにも同じツールを使わせたいと考えています。
+Virat はコマンドラインの経験があり、苦労しながら複雑なインストールを乗り越えてきましたが、情報科学の正式な教育は受けていません。コンテナを知ったのも、学科の IT 担当者に勧められたからにすぎません。
+普段は Windows のコンピュータで作業しています。
+自分でコンテナを作成し、ローカルで使い、学生にも使い方を教える方法を理解する必要があります。
 
-## Group profiles
+## グループのプロフィール
 
-In addition to our individual learner profiles above, we also look at three
-more general groups who may want to learn about containers. This is intended to
-help you get a perspective of the different types of skills and expertise that
-learners engaging with this material may have:
+上の個人の学習者のプロフィールに加えて、コンテナについて学びたいと考えるかもしれない、より一般的な 3 つのグループも見ていきます。
+これは、この教材に取り組む学習者が持っているかもしれない、さまざまなスキルや専門性について、視点を得てもらうためのものです:
 
-- **Researchers:** For researchers, even those based in non-computational domains, software
-  is an increasingly important element of their day-to-day work. Whether they are writing
-  code or installing, configuring and/or running software to support their research, they
-  will eventually need to deal with the complexities of running software on different
-  platforms, handling complex software dependencies and potentially submitting their code and data to
-  repositories to support the reproduction of research outputs by other researchers, or to
-  meet the requirements of publishers or funders. Software container technologies are valuable
-  to help researchers address these challenges.
-
-- **RSEs:** RSEs -- Research Software Engineers -- provide software development, training
-  and technical guidance to support the development of reliable, maintainable, sustainable
-  research software. They will generally have extensive technical skills but they may not
-  have experience of working with or managing software containers. In addition to working with
-  researchers to help build and package software, they are likely to be interested in how
-  containers can help to support best practices for the development of research software
-  and aspects such as software deployment.
-
-- **Systems professionals:** Systems professionals represent the more technical end of
-  our spectrum of learners. They may be based within a central IT services environment
-  within a research institution or within individual departments or research groups.
-  Their work is likely to encompass supporting researchers with effective use of
-  infrastructure and they are likely to need to know about managing and orchestrating
-  multiple containers in more complex environments. For example, they may need to provide
-  database servers, web application servers and other services that can be deployed
-  in containerized environments to support more straightforward management, maintenance
-  and upgradeability.
+- **研究者:** 計算を専門としない分野の研究者であっても、ソフトウェアは日々の仕事でますます重要な要素になっています。
+  コードを書く場合でも、研究を支えるためにソフトウェアをインストール、設定、実行する場合でも、いずれは、異なるプラットフォームでソフトウェアを実行することの複雑さや、複雑なソフトウェアの依存関係の扱いに対処する必要が出てきます。
+  また、他の研究者が研究成果を再現できるように、あるいは出版社や助成機関の要件を満たすために、コードやデータをリポジトリに提出する必要が生じる場合もあります。
+  ソフトウェアコンテナ技術は、研究者がこうした課題に対処するのに役立ちます。
+- **RSE:** RSE（Research Software Engineer、研究ソフトウェアエンジニア）は、信頼性が高く、保守しやすく、持続可能な研究ソフトウェアの開発を支えるために、ソフトウェア開発、トレーニング、技術的な指導を提供します。
+  一般に豊富な技術的スキルを持っていますが、ソフトウェアコンテナを扱ったり管理したりした経験はないかもしれません。
+  研究者と協力してソフトウェアのビルドやパッケージ化を支援することに加えて、コンテナが研究ソフトウェア開発のベストプラクティスや、ソフトウェアのデプロイなどの側面をどのように支えられるかにも関心があるでしょう。
+- **システム担当者:** システム担当者は、学習者の中で最も技術寄りの層です。
+  研究機関の中央の IT サービス部門や、個々の学部・学科、研究グループに所属している場合があります。
+  仕事には、研究者によるインフラの効果的な利用を支援することが含まれると考えられ、より複雑な環境で複数のコンテナを管理・オーケストレーションする方法を知る必要があるでしょう。
+  例えば、コンテナ化された環境にデプロイできるデータベースサーバー、ウェブアプリケーションサーバー、その他のサービスを提供して、管理、保守、アップグレードをより簡単にすることが求められる場合があります。

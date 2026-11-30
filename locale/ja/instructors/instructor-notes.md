@@ -1,224 +1,139 @@
 ---
-title: Instructor Notes
+title: 講師向けノート
 ---
 
-## Before Teaching This Lesson
+## このレッスンを教える前に
 
-[Docker][Docker] and its associated ecosystem is rapidly developing.
-While many core features will be stable, the overall environment
-changes regularly with version updates and new tools for interacting with
-Docker and running containers on different platforms.
+[Docker][Docker] とその関連するエコシステムは、急速に発展しています。
+多くの中核的な機能は安定していますが、バージョンアップや、Docker を操作したり、さまざまなプラットフォームでコンテナを実行したりするための新しいツールによって、環境全体が定期的に変化します。
+特に、macOS、Windows、Linux のプラットフォーム間には違いがある場合があります。
+Docker のリリースで導入された更新や変更は、[Docker リリースノート][Docker release notes]で紹介されています。
 
-In particular, there can be differences between macOS, Windows and Linux
-platforms. Updates and changes introduced in Docker releases are highlighted
-in the [Docker release notes][Docker release notes].
+*すべてが期待どおりに動作することを確認するため、レッスンを教える前に、レッスンの内容を一通り実行しておくことを強くお勧めします。*
 
-*You are strongly advised to run through the lesson content prior to teaching
-the lesson to ensure that everything works as expected.*
+問題が発生した場合は、問題の内容と影響を受けるプラットフォームを説明した [issue を作成][open a lesson issue]してください。
+レッスンのメンテナーはできるだけ早く問題を解決するよう努めますが、レッスンの内容で期待どおりに動作しないものを解決する、（issue に関連付けた）プルリクエストの作成も歓迎します。
 
-If you experience any issues, please [open an issue][open a lesson issue] in the lesson
-repository describing the problem and platform(s) affected. The lesson maintainers will
-aim to resolve the issue as soon as possible but we also welcome the opening
-of pull requests (linked to issues) that resolve anything that doesn't work as
-expected with the lesson content.
+## その他のヒント
 
-## Miscellaneous Tips
-
-- **Timing**: With all the lesson episodes taken together, there's way more than three hours of material in this lesson.
-  Focusing on the earlier episodes (Introduction through the first half
-  of Creating Container Images) will take just about three hours if you
-  also include a brief general introduction and time to check your learners'
-  software installations.
-- **Install Issues**: From the feedback we have received about past lessons, computers running
-  Microsoft Windows have encountered the largest number of challenges setting up Docker.
-  Consider having people check their install in advance at a separate time or come early.
-  In online workshops, consider using your video conferencing software's "breakout room" functionality
-  to form smaller groups within which participants can troubleshoot their installations.
-  Note that you should use a more complex command than `docker --version` to test the installation, as the
-  simplest `docker` commands to not connect to the Docker backend.
-- **Virtualization Illustration**: When going through the intro to containers,
-  consider demonstrating what this might look like by having two shells (or shell tabs)
-  open, one on your host computer and one into a container you started before the
-  workshop. Then you can demonstrate in a simple way that from the same (host) computer,
-  you can access two different types of environments -- one via the shell on your
-  host computer and one via the shell into a running container. Sample commands could include:
+- **時間配分**: すべてのエピソードを合わせると、このレッスンには 3 時間をはるかに超える内容があります。
+  前半のエピソード（「コンテナの紹介」から「自分のコンテナイメージを作る」の前半まで）に絞れば、簡単な全体の導入と、学習者のソフトウェアのインストールを確認する時間を含めて、ちょうど 3 時間ほどになります。
+- **インストールの問題**: 過去のレッスンで寄せられたフィードバックによると、Microsoft Windows のコンピュータで、Docker のセットアップに関する問題が最も多く発生しています。
+  別の時間にあらかじめインストールを確認してもらうか、早めに来てもらうことを検討してください。
+  オンラインのワークショップでは、ビデオ会議ソフトの「ブレイクアウトルーム」機能を使って小さなグループを作り、その中で参加者がインストールのトラブルシューティングをできるようにすることを検討してください。
+  最も単純な `docker` コマンドは Docker のバックエンドに接続しないため、インストールのテストには、`docker --version` よりも複雑なコマンドを使うようにしてください。
+- **仮想化の実演**: コンテナの紹介を進めるときは、2 つのシェル（またはシェルのタブ）を開いて、これがどのようなものかを実演することを検討してください。1 つはホストコンピュータ上のシェル、もう 1 つはワークショップの前に起動しておいたコンテナの中のシェルです。
+  そうすれば、同じ（ホスト）コンピュータから、2 種類の異なる環境、つまりホストコンピュータ上のシェルと、実行中のコンテナの中のシェルの両方にアクセスできることを、簡単に示せます。
+  使えるコマンドの例を挙げます:
   - `whoami`
   - `pwd` and `ls`
-  - something that shows the OS. On mac, this could be `sw_vers`, on linux `cat /etc/os-release`
-- **Reflection Exercise**: At the beginning and end of the workshop, give participants time to
-  reflect on what they want to get out of the workshop (at the beginning) and what they
-  can apply to their work (at the end). Using the shared notes doc is a great way to
-  do this and a good way to make sure that you've addressed specific concerns or goals
-  of the participants.
+    - OS を表示するもの。Mac では `sw_vers`、Linux では `cat /etc/os-release` など
+- **振り返りの演習**: ワークショップの最初と最後に、参加者が、ワークショップから何を得たいか（最初）と、何を自分の仕事に応用できるか（最後）を振り返る時間を設けてください。
+  共有ノートを使うのは、これを行うのに最適な方法であり、参加者の具体的な懸念や目標に対応できているかを確かめるのにも役立ちます。
 
-## Learner Profiles and Pathways
+## 学習者のプロフィールと学習経路
 
-In this section we provide some details of example learner profiles and
-suggest some possible different pathways or technical focuses to consider
-when teaching or planning a lesson based around this Docker material. As such,
-the information in this section is not designed to define fixed approaches and
-structures for teaching this material. It is instead aimed to provide ideas
-and inspiration and to encourage you to think about your audience when
-preparing to teach this material. The information here is based on both
-discussions about the intended audiences for this material and on direct
-experiences of instructors who have taught it at workshops following different
-technical pathways.
+このセクションでは、この Docker の教材をもとにしたレッスンを教えたり計画したりするときに考慮できる、学習者のプロフィールの例と、いくつかの異なる学習経路や技術的な重点の候補を紹介します。
+このセクションの情報は、この教材を教えるための固定的な方法や構成を定めるものではありません。
+むしろ、アイデアやヒントを提供し、この教材を教える準備をするときに、受講者について考えてもらうためのものです。
+ここにある情報は、この教材の想定する受講者についての議論と、さまざまな技術的な経路に沿ってワークショップで教えた講師の実際の経験の両方に基づいています。
 
-### Learner profiles
+### 学習者のプロフィール
 
-We begin by providing some example learner profiles to highlight the potential
-target audience and the types of different research and technical backgrounds
-that you may find among learners engaging with this material. With these
-profiles, we aim to encourage you to think about the learners attending your
-workshop(s) and which episodes it may be most useful to teach.
+まず、この教材に取り組む学習者の中に見られる、想定される対象者と、さまざまな研究的・技術的背景を示すために、学習者のプロフィールの例をいくつか紹介します。
+これらのプロフィールを通じて、ワークショップに参加する学習者について考え、どのエピソードを教えるのが最も役に立つかを考えてもらうことを目指しています。
 
-***Nelson is a graduate student in microbiology.*** They have experience in running Unix shell
-commands and using libraries in R for the bioinformatics workflows they have developed.
-They are expanding their analysis to run on 3000 genomes in 200 samples and they have
-started to use the local cluster to run their workflows. The local research computing
-facilitator has advised them that Docker could be useful for running their workflows on
-the cluster. They'd like to make use of existing containers that other bioinformaticians
-have made so they want to learn how to use Docker. They would also be interested in
-creating their own Docker images for other lab members and collaborators to re-use their
-workflows.
+***Nelson は微生物学の大学院生です。*** Unix シェルのコマンドの実行や、自分で開発したバイオインフォマティクスのワークフローでの R のライブラリの使用に経験があります。
+200 サンプル、3000 ゲノムを対象に解析を拡大しようとしており、ワークフローを実行するために、学内のクラスタを使い始めたところです。
+学内の研究計算ファシリテーターから、クラスタでワークフローを実行するのに Docker が役立つかもしれないと助言されました。
+他のバイオインフォマティシャンが作った既存のコンテナを使いたいので、Docker の使い方を学びたいと考えています。
+また、研究室の他のメンバーや共同研究者がワークフローを再利用できるように、自分で Docker イメージを作ることにも関心があります。
 
-***Caitlin is a second year undergraduate in computer science examining Docker for the first
-time.*** She has heard about Docker but does not really know what it achieves or why it is
-useful. She is reasonably confident in using the Unix shell, having used it briefly in
-her first year modules. She is keen to find jump-off points to learn more about technical
-details and alternative technologies that are also popular, having heard that container
-technologies are widely used within industry.
+***Caitlin は、コンピュータサイエンスを専攻する大学 2 年生で、Docker を初めて調べています。*** Docker のことは聞いたことがありますが、何ができるのか、なぜ役に立つのかはよくわかっていません。
+1 年次の授業で少し使ったことがあるので、Unix シェルの操作にはそれなりに自信があります。
+コンテナ技術が産業界で広く使われていると聞いたので、技術的な詳細や、同じく普及している代替技術について、さらに学ぶための足がかりを探したいと考えています。
 
-***Xu, a materials science researcher, wants to package her software for release with
-a paper to help ensure reproducibility.*** She has written some code that makes use of a
-series of Python libraries to undertake analysis of a compound. She wants to (or is
-required to) make her software available as part of the paper submission. She
-understands why Docker is important in helping to ensure reproducibility but not the
-process and low-level detail of preparing a container and archiving it to obtain a DOI
-for inclusion with the paper submission.
+***Xu は材料科学の研究者で、再現性を確保するために、論文と一緒に公開するソフトウェアをパッケージ化したいと考えています。*** 化合物の解析を行うために、一連の Python ライブラリを使ったコードを書きました。
+論文投稿の一部として、ソフトウェアを公開したい（あるいは公開を求められている）と考えています。
+再現性の確保に Docker が重要である理由は理解していますが、コンテナを準備し、アーカイブして DOI を取得し、論文投稿に含めるまでの過程や、低レベルの詳細についてはわかっていません。
 
-***Bronwyn is a PhD student running Python/R scripts on her local laptop/workstation.***
-She is having difficulty getting all the tools she needs to work because of conflicting
-dependencies and little experience with package managers. She is also keen to reduce
-the overhead of managing software so she can get on with her thesis research. She has
-heard that Docker might be able to help out but is not confident to start exploring
-this on her own and does not have access to any expertise in this within her local
-research group. She currently wants to know how to use preexisting Docker containers
-but may need to create her own containers in the future.
+***Bronwyn は博士課程の学生で、手元のノートパソコンやワークステーションで Python や R のスクリプトを実行しています。***
+依存関係の衝突があり、パッケージマネージャーの経験もほとんどないため、必要なツールをすべて動かすのに苦労しています。
+また、学位論文の研究に集中できるよう、ソフトウェア管理の手間を減らしたいと強く思っています。
+Docker が助けになるかもしれないと聞いていますが、自分だけで調べ始める自信はなく、所属する研究グループには、これに詳しい人もいません。
+今のところは、既存の Docker コンテナの使い方を知りたいと考えていますが、将来は自分でコンテナを作る必要が出てくるかもしれません。
 
-***Virat is a grad student who is running an obscure bioinformatics tool (from a GitHub
-repo) that depends on a number of other tools that need to be pre-installed .*** He wants to be able to
-run on multiple resources and have his undergrad assistant use the same tools. Virat
-has command line experience and has struggled his way through complex installations
-but he has no formal CS background - he only knows to use containers because a departmental
-IT person suggested it. He is usually working from a Windows computer. He needs to
-understand how to create his own container, use it locally, and train his student
-to use it as well.
+***Virat は大学院生で、（GitHub リポジトリにある）マイナーなバイオインフォマティクスのツールを実行していますが、そのツールは、事前にインストールが必要な他の多くのツールに依存しています。*** 複数のリソースで実行できるようにし、学部生のアシスタントにも同じツールを使わせたいと考えています。
+Virat はコマンドラインの経験があり、苦労しながら複雑なインストールを乗り越えてきましたが、情報科学の正式な教育は受けていません。コンテナを知ったのも、学科の IT 担当者に勧められたからにすぎません。
+普段は Windows のコンピュータで作業しています。
+自分でコンテナを作成し、ローカルで使い、学生にも使い方を教える方法を理解する必要があります。
 
-Considering things from a higher level, we also highlight three core groups of
-learners, based on job roles, who you may find attending lessons covering this
-material. While recognising that there are likely to be many learners who
-don't fit into one of the following groups, or who span more than one of them,
-we hope that highlighting these groups helps to provide an example of the
-different types of skills and expertise that learners engaging with this
-material may have:
+より大きな視点から、この教材を扱うレッスンに参加する可能性のある、職種に基づく 3 つの主要な学習者グループも紹介します。
+以下のどのグループにも当てはまらない学習者や、複数にまたがる学習者も多いと思われますが、これらのグループを示すことで、この教材に取り組む学習者が持っているかもしれない、さまざまなスキルや専門性の例を示せればと考えています:
 
-- **Researchers:** For researchers, even those based in non-computational domains, software
-  is an increasingly important element of their day-to-day work. Whether they are writing
-  code or installing, configuring and/or running software to support their research, they
-  will eventually need to deal with the complexities of running software on different
-  platforms, handling complex software dependencies and potentially submitting their code and data to
-  repositories to support the reproduction of research outputs by other researchers, or to
-  meet the requirements of publishers or funders. Software container technologies are valuable
-  to help researchers address these challenges.
+- **研究者:** 計算を専門としない分野の研究者であっても、ソフトウェアは日々の仕事でますます重要な要素になっています。
+  コードを書く場合でも、研究を支えるためにソフトウェアをインストール、設定、実行する場合でも、いずれは、異なるプラットフォームでソフトウェアを実行することの複雑さや、複雑なソフトウェアの依存関係の扱いに対処する必要が出てきます。
+  また、他の研究者が研究成果を再現できるように、あるいは出版社や助成機関の要件を満たすために、コードやデータをリポジトリに提出する必要が生じる場合もあります。
+  ソフトウェアコンテナ技術は、研究者がこうした課題に対処するのに役立ちます。
+- **RSE:** RSE（Research Software Engineer、研究ソフトウェアエンジニア）は、信頼性が高く、保守しやすく、持続可能な研究ソフトウェアの開発を支えるために、ソフトウェア開発、トレーニング、技術的な指導を提供します。
+  一般に豊富な技術的スキルを持っていますが、ソフトウェアコンテナを扱ったり管理したりした経験はないかもしれません。
+  研究者と協力してソフトウェアのビルドやパッケージ化を支援することに加えて、コンテナが研究ソフトウェア開発のベストプラクティスや、ソフトウェアのデプロイなどの側面をどのように支えられるかにも関心があるでしょう。
+- **システム担当者:** システム担当者は、学習者の中で最も技術寄りの層です。
+  研究機関の中央の IT サービス部門や、個々の学部・学科、研究グループに所属している場合があります。
+  仕事には、研究者によるインフラの効果的な利用を支援することが含まれると考えられ、より複雑な環境で複数のコンテナを管理・オーケストレーションする方法を知る必要があるでしょう。
+  例えば、コンテナ化された環境にデプロイできるデータベースサーバー、ウェブアプリケーションサーバー、その他のサービスを提供して、管理、保守、アップグレードをより簡単にすることが求められる場合があります。
 
-- **RSEs:** RSEs -- Research Software Engineers -- provide software development, training
-  and technical guidance to support the development of reliable, maintainable, sustainable
-  research software. They will generally have extensive technical skills but they may not
-  have experience of working with or managing software containers. In addition to working with
-  researchers to help build and package software, they are likely to be interested in how
-  containers can help to support best practices for the development of research software
-  and aspects such as software deployment.
+### 学習経路
 
-- **Systems professionals:** Systems professionals represent the more technical end of
-  our spectrum of learners. They may be based within a central IT services environment
-  within a research institution or within individual departments or research groups.
-  Their work is likely to encompass supporting researchers with effective use of
-  infrastructure and they are likely to need to know about managing and orchestrating
-  multiple containers in more complex environments. For example, they may need to provide
-  database servers, web application servers and other services that can be deployed
-  in containerized environments to support more straightforward management, maintenance
-  and upgradeability.
+ここからは、Docker、そしてより一般的にコンテナ技術に関心のある学習者のための、学習経路についてのいくつかの考え方を見ていきます。
 
-### Learner Pathways
+コンテナにはさまざまな技術が関わっているため、それに関する教材には、大量の技術的な情報が含まれることがあります。
+学習者は、働いている分野や、この教材を扱うコースを受講する動機によって、Docker を学びたい理由が多岐にわたり、必ずしもすべてが重なるわけではないでしょう。
+このレッスンの教材では、一連の中核的な概念を扱い、コンテナを紹介したうえで、Docker の主な機能とその使い方を見ていきます。
 
-We now come to look at some ideas around learner pathways for learners
-interested in Docker, and container technologies more generally.
+中核的な機能を超えたところには、学習者の一部のグループだけが関心を持ちそうなトピックが数多くあります。
+こうしたさまざまな学習者グループを支援するために、さまざまな利用場面や関心分野に基づいて、教材をたどる推奨ルートを示す、一連の「*学習経路*」を用意しました。
 
-Containers involve a variety of different technologies, and teaching material
-about them can therefore encompass significant volumes of technical
-information. Depending on the domain they work in, and their motivation for
-taking a course covering this material, learners are likely to have various
-different reasons for wanting to learn about Docker, that may not necessarily
-all overlap. The material in this lesson covers a set of core concepts,
-introducing containers and then looking at the key features of Docker and how
-to use them.
+もちろん、対象とする受講者に最も適したコースを提供するために、レッスンの内容を自由に組み合わせて構いません。ただ、検討する際の目安や、教材をたどるさまざまなルートの例として、この教材を扱うためのいくつかの異なる経路やテーマを挙げています。
+それぞれの経路では、特定のトピック群への重点の置き方が少しずつ異なります。
+特定の経路によく当てはまると考えられる、学習者のプロフィールも示しています。
 
-Moving beyond the core features there are a number of topics that are likely
-to only be of interest to different sub-groups of learners. To support these
-different groups of learners we have developed a set of "*learner pathways*"
-that provide suggested routes through the material based on different use
-cases or areas of interest.
+*このレッスンの教材は引き続き発展しており、教材を教えた経験も増えつつあることに注意してください。
+いずれ、紹介した経路に最も適していると考えられる、具体的なエピソードのスケジュールを含む、より詳しい学習経路の情報を提供する予定です。*
 
-You are, of course, welcome to mix and match lesson content to offer a course
-that best suits your target audience but we are listing some different
-pathways or themes for covering this material to offer you some guidance and
-examples of the different routes through the material that you might want to
-consider. Each pathway will have a slightly different emphasis on specific
-sets of topics. We highlight learner different profiles that we believe map
-well to specific pathways.
+**中核となる内容:**
 
-*Note that the material in this lesson continues to develop and experience
-of teaching the material is increasing. In due course we intend to offer more
-detailed pathway information including specific episode schedules that we
-think are most suited to the pathways highlighted.*
+この Docker のレッスンには、すべての学習経路に関係すると考えられる、中核となる内容があります。次のものが含まれます:
 
-**Core content:**
+- コンテナの概念と Docker ソフトウェアの紹介
+- Docker の基本的な使い方を一通り確認する。次を含みます:
+  - イメージとコンテナを一覧表示・管理するための中核的なコマンド
+  - Docker Hub からコンテナイメージを取得する
+  - コンテナイメージからコンテナを実行する
+  - コンテナイメージをビルドする
 
-The Docker lesson contains a set of core content that we expect to be relevant
-for all learner pathways. This includes:
+これに加えて、経路ごとに、異なる対象者や関心分野に応じて、異なるレッスン内容を含むさまざまなエピソードを取り入れる余地があります
 
-- Introducing container concepts and the Docker software
-- Running through the basic use of Docker including:
-  - Core commands for listing and managing images and containers
-  - Obtaining container images from Docker Hub
-  - Running containers from container images
-  - Building container images
+推奨される経路には、次のようなものがあります:
 
-Beyond this, different pathways offer scope to bring in different episodes
-containing different lesson content to support different target audiences or
-areas of interest
-
-Some suggested pathways include:
-
-- **Reproducible research**
+- **再現可能な研究**
   
-  - *Common learner profiles:* Researcher; RSE
+    - *よくある学習者のプロフィール:* 研究者、RSE
 
-- **Cloud computing**
+- **クラウドコンピューティング**
   
-  - *Common learner profiles:* Sytems professional, RSE
+    - *よくある学習者のプロフィール:* システム担当者、RSE
 
-- **High performance computing**
+- **高性能計算**
   
-  - *Common learner profiles:* Researcher; RSE; Systems professional
+    - *よくある学習者のプロフィール:* 研究者、RSE、システム担当者
 
-## Common Points of Confusion
+## つまずきやすい点
 
-- difference between a container and container image
-- what it means for a container to be stopped (but not removed)
-- differences in container behaviour between hosts that are running Linux compared to hosts running macOS or Microsoft Windows
-  - on Linux hosts there is usually only one OS kernel shared between the host and the containers, so less separation than is typical when using macOS or Windows hosts. This can lead to effects such as volume mounts behaving differently, e.g., regarding filesystem permissions, user and group mappings between the host and the container.
+- コンテナとコンテナイメージの違い
+- コンテナが（削除されずに）停止しているとは、どういうことか
+- Linux を実行しているホストと、macOS や Microsoft Windows を実行しているホストとの間での、コンテナの動作の違い
+  - Linux ホストでは通常、ホストとコンテナの間で共有される OS カーネルは一つだけなので、macOS や Windows のホストを使う場合に比べて、分離の度合いが低くなります。そのため、例えばボリュームマウントの動作が、ファイルシステムの権限や、ホストとコンテナの間のユーザーとグループの対応付けに関して異なる、といった影響が生じることがあります。
 
 
 
