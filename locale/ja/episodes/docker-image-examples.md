@@ -1,31 +1,27 @@
 ---
-title: Examples of Using Container Images in Practice
+title: コンテナイメージの実践的な使用例
 teaching: 10
 exercises: 15
 ---
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Use existing container images and Docker in a research project.
+- 研究プロジェクトで、既存のコンテナイメージと Docker を使う
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
-- How can I use Docker for my own work?
+- 自分の仕事に Docker を使うには、どうすればよいですか？
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Now that we have learned the basics of working with Docker container images and containers,
-let's apply what we learned to an example workflow.
+Docker コンテナイメージとコンテナを扱う基本を学んだので、学んだことを例となるワークフローに応用してみましょう。
+次の例の中から一つ以上を選んで、コンテナを使う練習をしてください。
 
-You may choose one or more of the following examples to practice using containers.
+## GitHub Actions の例
 
-## GitHub Actions Example
-
-In this [GitHub Actions example](../instructors/e01-github-actions.md), you can learn more about
-continuous integration in the cloud and how you can use container images with GitHub to
-automate repetitive tasks like testing code or deploying websites.
+この [GitHub Actions の例](../instructors/e01-github-actions.md)では、クラウドでの継続的インテグレーションについて、また、GitHub でコンテナイメージを使って、コードのテストやウェブサイトのデプロイのような繰り返し作業を自動化する方法について、さらに学べます。
 
 <!--- Placeholder for
 ## Geospatial Example
@@ -34,37 +30,30 @@ Ask @mkuzak to make a PR to add extra for <https://github.com/escience-academy/d
 
 -->
 
-## Using Containers on an HPC Cluster
+## HPC クラスタでコンテナを使う
 
-It is possible to run containers on shared computing systems run by a university or national
-computing center. As a researcher, you can build container images and test containers on your own
-computer and then run your full-scale computing work on a shared computing
-system like a high performance cluster or high throughput grid.
+大学や国立の計算センターが運用する共有の計算システムでも、コンテナを実行できます。
+研究者は、自分のコンピュータでコンテナイメージをビルドしてコンテナをテストし、その後、高性能クラスタやハイスループットグリッドのような共有の計算システムで、本格的な計算作業を実行できます。
 
-The catch? Most university and national computing centers do not support *running*
-containers with Docker commands, and instead use a similar tool called Singularity or
-Shifter. However, both of these programs can be used to run containers based on Docker container images,
-so often people create their container image as a Docker container image, so they can
-run it using either of Docker or Singularity.
+落とし穴は何でしょうか？ 大学や国立の計算センターの多くは、Docker コマンドによるコンテナの*実行*をサポートしておらず、代わりに Singularity や Shifter という、よく似たツールを使っています。
+ただし、どちらのプログラムも、Docker コンテナイメージをもとにしたコンテナを実行できるため、コンテナイメージを Docker コンテナイメージとして作成し、Docker と Singularity のどちらでも実行できるようにしていることがよくあります。
 
-There isn't yet a working example of how to use Docker container images on a shared
-computing system, partially because each system is slightly different, but the
-following resources show what it can look like:
+共有の計算システムで Docker コンテナイメージを使う方法の実際に動く例は、まだありません。これは、システムごとに少しずつ異なるためでもありますが、次のリソースで、どのようになるかを見ることができます:
 
-- [Introduction to Singularity](https://carpentries-incubator.github.io/singularity-introduction/): See the episode titled "Running MPI parallel jobs using Singularity containers"
-- [Container Workflows at Pawsey](https://pawseysc.github.io/container-workflows/): See the episode titled "Run containers on HPC with Shifter (and Singularity)"
+- [Introduction to Singularity](https://carpentries-incubator.github.io/singularity-introduction/)（英語）: 「Running MPI parallel jobs using Singularity containers」というエピソードを参照してください
+- [Container Workflows at Pawsey](https://pawseysc.github.io/container-workflows/)（英語）: 「Run containers on HPC with Shifter (and Singularity)」というエピソードを参照してください
 
-## Seeking Examples
+## 例を募集しています
 
-Do you have another example of using Docker in a workflow related to your field?  Please [open a lesson issue] or [submit a pull request] to add it to this episode and the extras section of the lesson.
+自分の分野に関連するワークフローで Docker を使った、別の例はありますか？ このエピソードやレッスンの追加資料のセクションに追加できるよう、[issue を作成する](https://github.com/swcarpentry-ja/docker-introduction/issues/new)か、[プルリクエストを送って](https://github.com/swcarpentry-ja/docker-introduction/pulls)ください。
 
 
 
-[submit a pull request]: https://github.com/carpentries-incubator/docker-introduction/pulls
+
 
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
-- There are many ways you might use Docker and existing container images in your research project.
+- 研究プロジェクトで Docker と既存のコンテナイメージを使う方法は、たくさんあります。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::

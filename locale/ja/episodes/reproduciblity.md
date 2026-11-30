@@ -1,170 +1,151 @@
 ---
-title: 'Containers in Research Workflows: Reproducibility and Granularity'
+title: '研究ワークフローにおけるコンテナ: 再現性と粒度'
 teaching: 20
 exercises: 5
 ---
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Understand how container images can help make research more reproducible.
-- Understand what practical steps I can take to improve the reproducibility of my research using containers.
+- コンテナイメージが、研究をより再現可能にするのにどのように役立つかを理解する
+- コンテナを使って自分の研究の再現性を高めるために、どのような実践的な手順を取れるかを理解する
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: questions
 
-- How can I use container images to make my research more reproducible?
-- How do I incorporate containers into my research workflow?
+- コンテナイメージを使って、研究をより再現可能にするには、どうすればよいですか？
+- コンテナを研究ワークフローに取り入れるには、どうすればよいですか？
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Although this workshop is titled "Reproducible computational environments using containers",
-so far we have mostly covered the mechanics of using Docker with only passing reference to
-the reproducibility aspects. In this section, we discuss these aspects in more detail.
+このワークショップは「コンテナを使った再現可能な計算環境」というタイトルですが、ここまでは主に Docker の使い方の仕組みを扱い、再現性の側面にはほとんど触れてきませんでした。
+このセクションでは、これらの側面をより詳しく説明します。
 
 :::::::::::::::::::::::::::::::::::::::::  callout
 
-## Work in progress...
+## 発展途上です...
 
-Note that reproducibility aspects of software and containers are an active area of research, discussion and development so are subject to many changes. We will present some ideas and approaches here but best practices will likely evolve in the near future.
+ソフトウェアやコンテナの再現性は、研究、議論、開発が活発に行われている分野であるため、多くの変更がありうることに注意してください。
+ここではいくつかの考え方とアプローチを紹介しますが、ベストプラクティスは近い将来に進化する可能性が高いです。
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Reproducibility
+## 再現性
 
-By *reproducibility* here we mean the ability of someone else (or your future self) being able to reproduce
-what you did computationally at a particular time (be this in research, analysis or something else)
-as closely as possible, even if they do not have access to exactly the same hardware resources
-that you had when you did the original work.
+ここでいう*再現性*とは、ある時点で（研究、解析、その他のいずれであっても）自分が計算によって行ったことを、他の人（または将来の自分）が、元の作業を行ったときとまったく同じハードウェアリソースを使えなくても、できるだけ忠実に再現できることを意味します。
 
-What makes this especially important? With research being increasingly digital
-in nature, more and more of our research outputs are a result of the use of
-software and data processing or analysis. With complex software stacks or
-groups of dependencies often being required to run research software, we need
-approaches to ensure that we can make it as easy as possible to recreate an
-environment in which a given research process was undertaken. There many
-reasons why this matters, one example being someone wanting to reproduce
-the results of a publication in order to verify them and then build on that
-research. 
+なぜこれが特に重要なのでしょうか？
+研究がますますデジタル化するにつれて、研究成果の多くが、ソフトウェアの利用とデータ処理・解析の結果として得られるようになっています。
+研究用ソフトウェアを実行するには、複雑なソフトウェアスタックや依存関係のまとまりが必要になることが多いため、ある研究プロセスが行われた環境を、できるだけ簡単に再現できるようにする方法が必要です。
+これが重要な理由はたくさんありますが、一例として、論文の結果を検証するために再現し、その研究を土台にして発展させたい人がいる場合が挙げられます。 
 
-Some examples of why containers are an attractive technology to help with reproducibility include:
+コンテナが、再現性を助ける魅力的な技術である理由の例としては、次のようなものがあります:
 
-- The same computational work can be run seamlessly on different operating systems (e.g. Windows, macOS, Linux).
-- You can save the exact process that you used for your computational work (rather than relying on potentially incomplete notes).
-- You can save the exact versions of software and their dependencies in the container image.
-- You can provide access to legacy versions of software and underlying dependencies which may not be generally available any more.
-- Depending on their size, you can also potentially store a copy of key data within the container image.
-- You can archive and share a container image as well as associating a persistent identifier with it, to allow other researchers to reproduce and build on your work.
+- 同じ計算作業を、異なるオペレーティングシステム（Windows、macOS、Linux など）上でシームレスに実行できる。
+- （不完全かもしれないメモに頼るのではなく）計算作業に使った正確なプロセスを保存できる。
+- ソフトウェアとその依存関係の正確なバージョンを、コンテナイメージに保存できる。
+- 一般にはもう入手できないかもしれない、古いバージョンのソフトウェアとその下位の依存関係を利用できるようにできる。
+- サイズによっては、重要なデータのコピーをコンテナイメージの中に保存できる場合もある。
+- コンテナイメージをアーカイブして共有し、永続識別子を関連付けることで、他の研究者があなたの研究を再現し、それを土台に発展させられるようにできる。
 
-## Sharing images
+## イメージを共有する
 
-As we have already seen, the Docker Hub provides a platform for sharing container images publicly. Once you have uploaded a container image, you can point people to its public location and they can download and build upon it.
+すでに見たように、Docker Hub はコンテナイメージを公開で共有するためのプラットフォームです。
+コンテナイメージをアップロードすれば、その公開場所を人に伝えることで、その人がダウンロードして、それをもとに作業を進められます。
 
-This is fine for working collaboratively with container images on a day-to-day basis but the Docker Hub is not a good option for long-term archiving of container images in support of research and publications as:
+これは、日常的にコンテナイメージを使って共同作業をする分には問題ありませんが、研究や論文を支えるコンテナイメージの長期的なアーカイブには、Docker Hub は適していません。その理由は次のとおりです:
 
-- free accounts have a limit on how long a container image will be hosted if it is not updated
-- it does not support adding persistent identifiers to container images
-- it is easy to overwrite tagged container images with newer versions by mistake.
+- 無料アカウントでは、更新されていないコンテナイメージがホストされる期間に上限がある。
+- コンテナイメージに永続識別子を付けることができない。
+- タグ付けされたコンテナイメージを、誤って新しいバージョンで上書きしてしまいやすい。
 
-## Archiving and persistently identifying container images using Zenodo
+## Zenodo を使ったコンテナイメージのアーカイブと永続的な識別
 
-When you publish your work or make it publicly available in some way it is good practice to make container images that you used for computational work available in an immutable, persistent way and to have an identifier that allows people to cite and give you credit for the work you have done. [Zenodo](https://zenodo.org/) is one service that provides this functionality.
+研究成果を発表したり、何らかの形で公開したりするときは、計算作業に使ったコンテナイメージを、変更されない永続的な形で利用できるようにし、人々が引用して、あなたの仕事を評価できるような識別子を付けておくのがよい習慣です。
+[Zenodo](https://zenodo.org/) は、この機能を提供するサービスの一つです。
 
-Zenodo supports the upload of *tar* archives and we can capture our Docker container images as tar archives using the `docker image save` command. For example, to export the container image we created earlier in this lesson:
+Zenodo は *tar* アーカイブのアップロードに対応しており、`docker image save` コマンドを使って、Docker コンテナイメージを tar アーカイブとして保存できます。
+例えば、このレッスンの前半で作成したコンテナイメージをエクスポートするには、次のようにします:
 
 ```bash
 docker image save alice/alpine-python:v1 -o alpine-python.tar
 ```
 
-These tar container images can become quite large and Zenodo supports uploads up to 50GB so you may need to compress your archive to make it fit on Zenodo using a tool such as gzip (or zip):
+これらの tar 形式のコンテナイメージはかなり大きくなることがあり、Zenodo がアップロードに対応しているのは 50GB までです。そのため、gzip（または zip）などのツールでアーカイブを圧縮して、Zenodo に収まるようにする必要があるかもしれません:
 
 ```bash
 gzip alpine-python.tar
 ```
 
-Once you have your archive, you can [deposit it on Zenodo](https://zenodo.org/deposit/) and this will:
+アーカイブができたら、[Zenodo に登録](https://zenodo.org/deposit/)できます。これによって、次のことが行われます:
 
-- Create a long-term archive snapshot of your Docker container image which people (including your future self) can download and reuse or reproduce your work.
-- Create a persistent DOI (*Digital Object Identifier*) that you can cite in any publications or outputs to enable reproducibility and recognition of your work.
+- Docker コンテナイメージの長期的なアーカイブのスナップショットが作成され、人々（将来の自分を含む）がそれをダウンロードして、あなたの仕事を再利用したり再現したりできる。
+- 永続的な DOI（*デジタルオブジェクト識別子*）が作成され、論文やその他の成果物で引用して、再現性を確保し、あなたの仕事が正当に評価されるようにできる。
 
-In addition to the archive file itself, the deposit process will ask you to provide some basic metadata to classify the container image and the associated work.
+登録の過程では、アーカイブファイル自体に加えて、コンテナイメージと関連する研究を分類するための、いくつかの基本的なメタデータの入力が求められます。
 
-Note that Zenodo is not the only option for archiving and generating persistent DOIs for container images. There are other services out there -- for example, some organizations may provide their own, equivalent, service.
+コンテナイメージのアーカイブと永続的な DOI の発行に使えるのは、Zenodo だけではないことに注意してください。他にもサービスがあり、例えば、組織によっては、独自の同等のサービスを提供している場合もあります。
 
-## Reproducibility good practice
+## 再現性のためのグッドプラクティス
 
-- Make use of container images to capture the computational environment required for your work.
-- Decide on the appropriate granularity for the container images you will use for your computational work -- this will be different for each project/area. Take note of accepted practice from contemporary work in the same area. What are the right building blocks for individual container images in your work?
-- Document what you have done and why -- this can be put in comments in the `Dockerfile` and the use of the container image described in associated documentation and/or publications. Make sure that references are made in both directions so that the container image and the documentation are appropriately linked.
-- When you publish work (in whatever way) use an archiving and DOI service such
-  as Zenodo to make sure your container image is captured as it was used for
-  the work and that it is assigned a persistent DOI to allow it to be cited and
-  referenced properly.
-- Make use of tags when naming your container images, this ensures that if you
-  update the image in future, previous versions can be retained within a
-  container repository to be easily accessed, if this is required.
-- A built and archived container image can ensure a persistently bundled set of
-  software and dependecies. However, a `Dockerfile` provides a lightweight
-  means of storing a container definition that can be used to re-create a
-  container image at a later time. If you're taking this approach, ensure that
-  you specify software package and dependency versions within your `Dockerfile`
-  rather than just specifying package names which will generally install the
-  most up-to-date version of a package. This may be incompatible with other
-  elements of your software stack. Also note that storing only a `Dockerfile`
-  presents reproducibility challenges because required versions of packages may
-  not be available indefinitely, potentially meaning that you're unable to
-  reproduce the required environment and, hence, the research results.
+- コンテナイメージを使って、作業に必要な計算環境を記録する。
+- 計算作業に使うコンテナイメージの適切な粒度を決める。これはプロジェクトや分野ごとに異なります。同じ分野の最近の研究で受け入れられている慣行に注目しましょう。自分の作業では、個々のコンテナイメージの適切な構成要素は何でしょうか？
+- 何を、なぜ行ったかを文書化する。これは `Dockerfile` のコメントに書き、コンテナイメージの使い方は、関連するドキュメントや論文に記述できます。コンテナイメージとドキュメントが適切に結び付くよう、双方向に参照を記載してください。
+- 研究成果を（どのような形であれ）公開するときは、Zenodo のようなアーカイブ・DOI サービスを使って、コンテナイメージが作業で使われたとおりに記録され、適切に引用・参照できるよう永続的な DOI が割り当てられるようにする。
+- コンテナイメージに名前を付けるときはタグを使う。こうしておくと、将来イメージを更新しても、以前のバージョンをコンテナリポジトリに残しておくことができ、必要に応じて簡単にアクセスできる。
+- ビルドしてアーカイブしたコンテナイメージは、ソフトウェアと依存関係のまとまりを永続的にまとめておくことができます。
+  一方、`Dockerfile` は、後でコンテナイメージを再作成するために使える、コンテナの定義を保存する軽量な手段です。
+  この方法を取る場合は、パッケージ名だけを指定するのではなく、`Dockerfile` の中でソフトウェアパッケージと依存関係のバージョンを指定してください。パッケージ名だけを指定すると、通常は最新バージョンのパッケージがインストールされ、それがソフトウェアスタックの他の要素と互換性がない可能性があります。
+  また、`Dockerfile` だけを保存する場合は、必要なバージョンのパッケージがいつまでも入手できるとは限らず、必要な環境を再現できなくなり、その結果、研究結果も再現できなくなる可能性があるため、再現性の面で課題があることにも注意してください。
 
-## Container Granularity
+## コンテナの粒度
 
-As mentioned above, one of the decisions you may need to make when containerising your research workflows
-is what level of *granularity* you wish to employ. The two extremes of this decision could be characterized
-as:
+上で述べたように、研究ワークフローをコンテナ化するときに決める必要があることの一つが、どの程度の*粒度*にするかです。
+この決定の両極端は、次のように特徴づけられます:
 
-- Create a single container image with all the tools you require for your research or analysis workflow
-- Create many container images each running a single command (or step) of the workflow and use them together
+- 研究や解析のワークフローに必要なすべてのツールを入れた、一つのコンテナイメージを作る
+- ワークフローの一つのコマンド（またはステップ）だけを実行する多数のコンテナイメージを作り、それらを組み合わせて使う
 
-Of course, many real applications will sit somewhere between these two extremes.
+もちろん、実際の多くの用途は、この両極端の間のどこかに位置します。
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Positives and negatives
+## 長所と短所
 
-What are the advantages and disadvantages of the two approaches to container granularity for research
-workflows described above? Think about this
-and write a few bullet points for advantages and disadvantages for each approach in the course Etherpad.
+上で説明した、研究ワークフローにおけるコンテナの粒度についての 2 つのアプローチには、それぞれどのような長所と短所があるでしょうか？
+これについて考え、それぞれのアプローチの長所と短所を、コースの Etherpad に箇条書きでいくつか書いてください。
 
 :::::::::::::::  solution
 
 ## 解答
 
-This is not an exhaustive list but some of the advantages and disadvantages could be:
+網羅的な一覧ではありませんが、長所と短所として次のようなものが考えられます:
 
-### Single large container image
+### 大きな一つのコンテナイメージ
 
-- Advantages:
-  - Simpler to document
-  - Full set of requirements packaged in one place
-  - Potentially easier to maintain (though could be opposite if working with large, distributed group)
-- Disadvantages:
-  - Could get very large in size, making it more difficult to distribute
-    - Could use [Docker multi-stage build](https://docs.docker.com/build/building/multi-stage/) to reduce size
-  - May end up with same dependency issues within the container image from different software requirements
-  - Potentially more complex to test
-  - Less re-useable for different, but related, work
+- 長所:
+  - 文書化が簡単
+  - 必要なものがすべて一か所にまとまっている
+  - 保守が簡単になる可能性がある（ただし、大規模で分散したグループで作業する場合は逆になることもある）
+- 短所:
+  - サイズが非常に大きくなる可能性があり、配布が難しくなる
+    - [Docker のマルチステージビルド](https://docs.docker.com/build/building/multi-stage/)を使って、サイズを小さくできる場合がある
+  - ソフトウェアごとに要件が異なるため、コンテナイメージの中で同じ依存関係の問題が生じる可能性がある
+  - テストがより複雑になる可能性がある
+  - 異なるが関連する作業での再利用がしにくい
 
-### Multiple smaller container images
+### 複数の小さなコンテナイメージ
 
-- Advantages:
-  - Individual components can be re-used for different, but related, work
-  - Individual parts are smaller in size making them easier to distribute
-  - Avoid dependency issues between different pieces of software
-  - Easier to test
-- Disadvantage:
-  - More difficult to document
-  - Potentially more difficult to maintain (though could be easier if working with large, distributed group)
-  - May end up with dependency issues between component container images if they get out of sync
+- 長所:
+  - 個々のコンポーネントを、異なるが関連する作業で再利用できる
+  - 個々の部品のサイズが小さいため、配布しやすい
+  - 異なるソフトウェア間の依存関係の問題を避けられる
+  - テストしやすい
+- 短所:
+  - 文書化がより難しい
+  - 保守がより難しくなる可能性がある（ただし、大規模で分散したグループで作業する場合は簡単になることもある）
+  - コンポーネントのコンテナイメージ同士の同期がずれると、依存関係の問題が生じる可能性がある
     
     
 
@@ -174,24 +155,20 @@ This is not an exhaustive list but some of the advantages and disadvantages coul
 
 :::::::::::::::::::::::::::::::::::::::  challenge
 
-## Next steps with containers
+## コンテナの次のステップ
 
-Now that we're at the end of the lesson material, take a moment to reflect on
-what you've learned, how it applies to you, and what to do next.
+レッスンの内容が終わりました。ここで少し時間を取って、学んだこと、それが自分にどう当てはまるか、そして次に何をするかを振り返ってみましょう。
 
-1. In your own notes, write down or diagram your understanding of Docker containers and container images:
-  concepts, commands, and how they work.
-2. In the workshop's shared notes document, write down how you think you might
-  use containers in your daily work. If there's something you want to try doing with
-  containers right away, what is a next step after this workshop to make that happen?
+1. 自分のノートに、Docker コンテナとコンテナイメージについての理解（概念、コマンド、それらの仕組み）を書き出すか、図にしてみましょう。
+2. ワークショップの共有ノートに、日々の仕事でコンテナをどのように使えそうかを書きましょう。すぐにコンテナで試してみたいことがあれば、それを実現するために、このワークショップの後で取るべき次のステップは何でしょうか？
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
-- Container images allow us to encapsulate the computation (and data) we have used in our research.
-- Using a service such as Docker Hub allows us to easily share computational work we have done.
-- Using container images along with a DOI service such as Zenodo allows us to capture our work and enables reproducibility.
+- コンテナイメージを使うと、研究で使った計算（とデータ）をカプセル化できます。
+- Docker Hub のようなサービスを使うと、自分が行った計算作業を簡単に共有できます。
+- コンテナイメージと Zenodo のような DOI サービスを組み合わせて使うと、自分の仕事を記録でき、再現性が確保されます。
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
